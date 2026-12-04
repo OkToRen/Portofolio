@@ -1410,24 +1410,57 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
       });
     }
 
+    // Roll one letter up to its twin, then snap back (the twin is identical,
+    // so the snap is invisible). A letter mid-roll ignores new requests.
+    const rolling = new Set<HTMLElement>();
+    const roll = (c: HTMLElement, delay = 0) => {
+      if (rolling.has(c)) return;
+      rolling.add(c);
+      animate(c, {
+        translateY: { from: '0em', to: `-${ROLL}` },
+        duration: 520,
+        delay,
+        ease: 'inOutCubic',
+        onComplete: () => {
+          c.style.transform = 'translateY(0em)';
+          rolling.delete(c);
+        },
+      });
+    };
+
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      for (const c of letters) {
-        let rolling = false;
-        c.addEventListener('pointerenter', () => {
-          if (rolling) return;
-          rolling = true;
-          animate(c, {
-            translateY: { from: '0em', to: `-${ROLL}` },
-            duration: 520,
-            ease: 'inOutCubic',
-            onComplete: () => {
-              c.style.transform = 'translateY(0em)';
-              rolling = false;
-            },
-          });
-        });
-      }
+      for (const c of letters) c.addEventListener('pointerenter', () => roll(c));
     }
+
+    // Idle: after 4s with no input while the hero is on screen, a wave rolls
+    // through the name left to right and the dot hops at the end. It repeats
+    // every 6s until the visitor moves, scrolls, types or touches.
+    const IDLE_AFTER = 4000;
+    const WAVE_EVERY = 6000;
+    const STEP = 55;
+    let idleTimer = 0;
+    const wave = () => {
+      const onHero = window.scrollY < window.innerHeight * 0.5;
+      if (onHero && !document.hidden) {
+        letters.forEach((c, i) => roll(c, i * STEP));
+        if (dot) {
+          animate(dot, {
+            translateY: [{ to: '-0.35em', duration: 260, ease: 'outQuad' }, { to: '0em', duration: 520, ease: 'outBounce' }],
+            delay: letters.length * STEP + 260,
+          });
+        }
+      }
+      idleTimer = window.setTimeout(wave, WAVE_EVERY);
+    };
+    const wake = () => {
+      clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(wave, IDLE_AFTER);
+    };
+    for (const type of ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart'] as const) {
+      window.addEventListener(type, wake, { passive: true });
+    }
+    // First countdown starts once the intro has finished.
+    window.setTimeout(wake, 150 + letters.length * 45 + 1100);
   }
 
   const figure = document.querySelector<HTMLElement>('.about-photo');
