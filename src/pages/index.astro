@@ -313,6 +313,9 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
           decoding="async"
         />
         <span class="about-photo-glare" aria-hidden="true"></span>
+        <span class="about-photo-panel" aria-hidden="true">
+          <span class="about-photo-panel-label">Darren Haryanto</span>
+        </span>
       </figure>
     </div>
   </section>
@@ -943,6 +946,34 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     transition: opacity 0.4s ease;
   }
 
+  /* Scroll panel: an accent sleeve over the print that slides up and off
+     as the section nears, scrubbed by anime.js (script at the end). It is
+     only shown once that script has wired it up (.is-scrubbed), so without
+     script, or under reduced motion, the photo uses the ordinary reveal. */
+  .about-photo-panel {
+    display: none;
+  }
+
+  .about-photo.is-scrubbed .about-photo-panel {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    align-items: flex-end;
+    padding: 1rem 1.1rem;
+    background: var(--color-accent);
+    box-shadow: inset 0 -3px 0 oklch(0 0 0 / 0.18);
+    will-change: transform;
+  }
+
+  .about-photo-panel-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: oklch(0.985 0.002 285);
+  }
+
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .about-photo-tilt:hover .about-photo-glare {
       opacity: 1;
@@ -1292,6 +1323,30 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     }
   }
 </style>
+
+<script>
+  // About photo: the accent panel slides up off the print as the section
+  // nears, and the picture settles from a slight zoom underneath it. Both
+  // are scrubbed by scroll position, so scrolling back up closes it again.
+  // Starts when the photo's top enters the bottom of the screen and is
+  // fully open by the time the photo reaches the middle.
+  import { animate, onScroll } from 'animejs';
+
+  const figure = document.querySelector<HTMLElement>('.about-photo');
+  const panel = figure?.querySelector<HTMLElement>('.about-photo-panel');
+  const img = figure?.querySelector<HTMLElement>('img');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (figure && panel && img && !calm) {
+    // The panel replaces the figure's wipe reveal, so drop that first.
+    figure.removeAttribute('data-reveal');
+    figure.classList.add('is-scrubbed');
+    const scroll = () =>
+      onScroll({ target: figure, enter: 'bottom top', leave: 'center center', sync: 0.25 });
+    animate(panel, { translateY: { from: '0%', to: '-101%' }, ease: 'inOutQuad', autoplay: scroll() });
+    animate(img, { scale: { from: 1.18, to: 1 }, translateY: { from: '6%', to: '0%' }, ease: 'outQuad', autoplay: scroll() });
+  }
+</script>
 
 <script>
   // Parallax scroll effect. Under reduced motion only the fades run.
