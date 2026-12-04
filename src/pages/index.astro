@@ -313,6 +313,9 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
           decoding="async"
         />
         <span class="about-photo-glare" aria-hidden="true"></span>
+        <span class="about-photo-panel" aria-hidden="true">
+          <span class="about-photo-panel-label">Darren Haryanto</span>
+        </span>
       </figure>
     </div>
   </section>
@@ -755,6 +758,45 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     color: var(--color-accent);
   }
 
+  /* The name is animated letter by letter by anime.js (script at the end).
+     With script on, it waits hidden for that script; if the script never
+     runs, a 1.2s fallback shows it anyway. */
+  :global(.js) .hero-name {
+    visibility: hidden;
+    animation: heroNameFallback 0s linear 1.2s forwards;
+  }
+
+  :global(.js) .hero-name.is-split {
+    visibility: visible;
+    animation: none;
+  }
+
+  @keyframes heroNameFallback {
+    to {
+      visibility: visible;
+    }
+  }
+
+  /* Each letter carries a copy of itself below (splitText's clone), so a
+     roll up by one line height swaps the letter for its twin seamlessly. */
+  .hero-name :global([data-word]) {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .hero-name :global([data-char]) {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  /* splitText's clip wrapper, given room so ascenders and the y's
+     descender are not cut; the twin is pushed below that room in JS. */
+  .hero-name :global(.hero-char-wrap) {
+    display: inline-block;
+    padding: 0.1em 0 0.2em;
+    margin: -0.1em 0 -0.2em;
+  }
+
   .hero-role {
     font-family: var(--font-mono);
     font-size: clamp(0.95rem, 2vw, 1.35rem);
@@ -941,6 +983,34 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     opacity: 0;
     background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), oklch(1 0 0 / 0.45), transparent 55%);
     transition: opacity 0.4s ease;
+  }
+
+  /* Scroll panel: an accent sleeve over the print that slides up and off
+     as the section nears, scrubbed by anime.js (script at the end). It is
+     only shown once that script has wired it up (.is-scrubbed), so without
+     script, or under reduced motion, the photo uses the ordinary reveal. */
+  .about-photo-panel {
+    display: none;
+  }
+
+  .about-photo.is-scrubbed .about-photo-panel {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    align-items: flex-end;
+    padding: 1rem 1.1rem;
+    background: var(--color-accent);
+    box-shadow: inset 0 -3px 0 oklch(0 0 0 / 0.18);
+    will-change: transform;
+  }
+
+  .about-photo-panel-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: oklch(0.985 0.002 285);
   }
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -1143,6 +1213,10 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
       animation: none;
     }
 
+    :global(.js) .hero-name {
+      visibility: visible;
+    }
+
     .portfolio-content,
     .portfolio-content section {
       opacity: 1;
@@ -1292,6 +1366,118 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     }
   }
 </style>
+
+<script>
+  // About photo: the accent panel slides up off the print as the section
+  // nears, and the picture settles from a slight zoom underneath it. Both
+  // are scrubbed by scroll position, so scrolling back up closes it again.
+  // Starts when the photo's top enters the bottom of the screen and is
+  // fully open by the time the photo reaches the middle.
+  import { animate, onScroll, splitText, stagger } from 'animejs';
+
+  // Hero name: on load the letters rise into place one after another and
+  // the accent dot drops in last. After that, hovering a letter rolls it
+  // up to its twin (fine pointer only), so the name stays alive.
+  const heroName = document.querySelector<HTMLElement>('.hero-name');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (heroName && !still) {
+    const { chars } = splitText(heroName, { words: true, chars: { wrap: 'clip', clone: 'bottom' } });
+    const ROLL = '1.45em'; // the twin's offset: one line plus the wrapper's room
+    for (const c of chars) {
+      c.parentElement?.classList.add('hero-char-wrap');
+      const twin = c.querySelector<HTMLElement>('[inert]');
+      if (twin) twin.style.top = ROLL;
+    }
+    const dot = chars.find((c) => c.closest('.hero-dot'));
+    const letters = chars.filter((c) => c !== dot);
+
+    heroName.classList.add('is-split');
+    animate(letters, {
+      translateY: { from: ROLL, to: '0em' },
+      rotate: { from: 8, to: 0 },
+      duration: 1100,
+      delay: stagger(45, { start: 150 }),
+      ease: 'outExpo',
+    });
+    if (dot) {
+      animate(dot, {
+        translateY: { from: '-1.2em', to: '0em' },
+        scale: { from: 0.4, to: 1 },
+        opacity: { from: 0, to: 1, duration: 200, ease: 'linear' },
+        duration: 900,
+        delay: 150 + letters.length * 45 + 200,
+        ease: 'outBounce',
+      });
+    }
+
+    // Roll one letter up to its twin, then snap back (the twin is identical,
+    // so the snap is invisible). A letter mid-roll ignores new requests.
+    const rolling = new Set<HTMLElement>();
+    const roll = (c: HTMLElement, delay = 0) => {
+      if (rolling.has(c)) return;
+      rolling.add(c);
+      animate(c, {
+        translateY: { from: '0em', to: `-${ROLL}` },
+        duration: 520,
+        delay,
+        ease: 'inOutCubic',
+        onComplete: () => {
+          c.style.transform = 'translateY(0em)';
+          rolling.delete(c);
+        },
+      });
+    };
+
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      for (const c of letters) c.addEventListener('pointerenter', () => roll(c));
+    }
+
+    // Idle: after 4s with no input while the hero is on screen, a wave rolls
+    // through the name left to right and the dot hops at the end. It repeats
+    // every 6s until the visitor moves, scrolls, types or touches.
+    const IDLE_AFTER = 4000;
+    const WAVE_EVERY = 6000;
+    const STEP = 55;
+    let idleTimer = 0;
+    const wave = () => {
+      const onHero = window.scrollY < window.innerHeight * 0.5;
+      if (onHero && !document.hidden) {
+        letters.forEach((c, i) => roll(c, i * STEP));
+        if (dot) {
+          animate(dot, {
+            translateY: [{ to: '-0.35em', duration: 260, ease: 'outQuad' }, { to: '0em', duration: 520, ease: 'outBounce' }],
+            delay: letters.length * STEP + 260,
+          });
+        }
+      }
+      idleTimer = window.setTimeout(wave, WAVE_EVERY);
+    };
+    const wake = () => {
+      clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(wave, IDLE_AFTER);
+    };
+    for (const type of ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart'] as const) {
+      window.addEventListener(type, wake, { passive: true });
+    }
+    // First countdown starts once the intro has finished.
+    window.setTimeout(wake, 150 + letters.length * 45 + 1100);
+  }
+
+  const figure = document.querySelector<HTMLElement>('.about-photo');
+  const panel = figure?.querySelector<HTMLElement>('.about-photo-panel');
+  const img = figure?.querySelector<HTMLElement>('img');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (figure && panel && img && !calm) {
+    // The panel replaces the figure's wipe reveal, so drop that first.
+    figure.removeAttribute('data-reveal');
+    figure.classList.add('is-scrubbed');
+    const scroll = () =>
+      onScroll({ target: figure, enter: 'bottom top', leave: 'center center', sync: 0.25 });
+    animate(panel, { translateY: { from: '0%', to: '-101%' }, ease: 'inOutQuad', autoplay: scroll() });
+    animate(img, { scale: { from: 1.18, to: 1 }, translateY: { from: '6%', to: '0%' }, ease: 'outQuad', autoplay: scroll() });
+  }
+</script>
 
 <script>
   // Parallax scroll effect. Under reduced motion only the fades run.
