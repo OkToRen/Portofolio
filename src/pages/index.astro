@@ -758,6 +758,45 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     color: var(--color-accent);
   }
 
+  /* The name is animated letter by letter by anime.js (script at the end).
+     With script on, it waits hidden for that script; if the script never
+     runs, a 1.2s fallback shows it anyway. */
+  :global(.js) .hero-name {
+    visibility: hidden;
+    animation: heroNameFallback 0s linear 1.2s forwards;
+  }
+
+  :global(.js) .hero-name.is-split {
+    visibility: visible;
+    animation: none;
+  }
+
+  @keyframes heroNameFallback {
+    to {
+      visibility: visible;
+    }
+  }
+
+  /* Each letter carries a copy of itself below (splitText's clone), so a
+     roll up by one line height swaps the letter for its twin seamlessly. */
+  .hero-name :global([data-word]) {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .hero-name :global([data-char]) {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  /* splitText's clip wrapper, given room so ascenders and the y's
+     descender are not cut; the twin is pushed below that room in JS. */
+  .hero-name :global(.hero-char-wrap) {
+    display: inline-block;
+    padding: 0.1em 0 0.2em;
+    margin: -0.1em 0 -0.2em;
+  }
+
   .hero-role {
     font-family: var(--font-mono);
     font-size: clamp(0.95rem, 2vw, 1.35rem);
@@ -1174,6 +1213,10 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
       animation: none;
     }
 
+    :global(.js) .hero-name {
+      visibility: visible;
+    }
+
     .portfolio-content,
     .portfolio-content section {
       opacity: 1;
@@ -1330,7 +1373,62 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
   // are scrubbed by scroll position, so scrolling back up closes it again.
   // Starts when the photo's top enters the bottom of the screen and is
   // fully open by the time the photo reaches the middle.
-  import { animate, onScroll } from 'animejs';
+  import { animate, onScroll, splitText, stagger } from 'animejs';
+
+  // Hero name: on load the letters rise into place one after another and
+  // the accent dot drops in last. After that, hovering a letter rolls it
+  // up to its twin (fine pointer only), so the name stays alive.
+  const heroName = document.querySelector<HTMLElement>('.hero-name');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (heroName && !still) {
+    const { chars } = splitText(heroName, { words: true, chars: { wrap: 'clip', clone: 'bottom' } });
+    const ROLL = '1.45em'; // the twin's offset: one line plus the wrapper's room
+    for (const c of chars) {
+      c.parentElement?.classList.add('hero-char-wrap');
+      const twin = c.querySelector<HTMLElement>('[inert]');
+      if (twin) twin.style.top = ROLL;
+    }
+    const dot = chars.find((c) => c.closest('.hero-dot'));
+    const letters = chars.filter((c) => c !== dot);
+
+    heroName.classList.add('is-split');
+    animate(letters, {
+      translateY: { from: ROLL, to: '0em' },
+      rotate: { from: 8, to: 0 },
+      duration: 1100,
+      delay: stagger(45, { start: 150 }),
+      ease: 'outExpo',
+    });
+    if (dot) {
+      animate(dot, {
+        translateY: { from: '-1.2em', to: '0em' },
+        scale: { from: 0.4, to: 1 },
+        opacity: { from: 0, to: 1, duration: 200, ease: 'linear' },
+        duration: 900,
+        delay: 150 + letters.length * 45 + 200,
+        ease: 'outBounce',
+      });
+    }
+
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      for (const c of letters) {
+        let rolling = false;
+        c.addEventListener('pointerenter', () => {
+          if (rolling) return;
+          rolling = true;
+          animate(c, {
+            translateY: { from: '0em', to: `-${ROLL}` },
+            duration: 520,
+            ease: 'inOutCubic',
+            onComplete: () => {
+              c.style.transform = 'translateY(0em)';
+              rolling = false;
+            },
+          });
+        });
+      }
+    }
+  }
 
   const figure = document.querySelector<HTMLElement>('.about-photo');
   const panel = figure?.querySelector<HTMLElement>('.about-photo-panel');
