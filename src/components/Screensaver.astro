@@ -1,0 +1,153 @@
+<div id="saver-controls" hidden>
+  <button type="button" id="preview-saver" class="hover:text-accent cursor-pointer">
+    Preview screensaver
+  </button>
+  <label class="cursor-pointer">
+    <input type="checkbox" id="auto-saver" class="accent-accent" />
+    Start after 2 min
+  </label>
+</div>
+
+<dialog id="saver" aria-label="Screensaver" aria-describedby="saver-help">
+  <div class="flight" aria-hidden="true">
+    <div class="signature">
+      DH<span>.</span>
+      <svg viewBox="0 0 220 150" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5">
+        <path d="M19 130Q92 112 193 122M52 140Q107 129 162 132"/>
+        <path d="M166 30l5-22m11 31 18-22m-10 37 22-8"/>
+      </svg>
+    </div>
+  </div>
+  <p id="saver-help">Move, tap or press any key to return</p>
+</dialog>
+
+<style>
+  #saver-controls:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    margin-top: 16px;
+    font-size: 13px;
+  }
+  label { display: inline-flex; align-items: center; gap: 6px; }
+  #saver {
+    --size: min(44vw, 40dvh, 260px);
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    cursor: none;
+    touch-action: none;
+    color: var(--color-primary);
+    background: radial-gradient(color-mix(in srgb, var(--color-muted) 19%, transparent) 1px, transparent 1px)
+      center / 24px 24px var(--color-background);
+  }
+  #saver::backdrop { background: var(--color-background); }
+  .flight {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--size);
+    animation: horizontal 13s linear infinite alternate;
+    animation-delay: -6.5s;
+  }
+  .signature {
+    position: relative;
+    aspect-ratio: 220 / 150;
+    display: grid;
+    place-content: center;
+    grid-auto-flow: column;
+    font: 600 calc(var(--size) * .44)/1 var(--font-display);
+    letter-spacing: -.075em;
+    animation: vertical 9s linear infinite alternate;
+    animation-delay: -4.5s;
+  }
+  svg, span { color: var(--color-accent); }
+  svg { position: absolute; inset: 0; width: 100%; }
+  #saver-help {
+    position: absolute;
+    bottom: 22px;
+    width: 100%;
+    font: 12px var(--font-mono);
+    color: var(--color-muted);
+  }
+  @keyframes horizontal {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(100vw - 100%)); }
+  }
+  @keyframes vertical {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(100dvh - 100% - 54px)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flight, .signature { animation-play-state: paused; }
+  }
+</style>
+
+<script>
+  const saver = document.querySelector<HTMLDialogElement>('#saver')!;
+  const auto = document.querySelector<HTMLInputElement>('#auto-saver')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const preference = 'portfolio-auto-saver';
+  let timer: number | undefined;
+  let choice: string | null = null;
+  try { choice = localStorage.getItem(preference); } catch {}
+
+  function schedule() {
+    clearTimeout(timer);
+    if (document.hidden || !auto.checked || saver.open) return;
+    timer = window.setTimeout(() => {
+      if (document.querySelector('#lightbox:not(.hidden), dialog[open], [aria-expanded="true"]')
+        || document.activeElement?.matches('input:not([type=checkbox]), textarea, [contenteditable=true]')) {
+        schedule();
+        return;
+      }
+      show();
+    }, 120_000);
+  }
+
+  function show() {
+    clearTimeout(timer);
+    saver.showModal();
+  }
+
+  function wake() {
+    if (saver.open) saver.close();
+    schedule();
+  }
+
+  function applyPreference() {
+    auto.checked = choice === null ? !reduced.matches : choice === 'on';
+    schedule();
+  }
+
+  auto.addEventListener('change', () => {
+    choice = auto.checked ? 'on' : 'off';
+    try { localStorage.setItem(preference, choice); } catch {}
+    schedule();
+  });
+  document.querySelector('#preview-saver')!.addEventListener('click', show);
+  saver.addEventListener('click', wake);
+  saver.addEventListener('keydown', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    wake();
+  });
+  saver.addEventListener('close', schedule);
+  for (const event of ['pointermove', 'pointerdown', 'keydown', 'scroll', 'wheel']) {
+    window.addEventListener(event, () => {
+      if (!saver.open) schedule();
+      else if (event === 'pointermove' || event === 'wheel') wake();
+    }, { passive: true });
+  }
+  document.addEventListener('visibilitychange', wake);
+  reduced.addEventListener('change', applyPreference);
+  applyPreference();
+  document.getElementById('saver-controls')!.hidden = false;
+</script>

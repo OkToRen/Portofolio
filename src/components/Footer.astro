@@ -3,6 +3,7 @@
 // the visitor-facing local time in Tangerang and the last-commit date
 // (read from git at build time — see src/data/site.ts).
 import { site } from '../data/site';
+import Screensaver from './Screensaver.astro';
 
 interface Props {
   class?: string;
@@ -21,6 +22,7 @@ const { class: className = 'mt-16 pt-10' } = Astro.props;
   <p class="font-mono text-xs mt-2" data-footer-line data-updated={site.lastUpdated}>
     Last commit {site.lastUpdated}
   </p>
+  <Screensaver />
 </footer>
 
 <script>
