@@ -22,12 +22,52 @@
 
 /* Light mode */
 .light {
-  --color-background: oklch(0.985 0.002 285);
-  --color-surface: oklch(0.965 0.004 285);
+  --color-background: #faf9f5;
+  --color-surface: #fffefa;
   --color-primary: oklch(0.26 0.006 285);
   --color-accent: oklch(0.55 0.20 262);
   --color-muted: oklch(0.50 0.01 285);
-  --color-border: oklch(0.91 0.004 285);
+  --color-border: #dcdcd6;
+}
+
+html { scroll-padding-top: 96px; }
+#controls {
+  background: color-mix(in srgb, var(--color-background) 94%, transparent);
+  backdrop-filter: blur(14px);
+}
+.mast {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: auto;
+  width: min(1112px, 100% - 48px);
+  height: 80px;
+  border-bottom: 1px solid var(--color-border);
+}
+.mark {
+  margin-right: auto;
+  font: 600 34px var(--font-display);
+  letter-spacing: -.075em;
+}
+.mark span, .mast nav a:is(:hover,[aria-current]) { color: var(--color-accent); }
+.mast > nav { display: flex; gap: 32px; margin-right: 22px; font-weight: 500; }
+.mast > nav [aria-current] { text-decoration: underline; text-underline-offset: 7px; }
+#cv-download, #theme-toggle, #menu-toggle {
+  background: transparent;
+  border-radius: 50px;
+  padding: 10px;
+  cursor: pointer;
+}
+#cv-download { padding-inline: 17px; }
+.mast button svg { color: var(--color-primary); }
+@media (min-width: 760px) {
+  .mobile-menu { display: none; }
+}
+@media (max-width: 759px) {
+  .mast > nav { display: none; }
+  .mobile-menu { order: 1; }
+  .mast { height: 70px; gap: 8px; }
+  #cv-download { padding-inline: 10px; }
 }
 
 /* Named easings for the redesign's micro-interactions (kept out of @theme

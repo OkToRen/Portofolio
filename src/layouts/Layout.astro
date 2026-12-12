@@ -119,9 +119,18 @@ const graph = {
 	<body class="bg-background text-primary font-sans antialiased selection:bg-accent selection:text-white transition-colors duration-300">
 		<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-6 focus:left-6 focus:z-[10000] focus:px-4 focus:py-3 focus:rounded-lg focus:bg-surface focus:text-primary focus:border focus:border-accent">Skip to content</a>
 		<!-- Control cluster: slides away while scrolling down so it never sits on the text, returns on scroll up -->
-		<div id="controls" class="fixed top-6 right-6 flex gap-3 z-50 transition-transform duration-200 ease-out">
+		<div id="controls" class="fixed inset-x-0 top-0 z-50 transition-transform duration-200">
+      <div class="mast">
+        <a href="/" class="mark" aria-label="Darren Haryanto home">DH<span>.</span></a>
+        <nav aria-label="Main">
+          {[
+            ['Home', '/'], ['Projects', '/projects'], ['Experience', '/#experience'], ['Publications', '/publications']
+          ].map(([label, href]) => (
+            <a href={href} aria-current={(Astro.url.pathname.replace(/\/$/, '') || '/') === href ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
 			<!-- Collapsible Menu Button -->
-			<div class="relative">
+			<div class="relative mobile-menu">
 				<button id="menu-toggle" data-magnetic class="p-3 rounded-lg bg-surface border border-border hover:border-accent transition-[transform,scale,border-color] duration-200 ease-out active:scale-[0.97]" aria-label="Toggle menu" aria-expanded="false" aria-controls="dropdown-menu">
 					<svg id="menu-icon-open" class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -134,14 +143,6 @@ const graph = {
 				<!-- Dropdown Menu -->
 				<div id="dropdown-menu" class="absolute top-full right-0 mt-2 w-48 rounded-lg bg-surface border border-border shadow-lg opacity-0 invisible transition-[opacity,scale,visibility] duration-150 ease-out scale-95 origin-top-right">
 					<nav class="py-2">
-						<a href="/#content" class="block px-4 py-2.5 text-sm text-primary hover:text-accent hover:bg-background transition-colors">
-							<div class="flex items-center gap-2">
-								<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-								</svg>
-								<span>Content</span>
-							</div>
-						</a>
 						<a href="/projects" class="block px-4 py-2.5 text-sm text-primary hover:text-accent hover:bg-background transition-colors">
 							<div class="flex items-center gap-2">
 								<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -158,12 +159,12 @@ const graph = {
 								<span>Publications</span>
 							</div>
 						</a>
-						<!-- <a href="/#about" class="block px-4 py-2.5 text-sm text-primary hover:text-accent hover:bg-background transition-colors">
+						<a href="/" class="block px-4 py-2.5 text-sm text-primary hover:text-accent hover:bg-background transition-colors">
 							<div class="flex items-center gap-2">
 								<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
 								</svg>
-								<span>About</span>
+								<span>Home</span>
 							</div>
 						</a>
 						<a href="/#experience" class="block px-4 py-2.5 text-sm text-primary hover:text-accent hover:bg-background transition-colors">
@@ -181,7 +182,7 @@ const graph = {
 								</svg>
 								<span>Skills</span>
 							</div>
-						</a> -->
+						</a>
 					</nav>
 				</div>
 			</div>
@@ -206,7 +207,8 @@ const graph = {
 				</svg>
 			</button>
 		</div>
-		<main id="main" tabindex="-1" class="max-w-4xl mx-auto px-6 py-20 focus:outline-none">
+    </div>
+		<main id="main" tabindex="-1" class:list={["mx-auto px-6 pb-20 focus:outline-none", Astro.url.pathname === "/" ? "max-w-[1160px] pt-20" : "max-w-4xl pt-32"]}>
 			<slot />
 		</main>
 
@@ -466,7 +468,7 @@ const graph = {
 		// not just the centred text column — so gate on "past the hero"
 		// rather than on the element under the pointer. Pages with no hero
 		// (projects list/detail) are content top-to-bottom, so always on.
-		const heroWrapper = document.querySelector('.hero-wrapper');
+		const heroWrapper = document.querySelector('.intro');
 
 		let pointerX = window.innerWidth / 2;
 		let pointerY = window.innerHeight / 2;

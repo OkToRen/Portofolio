@@ -11,18 +11,6 @@ import { identity, personId } from '../data/identity';
 const featuredProjects = projects.filter((p) => p.featured);
 const homeProjects = (featuredProjects.length ? featuredProjects : projects).slice(0, 4);
 
-// Data extracted directly from your CV
-const personal = {
-  name: "Darren Haryanto",
-  role: "Lab Resource Management & CS Student",
-  location: "Binus Alam Sutera",
-  contact: {
-    email: "darrenharyanto@gmail.com",
-    linkedin: "www.linkedin.com/in/darren-haryanto-164841264",
-    github: "github.com/OkToRen"
-  }
-};
-
 const experience = [
   {
     role: "Laboratory Resource Management Officer",
@@ -108,215 +96,77 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     about: { '@id': personId },
   }]}
 >
-  <!-- Full-Screen Hero Section with Parallax -->
-  <div class="hero-wrapper" id="hero-wrapper">
-    <div class="hero-section" id="hero">
-      <div class="parallax-bg">
-        <div class="floating-element elem-1"></div>
-        <div class="floating-element elem-2"></div>
-        <div class="floating-element elem-3"></div>
 
-        <!-- Hand-drawn doodles with draw-on cycle animations -->
-        <svg class="doodle-svg doodle-1" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <path class="doodle-path" d="M 30 100
-                 Q 40 80, 50 100
-                 Q 60 120, 70 100
-                 Q 80 80, 90 100
-                 Q 100 120, 110 100
-                 Q 120 80, 130 100
-                 Q 140 120, 150 100
-                 Q 160 80, 170 100
-                 C 175 110, 175 120, 170 130
-                 Q 160 150, 150 140
-                 Q 140 130, 130 140
-                 Q 120 150, 110 140
-                 Q 100 130, 90 140
-                 Q 80 150, 70 140
-                 Q 60 130, 50 140
-                 Q 40 150, 30 140
-                 C 25 130, 25 120, 30 110 Z"
-                stroke="currentColor" fill="none" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-
-        <svg class="doodle-svg doodle-2" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
-          <circle class="doodle-path" cx="75" cy="75" r="50"
-                  stroke="currentColor" fill="none" stroke-width="2.5"
-                  stroke-dasharray="5,5" stroke-linecap="round"/>
-        </svg>
-
-        <svg class="doodle-svg doodle-3" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <path class="doodle-path" d="M 100 40
-                 C 120 40, 135 55, 135 75
-                 C 135 90, 125 100, 110 105
-                 C 125 110, 140 120, 145 135
-                 C 150 150, 145 165, 130 170
-                 C 115 175, 100 170, 95 160
-                 C 90 170, 75 175, 60 170
-                 C 45 165, 40 150, 45 135
-                 C 50 120, 65 110, 80 105
-                 C 65 100, 55 90, 55 75
-                 C 55 55, 70 40, 90 40
-                 Q 95 40, 100 40
-                 M 100 60
-                 C 105 60, 110 65, 110 70
-                 C 110 75, 105 80, 100 80
-                 C 95 80, 90 75, 90 70
-                 C 90 65, 95 60, 100 60 Z"
-                stroke="currentColor" fill="none" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-
-        <svg class="doodle-svg doodle-4" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <path class="doodle-path" d="M 50 100
-                 C 50 70, 70 50, 100 50
-                 C 130 50, 150 70, 150 100
-                 Q 150 115, 140 125
-                 C 145 130, 150 135, 150 142
-                 C 150 155, 140 165, 125 165
-                 Q 110 165, 100 155
-                 Q 90 165, 75 165
-                 C 60 165, 50 155, 50 142
-                 C 50 135, 55 130, 60 125
-                 Q 50 115, 50 100
-                 M 70 100
-                 C 70 85, 82 75, 95 75
-                 Q 100 75, 105 75
-                 C 118 75, 130 85, 130 100
-                 Q 130 108, 125 113
-                 Q 130 118, 130 125
-                 C 130 135, 122 142, 110 142
-                 Q 105 142, 100 138
-                 Q 95 142, 90 142
-                 C 78 142, 70 135, 70 125
-                 Q 70 118, 75 113
-                 Q 70 108, 70 100 Z"
-                stroke="currentColor" fill="none" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-
-        <svg class="doodle-svg doodle-5" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <path class="doodle-path" d="M 100 20
-                 C 130 30, 150 50, 160 80
-                 C 170 110, 165 140, 140 160
-                 C 115 180, 80 185, 55 170
-                 C 30 155, 20 125, 25 95
-                 C 30 65, 50 40, 75 30
-                 Q 85 26, 95 28
-                 Q 105 30, 110 40
-                 C 115 50, 115 65, 105 75
-                 C 95 85, 75 85, 65 75
-                 C 55 65, 55 50, 65 40
-                 Q 75 30, 85 35
-                 C 90 37, 93 42, 93 48
-                 C 93 54, 90 60, 85 63
-                 Q 80 66, 75 63
-                 C 72 61, 70 57, 71 53
-                 Q 72 49, 76 48"
-                stroke="currentColor" fill="none" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-
-        <svg class="doodle-svg doodle-6" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
-          <path class="doodle-path" d="M 90 30
-                 C 105 30, 118 37, 125 48
-                 Q 132 58, 132 70
-                 C 132 82, 125 92, 115 98
-                 Q 125 105, 130 115
-                 C 135 125, 135 137, 128 146
-                 Q 121 155, 110 158
-                 C 100 161, 90 158, 82 152
-                 Q 74 158, 64 158
-                 C 53 158, 44 152, 38 143
-                 Q 32 134, 32 123
-                 C 32 112, 38 102, 48 96
-                 Q 38 90, 34 80
-                 C 30 70, 32 58, 40 48
-                 Q 48 38, 60 33
-                 C 70 28, 80 29, 90 30
-                 M 90 50
-                 Q 82 50, 76 55
-                 C 70 60, 68 68, 70 76
-                 Q 72 84, 78 88
-                 C 84 92, 92 92, 98 88
-                 Q 104 84, 106 76
-                 C 108 68, 106 60, 100 55
-                 Q 94 50, 90 50 Z"
-                stroke="currentColor" fill="none" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-
-        <svg class="doodle-svg doodle-7" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <circle class="doodle-path" cx="50" cy="30" r="8" stroke="currentColor" fill="none" stroke-width="2"/>
-          <circle class="doodle-path" cx="25" cy="60" r="6" stroke="currentColor" fill="none" stroke-width="2"/>
-          <circle class="doodle-path" cx="75" cy="65" r="7" stroke="currentColor" fill="none" stroke-width="2"/>
-        </svg>
-      </div>
-      
-      <header class="hero-content">
-        <div class="hero-inner">
-          <h1 class="hero-name">
-            {personal.name}<span class="hero-dot">.</span>
-          </h1>
-          <p class="hero-role">{personal.role}</p>
-          
-          <div class="hero-contacts">
-            <a href={`mailto:${personal.contact.email}`} class="hero-link">
-              Email
-            </a>
-            <span class="divider">/</span>
-            <a href={`https://${personal.contact.linkedin}`} target="_blank" rel="noopener noreferrer" class="hero-link">
-              LinkedIn
-            </a>
-            <span class="divider">/</span>
-            <a href={`https://${personal.contact.github}`} target="_blank" rel="noopener noreferrer" class="hero-link">
-              GitHub
-            </a>
-          </div>
-        </div>
-        
-        <!-- <div class="scroll-prompt">
-          <span>Scroll to explore</span>
-          <div class="scroll-arrow">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 5v14M19 12l-7 7-7-7"/>
-            </svg>
-          </div>
-        </div> -->
-      </header>
-    </div>
-  </div>
-  
-  <!-- Portfolio Content Section -->
   <div class="portfolio-content" id="content">
-
-  <!-- About Section -->
-  <section id="about" class="about mb-24 pb-16 border-b border-border">
-    <div>
-      <h2 data-reveal="line" class="text-primary font-bold mb-6 uppercase tracking-wider text-sm">About</h2>
-      <p data-reveal class="text-muted leading-relaxed text-lg max-w-[65ch]">
-        Computer Science student and Laboratory Assistant with a strong passion for coding.
-        Experienced in low-level languages like <span class="text-primary font-semibold">Rust</span> and <span class="text-primary font-semibold">C</span>,
-        as well as modern web development. Accustomed to teaching, collaboration, and managing
-        technical teams.
-      </p>
-    </div>
-    <div class="about-photo-tilt" data-tilt="26" data-tilt-perspective="650">
-      <figure data-reveal="photo" class="about-photo">
-        <Picture
-          src={portrait}
-          formats={['avif', 'webp']}
-          widths={[320, 480, 640, 900]}
-          sizes="(min-width: 768px) 288px, 75vw"
-          alt="Darren Haryanto smiling, wearing glasses and a pink, green and blue batik shirt"
-          loading="eager"
-          decoding="async"
-        />
-        <span class="about-photo-glare" aria-hidden="true"></span>
-        <span class="about-photo-panel" aria-hidden="true">
-          <span class="about-photo-panel-label">Darren Haryanto</span>
-        </span>
+    <header id="about" class="intro">
+      <div>
+        <p class="place">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/>
+          </svg>
+          Alam Sutera, Indonesia
+        </p>
+        <h1>{identity.name}<span>.</span></h1>
+        <p class="bio">I study computer science and manage lab resources at <strong>BINUS University</strong>. I build web apps and write systems software in Rust and C.</p>
+        <div class="contacts">
+          <a href={'mailto:' + identity.email} class="email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
+            </svg>
+            Get in touch
+          </a>
+          <a href={identity.profiles.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href={identity.profiles.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="print">
+        <Picture src={portrait} formats={['avif','webp']} widths={[320,480,640,900]}
+          sizes="(min-width: 760px) 360px, 65vw" alt="Darren Haryanto smiling in a batik shirt"
+          loading="eager" fetchpriority="high" />
+        <svg class="arrow" viewBox="0 0 160 100" aria-hidden="true">
+          <path d="M4 90C85 100 108 26 73 32C39 38 75 99 151 9M125 13L154 5L150 32"/>
+        </svg>
+        <svg class="rays" viewBox="0 0 80 70" aria-hidden="true">
+          <path d="M10 36Q12 22 18 5M29 44Q43 25 55 17M39 61L73 51"/>
+        </svg>
       </figure>
+    </header>
+  <!-- Projects Section -->
+  <section id="projects" class="mb-24 pb-16 border-b border-border">
+    <div data-reveal class="flex items-center justify-between mb-8">
+      <h2 class="text-primary font-bold uppercase tracking-wider text-sm">Selected projects</h2>
+      <a href="/projects" class="text-xs text-accent hover:underline font-medium inline-flex items-center gap-1">
+        View all projects
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+      </a>
+    </div>
+    <div class="grid gap-6 sm:grid-cols-2">
+      {homeProjects.map((project) => (
+        <a
+          href={`/projects/${project.slug}`}
+          data-reveal="cascade"
+          class="work group flex flex-col bg-surface border border-border hover:border-accent rounded-lg p-6 hover:shadow-xl"
+        >
+          {project.images?.[0] ? (
+            <img class="preview" src={project.images[0].src} alt={project.images[0].alt} loading="lazy" />
+          ) : (
+            <div class="preview project-title" aria-hidden="true">{project.name}</div>
+          )}
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <h3 class="text-primary font-display font-medium text-xl group-hover:text-accent transition-colors">{project.name}</h3>
+            <span class="shrink-0 text-xs uppercase tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded-full font-semibold">{project.status}</span>
+          </div>
+          <p class="text-xs font-mono text-accent mb-3">{project.role}</p>
+          <p class="text-muted text-sm leading-relaxed mb-5 flex-1">{project.tagline}</p>
+          <div class="flex flex-wrap gap-2">
+            {project.tech.slice(0, 4).map((tag) => (
+              <span class="text-xs text-muted font-mono border border-border rounded-full px-2.5 py-0.5">{tag}</span>
+            ))}
+          </div>
+        </a>
+      ))}
     </div>
   </section>
 
@@ -363,41 +213,6 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
         </li>
       ))}
     </ol>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects" class="mb-24 pb-16 border-b border-border">
-    <div data-reveal class="flex items-center justify-between mb-8">
-      <h2 class="text-primary font-bold uppercase tracking-wider text-sm">Selected Projects</h2>
-      <a href="/projects" class="text-xs text-accent hover:underline font-medium inline-flex items-center gap-1">
-        View all
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-        </svg>
-      </a>
-    </div>
-    <div class="grid gap-6 sm:grid-cols-2">
-      {homeProjects.map((project) => (
-        <a
-          href={`/projects/${project.slug}`}
-          data-tilt
-          data-reveal="cascade"
-          class="group flex flex-col bg-surface border border-border hover:border-accent rounded-lg p-6 hover:shadow-xl"
-        >
-          <div class="flex items-start justify-between gap-3 mb-3">
-            <h3 class="text-primary font-display font-medium text-xl group-hover:text-accent transition-colors">{project.name}</h3>
-            <span class="shrink-0 text-xs uppercase tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded-full font-semibold">{project.status}</span>
-          </div>
-          <p class="text-xs font-mono text-accent mb-3">{project.role}</p>
-          <p class="text-muted text-sm leading-relaxed mb-5 flex-1">{project.tagline}</p>
-          <div class="flex flex-wrap gap-2">
-            {project.tech.slice(0, 4).map((tag) => (
-              <span class="text-xs text-muted font-mono border border-border rounded-full px-2.5 py-0.5">{tag}</span>
-            ))}
-          </div>
-        </a>
-      ))}
-    </div>
   </section>
 
   <!-- Publications Section -->
@@ -478,573 +293,122 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
 </Layout>
 
 <style>
-  * {
-    scroll-padding-top: 100px;
-  }
-
-  /* Hero Wrapper */
-  .hero-wrapper {
-    position: relative;
-    height: 100svh;
-    overflow: hidden;
-  }
-  
-  .hero-section {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100svh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
-  }
-  
-  /* Parallax Background */
-  .parallax-bg {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-  }
-  
-  .floating-element {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.24;
-    animation: drift 15s infinite ease-in-out;
-  }
-  
-  .elem-1 {
-    width: 400px;
-    height: 400px;
-    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-    top: -10%;
-    left: -10%;
-    animation-duration: 20s;
-    animation-delay: 0s;
-  }
-  
-  .elem-2 {
-    width: 300px;
-    height: 300px;
-    background: linear-gradient(135deg, #06b6d4, #3b82f6);
-    top: 10%;
-    right: -5%;
-    animation-duration: 25s;
-    animation-delay: 2s;
-  }
-  
-  .elem-3 {
-    width: 350px;
-    height: 350px;
-    background: linear-gradient(135deg, #10b981, #06b6d4);
-    bottom: -10%;
-    left: 20%;
-    animation-duration: 22s;
-    animation-delay: 4s;
-  }
-  
-  @keyframes drift {
-    0%, 100% {
-      transform: translate(0, 0) scale(1);
-    }
-    25% {
-      transform: translate(50px, -50px) scale(1.1);
-    }
-    50% {
-      transform: translate(-30px, 70px) scale(0.9);
-    }
-    75% {
-      transform: translate(70px, 30px) scale(1.05);
-    }
-  }
-
-  /* Hand-drawn doodles with rustic feel */
-  .doodle-svg {
-    position: absolute;
-    opacity: 0;
-    color: var(--color-accent);
-    pointer-events: none;
-  }
-
-  .doodle-1 {
-    width: 200px;
-    height: 200px;
-    top: 12%;
-    left: 8%;
-    animation: doodleCycle 12s ease-in-out infinite;
-    animation-delay: 0s;
-    transform: rotate(-15deg);
-  }
-
-  .doodle-2 {
-    width: 150px;
-    height: 150px;
-    top: 65%;
-    right: 10%;
-    animation: doodleCycle 14s ease-in-out infinite;
-    animation-delay: 2s;
-    transform: rotate(10deg);
-  }
-
-  .doodle-3 {
-    width: 200px;
-    height: 200px;
-    bottom: 15%;
-    left: 15%;
-    animation: doodleCycle 16s ease-in-out infinite;
-    animation-delay: 4s;
-    transform: rotate(5deg);
-  }
-
-  .doodle-4 {
-    width: 200px;
-    height: 200px;
-    top: 40%;
-    right: 18%;
-    animation: doodleCycle 13s ease-in-out infinite;
-    animation-delay: 6s;
-    transform: rotate(-8deg);
-  }
-
-  .doodle-5 {
-    width: 200px;
-    height: 200px;
-    top: 20%;
-    right: 35%;
-    animation: doodleCycle 15s ease-in-out infinite;
-    animation-delay: 8s;
-    transform: rotate(12deg);
-  }
-
-  .doodle-6 {
-    width: 180px;
-    height: 180px;
-    bottom: 30%;
-    left: 35%;
-    animation: doodleCycle 17s ease-in-out infinite;
-    animation-delay: 10s;
-    transform: rotate(-12deg);
-  }
-
-  .doodle-7 {
-    width: 100px;
-    height: 100px;
-    top: 55%;
-    left: 25%;
-    animation: doodleCycle 11s ease-in-out infinite;
-    animation-delay: 3s;
-    transform: rotate(8deg);
-  }
-
-  /* Hand-drawn path animation with rustic feel */
-  .doodle-path {
-    stroke-dasharray: 1000;
-    stroke-dashoffset: 1000;
-  }
-
-  /* Doodle cycle: fade in, draw, stay visible, fade out */
-  @keyframes doodleCycle {
-    0% {
-      opacity: 0;
-    }
-    5% {
-      opacity: 0.6;
-    }
-    20% {
-      opacity: 0.6;
-    }
-    /* Draw phase */
-    30% {
-      opacity: 0.6;
-    }
-    /* Stay visible */
-    70% {
-      opacity: 0.6;
-    }
-    /* Fade out */
-    85% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 0;
-    }
-  }
-
-  /* Animating each doodle's path */
-  .doodle-1 .doodle-path {
-    animation: drawPath 12s ease-in-out infinite;
-    animation-delay: 0s;
-  }
-
-  .doodle-2 .doodle-path {
-    animation: drawPath 14s ease-in-out infinite;
-    animation-delay: 2s;
-  }
-
-  .doodle-3 .doodle-path {
-    animation: drawPath 16s ease-in-out infinite;
-    animation-delay: 4s;
-  }
-
-  .doodle-4 .doodle-path {
-    animation: drawPath 13s ease-in-out infinite;
-    animation-delay: 6s;
-  }
-
-  .doodle-5 .doodle-path {
-    animation: drawPath 15s ease-in-out infinite;
-    animation-delay: 8s;
-  }
-
-  .doodle-6 .doodle-path {
-    animation: drawPath 17s ease-in-out infinite;
-    animation-delay: 10s;
-  }
-
-  .doodle-7 .doodle-path {
-    animation: drawPath 11s ease-in-out infinite;
-    animation-delay: 3s;
-  }
-
-  @keyframes drawPath {
-    0% {
-      stroke-dashoffset: 1000;
-    }
-    5% {
-      stroke-dashoffset: 1000;
-    }
-    /* Drawing phase */
-    30% {
-      stroke-dashoffset: 0;
-    }
-    /* Stay drawn */
-    70% {
-      stroke-dashoffset: 0;
-    }
-    /* Erase */
-    85% {
-      stroke-dashoffset: -1000;
-    }
-    100% {
-      stroke-dashoffset: -1000;
-    }
-  }
-  
-  /* Hero Content */
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    width: 100%;
-    max-width: 1000px;
-    padding: 0 2rem;
-  }
-  
-  .hero-name {
-    font-family: var(--font-display);
-    font-size: clamp(3.25rem, 9vw, 7.5rem);
-    font-weight: 500;
-    line-height: 1.02;
-    letter-spacing: -0.025em;
-    color: var(--color-primary);
-    margin-bottom: 2rem;
-    animation: fadeInUp 0.8s var(--ease-out) 0.1s both;
-  }
-
-  .hero-dot {
-    color: var(--color-accent);
-  }
-
-  /* The name is animated letter by letter by anime.js (script at the end).
-     With script on, it waits hidden for that script; if the script never
-     runs, a 1.2s fallback shows it anyway. */
-  :global(.js) .hero-name {
-    visibility: hidden;
-    animation: heroNameFallback 0s linear 1.2s forwards;
-  }
-
-  :global(.js) .hero-name.is-split {
-    visibility: visible;
-    animation: none;
-  }
-
-  @keyframes heroNameFallback {
-    to {
-      visibility: visible;
-    }
-  }
-
-  /* Each letter carries a copy of itself below (splitText's clone), so a
-     roll up by one line height swaps the letter for its twin seamlessly. */
-  .hero-name :global([data-word]) {
-    display: inline-block;
-    white-space: nowrap;
-  }
-
-  .hero-name :global([data-char]) {
-    display: inline-block;
-    will-change: transform;
-  }
-
-  /* splitText's clip wrapper, given room so ascenders and the y's
-     descender are not cut; the twin is pushed below that room in JS. */
-  .hero-name :global(.hero-char-wrap) {
-    display: inline-block;
-    padding: 0.1em 0 0.2em;
-    margin: -0.1em 0 -0.2em;
-  }
-
-  .hero-role {
-    font-family: var(--font-mono);
-    font-size: clamp(0.95rem, 2vw, 1.35rem);
-    color: var(--color-muted);
-    margin-bottom: 3rem;
-    animation: fadeInUp 0.8s var(--ease-out) 0.18s both;
-    font-weight: 400;
-    letter-spacing: 0.01em;
-  }
-  
-  .hero-contacts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    justify-content: center;
-    align-items: center;
-    font-size: 1.125rem;
-    animation: fadeInUp 0.8s var(--ease-out) 0.26s both;
-  }
-  
-  .hero-link {
-    color: var(--color-accent);
-    text-decoration: none;
-    position: relative;
-    font-weight: 500;
-    transition: color 0.2s ease;
-  }
-  
-  .hero-link::before {
-    content: '';
-    position: absolute;
-    bottom: -3px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: var(--color-accent);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.25s var(--ease-out);
-  }
-  
-  .hero-link:hover::before {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-  
-  .hero-link:hover {
-    color: var(--color-primary);
-  }
-  
-  .divider {
-    color: var(--color-border);
-    font-weight: 300;
-  }
-  
-  .hero-phone {
-    color: var(--color-muted);
-  }
-  
-  /* Scroll Prompt */
-  .scroll-prompt {
-    position: absolute;
-    bottom: 3rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-    color: var(--color-muted);
-    font-size: 0.875rem;
-    animation: fadeIn 1.5s ease-out 1s both;
-    cursor: pointer;
-    transition: color 0.3s ease;
-    pointer-events: auto;
-    z-index: 1;
-  }
-  
-  .scroll-prompt:hover {
-    color: var(--color-accent);
-  }
-  
-  .scroll-arrow {
-    animation: bounce 2s infinite;
-  }
-  
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-  
-  @keyframes bounce {
-    0%, 20%, 50%, 80%, 100% {
-      transform: translateY(0);
-    }
-    40% {
-      transform: translateY(-10px);
-    }
-    60% {
-      transform: translateY(-5px);
-    }
-  }
-  
-  /* Portfolio Content */
-  .portfolio-content {
-    position: relative;
-    /* Paint the page colour across the full viewport width, not just the
-       max-w-4xl column, and fade it in over 120px above the content so the
-       fixed hero behind slides under a soft edge instead of a hard box.
-       border-image outset is ink overflow, so it adds no horizontal scroll. */
-    border-image: linear-gradient(to bottom, transparent, var(--color-background) 120px) fill 0 // 120px 100vmax 0;
-    z-index: 20;
-    /* 100px clearance, plus the 50px the reveal transform adds until .visible */
-    scroll-margin-top: 150px;
-    opacity: 0;
-    transform: translateY(50px);
-    transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
-  }
-  
-  .portfolio-content.visible {
-    scroll-margin-top: 100px;
-    opacity: 1;
-    transform: translateY(0);
-  }
-  
-  /* About: the text and a portrait side by side. The studio backdrop is
-     light grey, so the frame keeps that colour behind the image while it
-     loads and gets a hairline border to hold its edge on the dark theme. */
-  .about {
+  .intro {
     display: grid;
-    gap: 2.5rem;
+    grid-template-columns: 55% 45%;
+    align-items: center;
+    padding: clamp(70px,7vw,104px) 0;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 42px;
   }
-
-  /* The tilt sits on a wrapper so its transform never collides with the
-     figure's clip-path reveal. It is sized to the photo so the pointer maps
-     onto the picture, not onto the empty column beside it on phones. */
-  .about-photo-tilt {
-    width: min(75vw, 18rem);
-    border-radius: 0.75rem;
-    transition:
-      transform 0.4s var(--ease-out),
-      scale 0.4s var(--ease-out),
-      box-shadow 0.4s var(--ease-out);
-  }
-
-  .about-photo {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    border-radius: 0.75rem;
-    border: 1px solid var(--color-border);
-    background: oklch(0.91 0.002 285);
-  }
-
-  .about-photo :global(img) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  /* A soft light that follows the pointer across the print, so the tilt
-     reads as a physical photo catching the light. */
-  .about-photo-glare {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), oklch(1 0 0 / 0.45), transparent 55%);
-    transition: opacity 0.4s ease;
-  }
-
-  /* Scroll panel: an accent sleeve over the print that slides up and off
-     as the section nears, scrubbed by anime.js (script at the end). It is
-     only shown once that script has wired it up (.is-scrubbed), so without
-     script, or under reduced motion, the photo uses the ordinary reveal. */
-  .about-photo-panel {
-    display: none;
-  }
-
-  .about-photo.is-scrubbed .about-photo-panel {
+  .place {
     display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 500 13px var(--font-mono);
+    color: var(--color-accent);
+  }
+  h1 {
+    font: 500 min(10vw,116px)/.91 var(--font-display);
+    letter-spacing: -.067em;
+    margin: 24px 0;
+    max-width: 5em;
+  }
+  h1 span, .contacts a:hover { color: var(--color-accent); }
+  .bio {
+    max-width: 46ch;
+    color: var(--color-muted);
+    font-size: clamp(17px,1.55vw,20px);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .bio strong { color: var(--color-primary); font-weight: 550; }
+  .contacts, .contacts a {
+    display: flex;
+    gap: clamp(14px,2.4vw,32px);
+    align-items: center;
+    flex-wrap: wrap;
+    font-weight: 550;
+  }
+  .contacts { margin-top: 32px; }
+  .contacts a { gap: 6px; min-height: 44px; }
+  .contacts span { color: var(--color-accent); }
+  .contacts .email {
+    padding: 13px 22px;
+    border-radius: 100px;
+    background: #2458d9;
+    color: white;
+    gap: 10px;
+    transition: background .2s;
+  }
+  .contacts .email:hover { background: #1742ad; color: white; }
+  .print {
+    justify-self: center;
+    position: relative;
+    width: 70%;
+    rotate: 5deg;
+    padding: 3% 3% 8%;
+    background: #fffefa;
+    box-shadow: 0 1px 4px #26201520, 0 16px 35px -12px #2e271c42;
+  }
+  .print :global(img) { width: 100%; height: auto; }
+  .print::after {
+    content: "";
     position: absolute;
-    inset: 0;
-    z-index: 1;
-    align-items: flex-end;
-    padding: 1rem 1.1rem;
-    background: var(--color-accent);
-    box-shadow: inset 0 -3px 0 oklch(0 0 0 / 0.18);
-    will-change: transform;
+    top: -4%;
+    left: 29%;
+    width: 42%;
+    height: 10%;
+    rotate: -11deg;
+    background: repeating-linear-gradient(90deg,#f2dfae99 0 2px,#e6d29c99 2px 3px);
+    clip-path: polygon(0 0,100% 0,99% 23%,100% 45%,98% 75%,100% 100%,0 100%,1% 82%,0 61%,2% 36%);
   }
-
-  .about-photo-panel-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: oklch(0.985 0.002 285);
+  .print svg {
+    position: absolute;
+    stroke: var(--color-accent);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
   }
-
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .about-photo-tilt:hover .about-photo-glare {
-      opacity: 1;
-    }
-
-    /* Picked up: the print lifts toward the viewer, its shadow falls away
-       from the pointer like light from above it, and the picture slides
-       slightly against the frame so it has depth behind the glass. */
-    .about-photo-tilt:hover {
-      scale: 1.04;
-      box-shadow:
-        calc(var(--tx, 0) * -48px) calc(var(--ty, 0) * -48px + 36px) 64px -20px oklch(0 0 0 / 0.55);
-    }
-
-    .about-photo-tilt .about-photo :global(img) {
-      transition:
-        scale 1200ms var(--reveal-ease) var(--reveal-delay, 0ms),
-        translate 0.4s var(--ease-out);
-    }
-
-    .about-photo-tilt:hover .about-photo :global(img) {
-      translate: calc(var(--tx, 0) * -14px) calc(var(--ty, 0) * -14px);
-      scale: 1.06;
-    }
+  .arrow { width: 40%; left: -45%; top: 18%; stroke-width: 4; }
+  .rays { width: 21%; right: -14%; top: -10%; stroke-width: 6; }
+  .work { overflow: hidden; }
+  .preview {
+    margin: -24px -24px 24px;
+    width: calc(100% + 48px);
+    max-width: none;
+    aspect-ratio: 1.9;
+    object-fit: cover;
+    object-position: top;
+    border-bottom: 1px solid var(--color-border);
   }
-
-  @media (min-width: 768px) {
-    .about {
-      grid-template-columns: minmax(0, 1fr) 18rem;
-      align-items: center;
-      gap: 4rem;
-    }
+  .project-title {
+    display: grid;
+    place-items: center;
+    background: #172847;
+    color: #fffefa;
+    font: 500 clamp(34px,5vw,64px) var(--font-display);
+    letter-spacing: -.04em;
+  }
+  @media (max-width: 359px) {
+    .contacts .email { width: 100%; justify-content: center; }
+    .contacts { justify-content: center; }
+    #projects h2 { font-size: 23px; }
+  }
+  h2 {
+    font: 500 clamp(28px,3.5vw,42px)/1.12 var(--font-display);
+    letter-spacing: -.045em;
+    text-transform: none;
+  }
+  h2 + a { font-size: 15px; white-space: nowrap; }
+  @media (max-width: 759px) {
+    .intro { grid-template-columns: 1fr; padding: 36px 0 54px; gap: 58px; }
+    h1 { font-size: min(18vw,95px); }
+    .contacts { font-size: 14px; margin-top: 20px; }
+    .contacts .email { padding: 11px 15px; }
+    .print { width: min(65%,280px); }
+    .arrow { width: 30%; left: -28%; }
+    h2 + a { font-size: 13px; }
   }
 
   /* Technical stack as a cascade: one line per layer, each stepping further
@@ -1201,72 +565,6 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     }
   }
 
-  /* Reduced motion: no drift, no doodles, no travel. The content is simply
-     there, and the hero still fades (opacity only) as you scroll. */
-  @media (prefers-reduced-motion: reduce) {
-    .floating-element,
-    .doodle-svg,
-    .doodle-svg .doodle-path,
-    .hero-name,
-    .hero-role,
-    .hero-contacts {
-      animation: none;
-    }
-
-    :global(.js) .hero-name {
-      visibility: visible;
-    }
-
-    .portfolio-content,
-    .portfolio-content section {
-      opacity: 1;
-      transform: none;
-    }
-
-    .portfolio-content {
-      scroll-margin-top: 100px;
-    }
-  }
-  
-  @media (max-width: 768px) {
-    .floating-element {
-      filter: blur(40px);
-      opacity: 0.3;
-    }
-    
-    .hero-contacts {
-      font-size: 1rem;
-      gap: 1rem;
-    }
-
-    /* Hide most doodles on mobile - keep only 2-3 */
-    .doodle-1,
-    .doodle-3,
-    .doodle-4,
-    .doodle-6 {
-      display: none;
-    }
-
-    /* Make remaining doodles smaller and less intrusive */
-    .doodle-2,
-    .doodle-5,
-    .doodle-7 {
-      width: 80px;
-      height: 80px;
-      opacity: 0;
-    }
-
-    .doodle-2 {
-      width: 90px;
-      height: 90px;
-    }
-
-    .doodle-5 {
-      width: 100px;
-      height: 100px;
-    }
-  }
-
   /* Publications: a ruled entry rather than another card, so it reads as a
      reference list. The headline result sits beside the title. */
   .pubs {
@@ -1368,211 +666,6 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
 </style>
 
 <script>
-  // About photo: the accent panel slides up off the print as the section
-  // nears, and the picture settles from a slight zoom underneath it. Both
-  // are scrubbed by scroll position, so scrolling back up closes it again.
-  // Starts when the photo's top enters the bottom of the screen and is
-  // fully open by the time the photo reaches the middle.
-  import { animate, onScroll, splitText, stagger } from 'animejs';
-
-  // Hero name: on load the letters rise into place one after another and
-  // the accent dot drops in last. After that, hovering a letter rolls it
-  // up to its twin (fine pointer only), so the name stays alive.
-  const heroName = document.querySelector<HTMLElement>('.hero-name');
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (heroName && !still) {
-    const { chars } = splitText(heroName, { words: true, chars: { wrap: 'clip', clone: 'bottom' } });
-    const ROLL = '1.45em'; // the twin's offset: one line plus the wrapper's room
-    for (const c of chars) {
-      c.parentElement?.classList.add('hero-char-wrap');
-      const twin = c.querySelector<HTMLElement>('[inert]');
-      if (twin) twin.style.top = ROLL;
-    }
-    const dot = chars.find((c) => c.closest('.hero-dot'));
-    const letters = chars.filter((c) => c !== dot);
-
-    heroName.classList.add('is-split');
-    animate(letters, {
-      translateY: { from: ROLL, to: '0em' },
-      rotate: { from: 8, to: 0 },
-      duration: 1100,
-      delay: stagger(45, { start: 150 }),
-      ease: 'outExpo',
-    });
-    if (dot) {
-      animate(dot, {
-        translateY: { from: '-1.2em', to: '0em' },
-        scale: { from: 0.4, to: 1 },
-        opacity: { from: 0, to: 1, duration: 200, ease: 'linear' },
-        duration: 900,
-        delay: 150 + letters.length * 45 + 200,
-        ease: 'outBounce',
-      });
-    }
-
-    // Roll one letter up to its twin, then snap back (the twin is identical,
-    // so the snap is invisible). A letter mid-roll ignores new requests.
-    const rolling = new Set<HTMLElement>();
-    const roll = (c: HTMLElement, delay = 0) => {
-      if (rolling.has(c)) return;
-      rolling.add(c);
-      animate(c, {
-        translateY: { from: '0em', to: `-${ROLL}` },
-        duration: 520,
-        delay,
-        ease: 'inOutCubic',
-        onComplete: () => {
-          c.style.transform = 'translateY(0em)';
-          rolling.delete(c);
-        },
-      });
-    };
-
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      for (const c of letters) c.addEventListener('pointerenter', () => roll(c));
-    }
-
-    // Idle: after 4s with no input while the hero is on screen, a wave rolls
-    // through the name left to right and the dot hops at the end. It repeats
-    // every 6s until the visitor moves, scrolls, types or touches.
-    const IDLE_AFTER = 4000;
-    const WAVE_EVERY = 6000;
-    const STEP = 55;
-    let idleTimer = 0;
-    const wave = () => {
-      const onHero = window.scrollY < window.innerHeight * 0.5;
-      if (onHero && !document.hidden) {
-        letters.forEach((c, i) => roll(c, i * STEP));
-        if (dot) {
-          animate(dot, {
-            translateY: [{ to: '-0.35em', duration: 260, ease: 'outQuad' }, { to: '0em', duration: 520, ease: 'outBounce' }],
-            delay: letters.length * STEP + 260,
-          });
-        }
-      }
-      idleTimer = window.setTimeout(wave, WAVE_EVERY);
-    };
-    const wake = () => {
-      clearTimeout(idleTimer);
-      idleTimer = window.setTimeout(wave, IDLE_AFTER);
-    };
-    for (const type of ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart'] as const) {
-      window.addEventListener(type, wake, { passive: true });
-    }
-    // First countdown starts once the intro has finished.
-    window.setTimeout(wake, 150 + letters.length * 45 + 1100);
-  }
-
-  const figure = document.querySelector<HTMLElement>('.about-photo');
-  const panel = figure?.querySelector<HTMLElement>('.about-photo-panel');
-  const img = figure?.querySelector<HTMLElement>('img');
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (figure && panel && img && !calm) {
-    // The panel replaces the figure's wipe reveal, so drop that first.
-    figure.removeAttribute('data-reveal');
-    figure.classList.add('is-scrubbed');
-    const scroll = () =>
-      onScroll({ target: figure, enter: 'bottom top', leave: 'center center', sync: 0.25 });
-    animate(panel, { translateY: { from: '0%', to: '-101%' }, ease: 'inOutQuad', autoplay: scroll() });
-    animate(img, { scale: { from: 1.18, to: 1 }, translateY: { from: '6%', to: '0%' }, ease: 'outQuad', autoplay: scroll() });
-  }
-</script>
-
-<script>
-  // Parallax scroll effect. Under reduced motion only the fades run.
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let ticking = false;
-  let scrollThreshold = false;
-
-  function handleScroll() {
-    const scrollY = window.scrollY;
-    const windowHeight = window.innerHeight;
-    const hero = document.getElementById('hero');
-    const heroInner = document.querySelector('.hero-inner') as HTMLElement;
-    const parallaxBg = document.querySelector('.parallax-bg') as HTMLElement;
-    const floatingElements = document.querySelectorAll('.floating-element');
-    const content = document.getElementById('content');
-    const scrollPrompt = document.querySelector('.scroll-prompt') as HTMLElement;
-    
-    // Calculate scroll progress (0 to 1)
-    const scrollProgress = Math.min(scrollY / windowHeight, 1);
-    
-    if (hero && heroInner && parallaxBg) {
-      // Fade out and move hero content
-      const opacity = 1 - scrollProgress * 1.5;
-      const translateY = scrollProgress * 100;
-      const scale = 1 - scrollProgress * 0.3;
-      
-      heroInner.style.opacity = Math.max(0, opacity).toString();
-      if (!reduceMotion) heroInner.style.transform = `translateY(-${translateY}px) scale(${scale})`;
-      
-      // Hide scroll prompt earlier
-      if (scrollPrompt) {
-        scrollPrompt.style.opacity = Math.max(0, 1 - scrollProgress * 2).toString();
-      }
-      
-      // Move background elements at different speeds (parallax)
-      if (!reduceMotion) {
-        floatingElements.forEach((elem, index) => {
-          const speed = 0.3 + (index * 0.15);
-          const moveY = scrollProgress * windowHeight * speed;
-          const rotate = scrollProgress * 90 * (index % 2 === 0 ? 1 : -1);
-          (elem as HTMLElement).style.transform = `translateY(${moveY}px) rotate(${rotate}deg)`;
-        });
-
-        // Scale and blur background
-        const bgScale = 1 + scrollProgress * 0.5;
-        const bgBlur = scrollProgress * 20;
-        parallaxBg.style.transform = `scale(${bgScale})`;
-        parallaxBg.style.filter = `blur(${bgBlur}px)`;
-      }
-      parallaxBg.style.opacity = (1 - scrollProgress * 0.7).toString();
-      
-      // Hide hero completely when scrolled past
-      if (scrollProgress >= 0.95) {
-        hero.style.opacity = '0';
-        hero.style.pointerEvents = 'none';
-      } else {
-        hero.style.opacity = '1';
-        hero.style.pointerEvents = 'auto';
-      }
-    }
-    
-    // Bring the content in halfway through the hero fade, so the screen
-    // between the two is never empty.
-    if (content && scrollProgress >= 0.5 && !scrollThreshold) {
-      scrollThreshold = true;
-      content.classList.add('visible');
-    } else if (content && scrollProgress < 0.5 && scrollThreshold) {
-      scrollThreshold = false;
-      content.classList.remove('visible');
-    }
-    
-    ticking = false;
-  }
-  
-  function requestTick() {
-    if (!ticking) {
-      requestAnimationFrame(handleScroll);
-      ticking = true;
-    }
-  }
-  
-  window.addEventListener('scroll', requestTick);
-  
-  // Initial call
-  handleScroll();
-  
-  // Smooth scroll on prompt click
-  const scrollPrompt = document.querySelector('.scroll-prompt');
-  scrollPrompt?.addEventListener('click', () => {
-    window.scrollTo({
-      top: window.innerHeight,
-      behavior: 'smooth'
-    });
-  });
-
   // Technical stack: the project buttons light the skills a project uses
   // across every layer, so it reads as a slice through the stack. Tap again
   // to clear. The buttons stay hidden without the script; the list stands
