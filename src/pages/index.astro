@@ -118,6 +118,17 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
           <a href={identity.profiles.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           <a href={identity.profiles.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
+        <div id="idle-line" hidden>
+          <button type="button" id="go-idle" aria-describedby="idle-hint" title="Play the screensaver now">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="2" y="3" width="20" height="15" rx="3"/><path d="M12 18v3m-5 0h10"/>
+              <path d="M10 7.5v6l5-3z" fill="currentColor" stroke="none"/>
+            </svg>
+            Go idle
+          </button>
+          <span role="tooltip" id="idle-hint"></span>
+          <a class="underline underline-offset-3 hover:text-accent" href="#saver-controls">Settings</a>
+        </div>
       </div>
       <figure class="print">
         <Picture src={portrait} formats={['avif','webp']} widths={[320,480,640,900]}
@@ -331,6 +342,28 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     font-weight: 550;
   }
   .contacts { margin-top: 32px; }
+  #idle-line:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+  #go-idle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 0;
+    color: var(--color-accent);
+    cursor: pointer;
+    font-weight: 550;
+  }
+  #go-idle:hover { text-decoration: underline; }
+  @media (max-width: 900px) {
+    #idle-hint { order: 1; width: 100%; }
+  }
   .contacts a { gap: 6px; min-height: 44px; }
   .contacts span { color: var(--color-accent); }
   .contacts .email {

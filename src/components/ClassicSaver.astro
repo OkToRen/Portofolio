@@ -1,0 +1,470 @@
+---
+import { identity } from '../data/identity';
+let index = 0;
+---
+
+<div class="classic" aria-hidden="true">
+  <div class="parallax-bg">
+    <div class="floating-element elem-1"></div>
+    <div class="floating-element elem-2"></div>
+    <div class="floating-element elem-3"></div>
+
+    <!-- Hand-drawn doodles with draw-on cycle animations -->
+    <svg class="doodle-svg doodle-1" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path class="doodle-path" d="M 30 100
+             Q 40 80, 50 100
+             Q 60 120, 70 100
+             Q 80 80, 90 100
+             Q 100 120, 110 100
+             Q 120 80, 130 100
+             Q 140 120, 150 100
+             Q 160 80, 170 100
+             C 175 110, 175 120, 170 130
+             Q 160 150, 150 140
+             Q 140 130, 130 140
+             Q 120 150, 110 140
+             Q 100 130, 90 140
+             Q 80 150, 70 140
+             Q 60 130, 50 140
+             Q 40 150, 30 140
+             C 25 130, 25 120, 30 110 Z"
+            stroke="currentColor" fill="none" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <svg class="doodle-svg doodle-2" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+      <circle class="doodle-path" cx="75" cy="75" r="50"
+              stroke="currentColor" fill="none" stroke-width="2.5"
+              stroke-dasharray="5,5" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="doodle-svg doodle-3" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path class="doodle-path" d="M 100 40
+             C 120 40, 135 55, 135 75
+             C 135 90, 125 100, 110 105
+             C 125 110, 140 120, 145 135
+             C 150 150, 145 165, 130 170
+             C 115 175, 100 170, 95 160
+             C 90 170, 75 175, 60 170
+             C 45 165, 40 150, 45 135
+             C 50 120, 65 110, 80 105
+             C 65 100, 55 90, 55 75
+             C 55 55, 70 40, 90 40
+             Q 95 40, 100 40
+             M 100 60
+             C 105 60, 110 65, 110 70
+             C 110 75, 105 80, 100 80
+             C 95 80, 90 75, 90 70
+             C 90 65, 95 60, 100 60 Z"
+            stroke="currentColor" fill="none" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <svg class="doodle-svg doodle-4" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path class="doodle-path" d="M 50 100
+             C 50 70, 70 50, 100 50
+             C 130 50, 150 70, 150 100
+             Q 150 115, 140 125
+             C 145 130, 150 135, 150 142
+             C 150 155, 140 165, 125 165
+             Q 110 165, 100 155
+             Q 90 165, 75 165
+             C 60 165, 50 155, 50 142
+             C 50 135, 55 130, 60 125
+             Q 50 115, 50 100
+             M 70 100
+             C 70 85, 82 75, 95 75
+             Q 100 75, 105 75
+             C 118 75, 130 85, 130 100
+             Q 130 108, 125 113
+             Q 130 118, 130 125
+             C 130 135, 122 142, 110 142
+             Q 105 142, 100 138
+             Q 95 142, 90 142
+             C 78 142, 70 135, 70 125
+             Q 70 118, 75 113
+             Q 70 108, 70 100 Z"
+            stroke="currentColor" fill="none" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <svg class="doodle-svg doodle-5" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path class="doodle-path" d="M 100 20
+             C 130 30, 150 50, 160 80
+             C 170 110, 165 140, 140 160
+             C 115 180, 80 185, 55 170
+             C 30 155, 20 125, 25 95
+             C 30 65, 50 40, 75 30
+             Q 85 26, 95 28
+             Q 105 30, 110 40
+             C 115 50, 115 65, 105 75
+             C 95 85, 75 85, 65 75
+             C 55 65, 55 50, 65 40
+             Q 75 30, 85 35
+             C 90 37, 93 42, 93 48
+             C 93 54, 90 60, 85 63
+             Q 80 66, 75 63
+             C 72 61, 70 57, 71 53
+             Q 72 49, 76 48"
+            stroke="currentColor" fill="none" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <svg class="doodle-svg doodle-6" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+      <path class="doodle-path" d="M 90 30
+             C 105 30, 118 37, 125 48
+             Q 132 58, 132 70
+             C 132 82, 125 92, 115 98
+             Q 125 105, 130 115
+             C 135 125, 135 137, 128 146
+             Q 121 155, 110 158
+             C 100 161, 90 158, 82 152
+             Q 74 158, 64 158
+             C 53 158, 44 152, 38 143
+             Q 32 134, 32 123
+             C 32 112, 38 102, 48 96
+             Q 38 90, 34 80
+             C 30 70, 32 58, 40 48
+             Q 48 38, 60 33
+             C 70 28, 80 29, 90 30
+             M 90 50
+             Q 82 50, 76 55
+             C 70 60, 68 68, 70 76
+             Q 72 84, 78 88
+             C 84 92, 92 92, 98 88
+             Q 104 84, 106 76
+             C 108 68, 106 60, 100 55
+             Q 94 50, 90 50 Z"
+            stroke="currentColor" fill="none" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <svg class="doodle-svg doodle-7" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle class="doodle-path" cx="50" cy="30" r="8" stroke="currentColor" fill="none" stroke-width="2"/>
+      <circle class="doodle-path" cx="25" cy="60" r="6" stroke="currentColor" fill="none" stroke-width="2"/>
+      <circle class="doodle-path" cx="75" cy="65" r="7" stroke="currentColor" fill="none" stroke-width="2"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <div class="hero-name">
+      {identity.name.split(' ').map((word, i, words) => (
+        <span class="word">{[...word].map(letter => (
+          <span class="clip"><span class="letter" style={`--i:${index++}`} data-letter={letter}>{letter}</span></span>
+        ))}{i === words.length - 1 && <span class="hero-dot">.</span>}</span>
+      ))}
+    </div>
+    <p class="hero-role">Lab Resource Management &amp; CS Student</p>
+  </div>
+</div>
+
+<style>
+  .classic {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--color-background);
+  }
+  /* Parallax Background */
+  .parallax-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .floating-element {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.24;
+    animation: drift 15s infinite ease-in-out;
+  }
+
+  .elem-1 {
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    top: -10%;
+    left: -10%;
+    animation-duration: 20s;
+    animation-delay: 0s;
+  }
+
+  .elem-2 {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, #06b6d4, #3b82f6);
+    top: 10%;
+    right: -5%;
+    animation-duration: 25s;
+    animation-delay: 2s;
+  }
+
+  .elem-3 {
+    width: 350px;
+    height: 350px;
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    bottom: -10%;
+    left: 20%;
+    animation-duration: 22s;
+    animation-delay: 4s;
+  }
+
+  @keyframes drift {
+    0%, 100% {
+      transform: translate(0, 0) scale(1);
+    }
+    25% {
+      transform: translate(50px, -50px) scale(1.1);
+    }
+    50% {
+      transform: translate(-30px, 70px) scale(0.9);
+    }
+    75% {
+      transform: translate(70px, 30px) scale(1.05);
+    }
+  }
+
+  /* Hand-drawn doodles with rustic feel */
+  .doodle-svg {
+    position: absolute;
+    max-width: 21dvh;
+    max-height: 21dvh;
+    opacity: 0;
+    color: var(--color-accent);
+    pointer-events: none;
+  }
+
+  .doodle-1 {
+    width: 200px;
+    height: 200px;
+    top: 12%;
+    left: 8%;
+    animation: doodleCycle 12s ease-in-out infinite;
+    animation-delay: 0s;
+    transform: rotate(-15deg);
+  }
+
+  .doodle-2 {
+    width: 150px;
+    height: 150px;
+    top: 71%;
+    right: 10%;
+    animation: doodleCycle 14s ease-in-out infinite;
+    animation-delay: 2s;
+    transform: rotate(10deg);
+  }
+
+  .doodle-3 {
+    width: 200px;
+    height: 200px;
+    bottom: 7%;
+    left: 15%;
+    animation: doodleCycle 16s ease-in-out infinite;
+    animation-delay: 4s;
+    transform: rotate(5deg);
+  }
+
+  .doodle-4 {
+    width: 200px;
+    height: 200px;
+    top: 9%;
+    right: 8%;
+    animation: doodleCycle 13s ease-in-out infinite;
+    animation-delay: 6s;
+    transform: rotate(-8deg);
+  }
+
+  .doodle-5 {
+    width: 200px;
+    height: 200px;
+    top: 5%;
+    right: 35%;
+    animation: doodleCycle 15s ease-in-out infinite;
+    animation-delay: 8s;
+    transform: rotate(12deg);
+  }
+
+  .doodle-6 {
+    width: 180px;
+    height: 180px;
+    bottom: 6%;
+    left: 45%;
+    animation: doodleCycle 17s ease-in-out infinite;
+    animation-delay: 10s;
+    transform: rotate(-12deg);
+  }
+
+  .doodle-7 {
+    width: 100px;
+    height: 100px;
+    top: 70%;
+    left: 25%;
+    animation: doodleCycle 11s ease-in-out infinite;
+    animation-delay: 3s;
+    transform: rotate(8deg);
+  }
+
+  /* Hand-drawn path animation with rustic feel */
+  .doodle-path {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+  }
+
+  /* Doodle cycle: fade in, draw, stay visible, fade out */
+  @keyframes doodleCycle {
+    0% {
+      opacity: 0;
+    }
+    5% {
+      opacity: 0.6;
+    }
+    20% {
+      opacity: 0.6;
+    }
+    /* Draw phase */
+    30% {
+      opacity: 0.6;
+    }
+    /* Stay visible */
+    70% {
+      opacity: 0.6;
+    }
+    /* Fade out */
+    85% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Animating each doodle's path */
+  .doodle-1 .doodle-path {
+    animation: drawPath 12s ease-in-out infinite;
+    animation-delay: 0s;
+  }
+
+  .doodle-2 .doodle-path {
+    animation: drawPath 14s ease-in-out infinite;
+    animation-delay: 2s;
+  }
+
+  .doodle-3 .doodle-path {
+    animation: drawPath 16s ease-in-out infinite;
+    animation-delay: 4s;
+  }
+
+  .doodle-4 .doodle-path {
+    animation: drawPath 13s ease-in-out infinite;
+    animation-delay: 6s;
+  }
+
+  .doodle-5 .doodle-path {
+    animation: drawPath 15s ease-in-out infinite;
+    animation-delay: 8s;
+  }
+
+  .doodle-6 .doodle-path {
+    animation: drawPath 17s ease-in-out infinite;
+    animation-delay: 10s;
+  }
+
+  .doodle-7 .doodle-path {
+    animation: drawPath 11s ease-in-out infinite;
+    animation-delay: 3s;
+  }
+
+  @keyframes drawPath {
+    0% {
+      stroke-dashoffset: 1000;
+    }
+    5% {
+      stroke-dashoffset: 1000;
+    }
+    /* Drawing phase */
+    30% {
+      stroke-dashoffset: 0;
+    }
+    /* Stay drawn */
+    70% {
+      stroke-dashoffset: 0;
+    }
+    /* Erase */
+    85% {
+      stroke-dashoffset: -1000;
+    }
+    100% {
+      stroke-dashoffset: -1000;
+    }
+  }
+
+  /* Hero Content */
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    max-width: 1000px;
+    padding: 0 2rem;
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: min(9vw, 18dvh, 7.5rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: var(--color-primary);
+    margin-bottom: 2rem;
+    text-wrap: balance;
+  }
+
+  .hero-dot {
+    color: var(--color-accent);
+  }
+  .hero-role {
+    font: 400 clamp(14px, 2vw, 21px)/1.5 var(--font-mono);
+    color: var(--color-muted);
+    text-wrap: balance;
+  }
+  .word { display: inline-block; white-space: nowrap; }
+  .word + .word { margin-left: .2em; }
+  .clip {
+    display: inline-block;
+    overflow: clip;
+    padding: .1em .05em .24em;
+    margin: -.1em -.05em -.24em;
+    vertical-align: bottom;
+  }
+  .letter, .hero-dot { display: inline-block; }
+  .letter {
+    position: relative;
+    animation: roll 6s cubic-bezier(.65,0,.35,1) calc(4s + var(--i) * 55ms) infinite;
+  }
+  .letter::after {
+    content: attr(data-letter);
+    position: absolute;
+    inset: 1.45em auto auto 0;
+  }
+  .hero-dot { animation: hop 6s ease-out 5s infinite; }
+  @keyframes roll {
+    0% { transform: translateY(0); }
+    9%, 100% { transform: translateY(-1.45em); }
+  }
+  @keyframes hop {
+    0%, 12%, 100% { transform: translateY(0); }
+    5% { transform: translateY(-.35em); }
+  }
+  @media (max-width: 760px) {
+    .doodle-svg { width: 82px; height: 82px; }
+    .doodle-1, .doodle-3, .doodle-4, .doodle-6 { display: none; }
+    .hero-content { padding-inline: 12px; }
+    .hero-name { font-size: min(17vw, 16dvh); }
+    .word { display: block; }
+    .word + .word { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .classic * { animation: none; }
+  }
+</style>

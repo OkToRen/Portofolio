@@ -1,6 +1,17 @@
+---
+import ClassicSaver from './ClassicSaver.astro';
+---
+
 <div id="saver-controls" hidden>
+  <label>
+    Screensaver
+    <select id="saver-style" class="bg-background text-primary border border-border rounded-md px-2 py-1">
+      <option value="classic">Classic intro</option>
+      <option value="logo">Bouncing DH</option>
+    </select>
+  </label>
   <button type="button" id="preview-saver" class="hover:text-accent cursor-pointer">
-    Preview screensaver
+    Go idle now
   </button>
   <label class="cursor-pointer">
     <input type="checkbox" id="auto-saver" class="accent-accent" />
@@ -8,7 +19,8 @@
   </label>
 </div>
 
-<dialog id="saver" aria-label="Screensaver" aria-describedby="saver-help">
+<dialog id="saver" aria-label="Screensaver" aria-describedby="saver-help" data-style="classic">
+  <div class="original"><ClassicSaver /></div>
   <div class="flight" aria-hidden="true">
     <div class="signature">
       DH<span>.</span>
@@ -22,6 +34,9 @@
 </dialog>
 
 <style>
+  #saver[data-style="classic"] .flight,
+  #saver[data-style="logo"] .original { display: none; }
+  #saver-help { z-index: 3; }
   #saver-controls:not([hidden]) {
     display: flex;
     flex-wrap: wrap;
@@ -93,7 +108,18 @@
 <script>
   const saver = document.querySelector<HTMLDialogElement>('#saver')!;
   const auto = document.querySelector<HTMLInputElement>('#auto-saver')!;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const style = document.querySelector<HTMLSelectElement>('#saver-style')!;
+  const hint = document.querySelector('#idle-hint');
+  const styleKey = 'portfolio-saver-style';
+  try {
+    if (localStorage.getItem(styleKey) === 'logo') style.value = 'logo';
+  } catch {}
+  saver.dataset.style = style.value;
+  style.addEventListener('change', () => {
+    saver.dataset.style = style.value;
+    try { localStorage.setItem(styleKey, style.value); } catch {}
+    schedule();
+  });
   const preference = 'portfolio-auto-saver';
   let timer: number | undefined;
   let choice: string | null = null;
@@ -123,15 +149,19 @@
   }
 
   function applyPreference() {
-    auto.checked = choice === null ? !reduced.matches : choice === 'on';
+    auto.checked = choice !== 'off';
+    if (hint) hint.textContent = auto.checked
+      ? 'Screensaver starts after 2 minutes of inactivity.'
+      : 'Automatic screensaver is off.';
     schedule();
   }
 
   auto.addEventListener('change', () => {
     choice = auto.checked ? 'on' : 'off';
     try { localStorage.setItem(preference, choice); } catch {}
-    schedule();
+    applyPreference();
   });
+  document.querySelector('#go-idle')?.addEventListener('click', show);
   document.querySelector('#preview-saver')!.addEventListener('click', show);
   saver.addEventListener('click', wake);
   saver.addEventListener('keydown', event => {
@@ -147,7 +177,7 @@
     }, { passive: true });
   }
   document.addEventListener('visibilitychange', wake);
-  reduced.addEventListener('change', applyPreference);
+  document.querySelector('#idle-line')?.removeAttribute('hidden');
   applyPreference();
   document.getElementById('saver-controls')!.hidden = false;
 </script>
