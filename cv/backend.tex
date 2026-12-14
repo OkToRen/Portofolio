@@ -7,7 +7,14 @@
 \textbf{Data \& infrastructure}\sep PostgreSQL, Drizzle ORM, GORM, NATS, MinIO, Docker Compose, Gitea Actions\\
 \textbf{Authentication \& messaging}\sep PASETO, bcrypt, HMAC, WhatsApp Cloud API, Google sign-in
 
+\dataskills
 \section{Backend Projects}
+\project{oalith}{Oalith}{Offline task synchronization service}{2026}
+\begin{itemize}
+\item Built a Rust server with Axum and SQLite that validates and sequences task edits. Each client tracks its position in the log and requests missed changes after reconnecting.
+\item Implemented deterministic conflict resolution using hybrid logical clocks so clients can merge offline edits independently of delivery order.
+\end{itemize}
+\smallskip
 \project{survace}{SurVace}{Short-video platform and audio search}{2025}
 \begin{itemize}
 \item Built four Go microservices for accounts, videos, chat and audio search. Generated Go servers and TypeScript clients from shared Protocol Buffer definitions and routed browser requests through Envoy using gRPC-Web.
@@ -27,13 +34,6 @@
 \item Built a TypeScript service that turns travel requests into editable itineraries. Added a common interface for switching AI providers and enforced daily generation limits across four subscription tiers.
 \item Designed the PostgreSQL schema and migrations with Drizzle ORM, implemented Google and password sign-in with NextAuth and connected Mayar payment webhooks to account upgrades.
 \item Automated deployment with Gitea Actions. Each push builds a Docker image, applies database schema changes with Drizzle Kit and restarts the app behind a reverse proxy.
-\end{itemize}
-
-\smallskip
-\project{hirescope}{HireScope}{Job market database and deployment}{2026}
-\begin{itemize}
-\item Organized job listings and skill tags in normalized PostgreSQL tables using Drizzle ORM for an Indonesian IT job board. Deployed the application with a Neon database and a separate scraper service.
-\item Preserved a snapshot before each import so historical records remained available as new listings arrived from the scraper service.
 \end{itemize}
 
 \input{experience}

@@ -71,7 +71,7 @@ const education = [
 // matches "JavaScript".
 const strata = [
   { layer: 'Screen', note: 'What people touch', skills: ['React', 'Next.js', 'Astro', 'TypeScript'] },
-  { layer: 'Data', note: 'What it remembers', skills: ['PostgreSQL', 'T-SQL'] },
+  { layer: 'Data', note: 'What it remembers', skills: ['PostgreSQL', 'SQLite', 'T-SQL'] },
   { layer: 'Runtime', note: 'Where the logic lives', skills: ['Java', 'C#', 'Go'] },
   { layer: 'Metal', note: 'Closest to the machine', skills: ['Rust', 'C'] },
 ].map((stratum) => ({
@@ -109,7 +109,7 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
           Alam Sutera, Indonesia
         </p>
         <h1>{identity.name}<span>.</span></h1>
-        <p class="bio">I study computer science and manage lab resources at <strong>BINUS University</strong>. I build web apps and write systems software in Rust and C.</p>
+        <p class="bio">I study computer science and manage lab resources at <strong>BINUS University</strong>. I build web and desktop apps, explore data science, and write systems software in Rust and C.</p>
         <div class="contacts">
           <a href={'mailto:' + identity.email} class="email">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -226,6 +226,16 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
         </li>
       ))}
     </ol>
+    <div class="grid gap-8 md:grid-cols-2 mt-12 pt-8 border-t border-border" data-reveal>
+      <div>
+        <h3 class="font-display text-2xl mb-3">Data science</h3>
+        <p class="text-muted leading-relaxed">I use Pentaho Data Integration Community Edition (PDI CE) to prepare and transform data, KNIME to build analysis workflows, and Tableau to visualize the results.</p>
+      </div>
+      <div>
+        <h3 class="font-display text-2xl mb-3">Cybersecurity</h3>
+        <p class="text-muted leading-relaxed">I’m a cybersecurity enthusiast who likes figuring out what’s happening on the network. I’m on Wireshark 24/7. Occasionally, I sleep.</p>
+      </div>
+    </div>
   </section>
 
   <!-- Publications Section -->

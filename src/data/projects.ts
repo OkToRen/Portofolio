@@ -44,6 +44,44 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'oalith',
+    name: 'Oalith',
+    tagline: 'A keyboard shortcut brings your task list into any Windows app, even offline.',
+    summary: 'Oalith lives in the Windows system tray. Press Ctrl+Alt+Space to capture a task, review your day or update a checklist without switching apps. Each PC keeps its own copy of your tasks, so a lost connection never stops you from editing.',
+    year: '2026',
+    role: 'Desktop & Backend Developer',
+    status: 'In Development',
+    featured: true,
+    tech: ['Rust', 'Tauri 2', 'Svelte 5', 'SQLite', 'TypeScript', 'Axum'],
+    highlights: [
+      'Capture selected text from another app as a task draft',
+      'Filter by date and tag, then edit priorities, reminders and recurring tasks',
+      'Keep working offline and exchange changes through a self-hosted Rust server',
+    ],
+    links: [],
+    images: [
+      { src: '/screenshots/oalith/01-today.png', alt: 'Oalith Today panel with sample tasks, priority markers and tag filters' },
+      { src: '/screenshots/oalith/02-detail.png', alt: 'Task editor with scheduling controls and a data mining lab checklist' },
+      { src: '/screenshots/oalith/03-settings.png', alt: 'Oalith settings for keyboard shortcuts, theme and Windows startup' },
+    ],
+    documentation: [
+      {
+        heading: 'Capturing a task',
+        paragraphs: [
+          'I built the panel with Tauri, Svelte and TypeScript. A global shortcut opens it over the current window. A second shortcut takes the selected text, restores the clipboard and opens a draft for review.',
+          'Quick add recognizes dates, tags and priorities. The detail editor handles checklists, deadlines and repeat schedules. The screenshots show the desktop interface with sample tasks.',
+        ],
+      },
+      {
+        heading: 'How offline edits sync',
+        paragraphs: [
+          'Each device keeps a local copy and queues edits while offline. An Axum server validates changes and appends them to an ordered log in SQLite. Devices remember their last position and request the changes they missed.',
+          'The clients resolve conflicting edits using hybrid logical clocks. The same set of edits produces the same task list regardless of delivery order. The desktop app is in testing, with a two-PC sync trial still pending.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'lively',
     name: 'Lively',
     tagline: 'Five minutes of strength a day, sent to Indonesian elders over WhatsApp.',
