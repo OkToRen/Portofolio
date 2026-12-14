@@ -21,7 +21,9 @@ Skills: ${identity.skills.join(', ')}.
 - Email: ${email}
 - GitHub: ${profiles.github}
 - LinkedIn: ${profiles.linkedin}
-- CV (PDF): ${url}/cv.pdf
+- Software Engineering CV (PDF): ${url}/cv.pdf
+- Backend Engineering CV (PDF): ${url}/cv-backend.pdf
+- AI Engineering CV (PDF): ${url}/cv-ai.pdf
 
 ## Projects
 

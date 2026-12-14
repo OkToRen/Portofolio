@@ -1,144 +1,43 @@
-% =====================================================================
-% Darren Oliver Putra Haryanto - CV
-% ---------------------------------------------------------------------
-% HOW TO USE ON OVERLEAF:
-%   1. Go to overleaf.com and click "New Project" > "Blank Project".
-%   2. Delete the default main.tex content and paste this whole file in.
-%   3. Set the compiler to pdfLaTeX (Menu > Settings > Compiler: pdfLaTeX).
-%   4. Click "Recompile". That is it.
-%
-% Everything below uses only packages bundled with Overleaf, so there is
-% nothing to install. Edit the accent colour, the font, or any entry to
-% make it yours.
-% =====================================================================
+% Compile from the cv directory with Tectonic or pdfLaTeX.
+\newcommand{\role}{Software Engineering}
+\input{header}
+\section{Technical Skills}
+\textbf{Languages}\sep TypeScript, Go, Python, SQL, Java, Rust, C, C\#\\
+\textbf{Web development}\sep React, Next.js, Astro, Tailwind CSS, Fastify, FastAPI, gRPC, Protocol Buffers\\
+\textbf{Data \& deployment}\sep PostgreSQL, Drizzle ORM, NATS, MinIO, Docker Compose, Gitea Actions
 
-\documentclass[a4paper,11pt]{article}
+\section{Software Engineering Projects}
+\project{dogi}{DoGi}{Full-stack travel planner for Indonesia}{2026}
+\begin{itemize}
+\item Built a bilingual trip planner with Next.js, TypeScript and PostgreSQL. Connected a drag-and-drop calendar to Google Calendar sync, PDF export and an AI assistant that drafts editable itineraries.
+\item Implemented Google and password sign-in, email verification and four subscription tiers. Integrated Mayar payment webhooks to upgrade accounts after checkout.
+\item Used Gitea Actions to build Docker images, update the database and deploy each push to a home server.
+\end{itemize}
+\smallskip
+\project{survace}{SurVace}{Short-video platform and audio search}{2025}
+\begin{itemize}
+\item Built a React and TypeScript client backed by four Go microservices. Generated client and server interfaces from shared Protocol Buffer definitions and connected them through an Envoy gRPC-Web proxy.
+\item Implemented video uploads to MinIO, real-time chat over NATS and audio search that matches a browser recording to a video using a Python fingerprinting service.
+\item Packaged the platform with Docker Compose and documented the API with a Postman collection.
+\end{itemize}
+\smallskip
+\project{lively}{Lively}{WhatsApp exercise coach for older adults}{2026}
+\begin{itemize}
+\item Built the Fastify backend, conversational bot and landing page for Garuda Hacks 7.0. Integrated the WhatsApp Cloud API so older adults could follow a daily routine without installing another app.
+\item Connected OpenAI tool calls to PostgreSQL-backed exercise logs and family alerts. Verified incoming Meta webhooks with HMAC and handled messages outside the 24-hour service window with approved templates.
+\end{itemize}
+\smallskip
+\project{pdf-processor}{PDF Processor}{Browser-based document tools}{2026}
+\begin{itemize}
+\item Developed a file upload, processing and download workflow for merging PDFs, extracting pages and converting office documents. Added a live status indicator for the processing service.
+\item Deployed the application in a Docker container and configured file transfers to work behind a reverse proxy.
+\end{itemize}
 
-% ---- Packages (all available on Overleaf) ----
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[margin=1.6cm]{geometry}
-\usepackage{charter}            % clean serif; comment this line for the default font
-\usepackage{xcolor}
-\usepackage{titlesec}
-\usepackage{enumitem}
-\usepackage{fontawesome5}
-\usepackage[hidelinks]{hyperref}
+\section{Research}
+\entry{\href{https://darrenharyanto.com/publications}{\underline{Job-title recommendation for IT graduates}}}{First author, ICDEES 2026}{Oct 2026}
+\begin{itemize}
+\item Combined Sentence-BERT embeddings and graduate profiles in XGBRanker. For 57.3\% of 527 graduates in the test set, the model ranked their first job among its top five suggestions.
+\item Tested how data leakage affected evaluation by introducing three defects individually. Released the \href{https://doi.org/10.5281/zenodo.23337795}{\underline{code and de-identified data}} so others could reproduce the analysis.
+\end{itemize}
 
-% ---- Brand colours ----
-\definecolor{accent}{HTML}{2563EB}
-\definecolor{muted}{HTML}{555555}
-\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent}
-
-% ---- Page + paragraph ----
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\renewcommand{\baselinestretch}{1.03}
-
-% ---- Section headers: accent title with a hairline rule ----
-\titleformat{\section}
-  {\large\bfseries\color{accent}}{}{0em}{}[\vspace{-0.55em}\color{muted!40}\rule{\linewidth}{0.6pt}]
-\titlespacing{\section}{0pt}{1.05em}{0.55em}
-
-% ---- Entry macro: title (bold) ... right-meta / subtitle (italic) ... right-meta ----
-\newcommand{\entry}[4]{%
-  \textbf{#1}\hfill{\color{muted}#2}\\[0.15em]
-  {\color{muted}\textit{#3}}\hfill{\color{muted}#4}\par\vspace{0.15em}%
-}
-
-\newlist{tight}{itemize}{1}
-\setlist[tight]{label={}, leftmargin=1.2em, itemsep=1pt, topsep=2pt, parsep=0pt}
-
-\begin{document}
-
-% ================= HEADER =================
-\begin{center}
-  {\Huge\bfseries Darren Oliver Putra Haryanto}\\[0.35em]
-  {\color{muted}Computer Science Student \ \textbullet\ \ Laboratory Resource Management Officer}\\[0.55em]
-  \small
-  \faEnvelope[regular]\ \href{mailto:darrenharyanto@gmail.com}{darrenharyanto@gmail.com}
-  \ \ \textbullet\ \
-  \faPhone\ +62 811-1777-566
-  \ \ \textbullet\ \
-  \faGlobe\ \href{https://darrenharyanto.com}{darrenharyanto.com}
-  \ \ \textbullet\ \
-  \faLinkedin\ \href{https://www.linkedin.com/in/darren-haryanto-164841264}{darren-haryanto}
-\end{center}
-
-\vspace{0.3em}
-
-% ================= SUMMARY =================
-\section{Summary}
-Computer Science student and Laboratory Assistant with a strong passion for coding. Experienced in low-level languages like Rust and C, as well as modern web development. Comfortable teaching, collaborating, and managing technical teams.
-
-% ================= EXPERIENCE =================
-\section{Experience}
-\entry{Laboratory Resource Management Officer}{Jan 2026 - Present}{Bina Nusantara, Alam Sutera}{}
-\begin{tight}
-  \item Guide and manage laboratory assistants across the Binus laboratories.
-  \item Allocate schedules and lead briefings.
-  \item Handle recruitment for all Binus laboratories.
-\end{tight}
-\vspace{0.4em}
-
-\entry{Full-Time Software Lab Assistant}{Feb 2025 - Jan 2026}{Bina Nusantara, Alam Sutera}{}
-\begin{tight}
-  \item Taught students and graded projects and quizzes.
-  \item Managed software lab trainee presentations.
-  \item Passed Progressive Assistant Tests with distinction.
-\end{tight}
-\vspace{0.4em}
-
-\entry{Part-Time Software Lab Assistant}{Sep 2024 - Jan 2025}{Bina Nusantara, Alam Sutera}{}
-\begin{tight}
-  \item Instructed students and developed quiz and project materials.
-\end{tight}
-
-% ================= PROJECTS =================
-\section{Projects}
-\entry{Lively}{2026}{Elder-care companion over WhatsApp \ \textbullet\ \ \href{https://lively.darrenharyanto.com}{lively.darrenharyanto.com}}{}
-\begin{tight}
-  \item Coaches Indonesian elders through a daily strength routine over WhatsApp, with no app install required.
-  \item Four services in one monorepo (Fastify backend, OpenAI bot, Expo family app, landing) on the official Meta WhatsApp Cloud API. Built for Garuda Hacks 7.0.
-\end{tight}
-\vspace{0.4em}
-
-\entry{HireScope}{2026}{IT career-intelligence dashboard \ \textbullet\ \ \href{https://intern.darrenharyanto.com}{intern.darrenharyanto.com}}{}
-\begin{tight}
-  \item Next.js dashboard that turns scraped IT job listings into analytics on skills, salaries, and trending roles for the Indonesian market.
-  \item Next.js 16, React 19, Tailwind CSS 4, Drizzle ORM over Neon PostgreSQL, Recharts.
-\end{tight}
-\vspace{0.4em}
-
-\entry{pdf-Processor}{2026}{Browser-based PDF toolkit \ \textbullet\ \ \href{https://pdf.darrenharyanto.com}{pdf.darrenharyanto.com}}{}
-\begin{tight}
-  \item Drop, transform, and download PDF studio with merge, extract, security, and office operations, deployed as a containerized service.
-\end{tight}
-
-% ================= EDUCATION =================
-\newpage % keep the section whole instead of splitting an entry across pages
-\section{Education}
-\entry{Universitas Bina Nusantara}{2026 - 2028 (Expected)}{Master of Computer Science}{}
-\vspace{0.4em}
-
-\entry{Universitas Bina Nusantara}{2023 - 2027 (Expected)}{Bachelor of Computer Science}{GPA 3.87 / 4.00}
-\begin{tight}
-  \item Scholarship Mentor for Odd Semester 2025 / 2026.
-\end{tight}
-\vspace{0.4em}
-
-\entry{IPEKA Puri}{2020 - 2023}{High School Diploma}{Score 88.96 / 100}
-
-% ================= SKILLS =================
-\section{Skills}
-\textbf{Languages:} Rust, Go, C, C\#, Java, TypeScript \\
-\textbf{Web:} React, Next.js, Astro, Tailwind CSS \\
-\textbf{Data:} PostgreSQL, T-SQL, Drizzle ORM
-
-% ================= ORGANIZATIONS =================
-\section{Organizations}
-\entry{Ureeka Alam Sutera}{Apr 2024 - Present}{Member (Hackathons and Support)}{}
-\vspace{0.3em}
-\entry{First Year Program}{Feb 2024 - Jan 2025}{Freshmen Partner}{}
-
-\end{document}
+\input{experience}

@@ -59,6 +59,10 @@ html { scroll-padding-top: 96px; }
   cursor: pointer;
 }
 #cv-download { padding-inline: 17px; }
+#cv-download::-webkit-details-marker { display: none; }
+@media (max-width: 380px) {
+  #cv-options > div { right: -56px; }
+}
 .mast button svg { color: var(--color-primary); }
 @media (min-width: 760px) {
   .mobile-menu { display: none; }

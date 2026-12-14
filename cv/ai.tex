@@ -1,0 +1,38 @@
+% Compile from the cv directory with Tectonic or pdfLaTeX.
+\newcommand{\role}{AI Engineering}
+\input{header}
+\section{Technical Skills}
+\textbf{Languages \& tools}\sep Python, SQL, TypeScript, FastAPI, Fastify, PostgreSQL, Docker\\
+\textbf{Machine learning}\sep Sentence-BERT, XGBoost, learning to rank, text embeddings, recommender systems\\
+\textbf{Evaluation}\sep NDCG@5, chronological validation, ablation studies, bootstrap confidence intervals\\
+\textbf{AI applications}\sep OpenAI tool calling, structured itinerary generation, audio search with librosa
+
+\section{Applied AI Research}
+\entry{\href{https://darrenharyanto.com/publications}{\underline{Job-title recommendation for IT graduates}}}{First author, ICDEES 2026}{Oct 2026}
+\begin{itemize}
+\item Combined Sentence-BERT survey embeddings and student profiles in XGBRanker. The top five recommendations included the actual first job for \textbf{57.3\% of 527 graduates} from later cohorts.
+\item Grouped 762 job titles into 24 role families. Trained on earlier cohorts and evaluated on later cohorts across 12 study programs. Used bootstrap confidence intervals and Wilcoxon tests with Holm adjustment.
+\item Compared the model with eight baselines. Adding survey text did not significantly improve ranking quality (NDCG@5 of 0.445 with text versus 0.450 without).
+\item Tested three sources of data leakage by reintroducing them one at a time. Together they inflated the raw job-title ranking score from 0.119 to 0.854. \href{https://doi.org/10.5281/zenodo.23337795}{\underline{Code and data}}
+\end{itemize}
+
+\section{AI \& Search Projects}
+\project{lively}{Lively}{Conversational exercise coach for older adults}{2026}
+\begin{itemize}
+\item Built a stateless OpenAI bot for Garuda Hacks 7.0. Each turn loads the participant's profile and health flags so the coach can tailor a five-minute exercise routine over WhatsApp.
+\item Connected tool calls to a Fastify backend that logs exercise sessions, records chair-stand repetitions and alerts family members. Stored progress in PostgreSQL for weekly and monthly reports.
+\end{itemize}
+\smallskip
+\project{dogi}{DoGi}{AI travel planning}{2026}
+\begin{itemize}
+\item Built a TypeScript workflow that turns a travel request into a structured daily itinerary. Travelers can refine a draft before saving it to their trip.
+\item Separated model access from itinerary logic so providers can be swapped. Enforced daily limits on generated drafts across four subscription tiers.
+\end{itemize}
+\smallskip
+\project{survace}{ShaVam}{Audio retrieval for SurVace}{2025}
+\begin{itemize}
+\item Developed a Python service that identifies videos from short audio clips. Extracted soundtracks with FFmpeg, computed spectrograms with librosa and indexed peak pairs and their time offsets in PostgreSQL.
+\item Ranked candidate soundtracks by matching fingerprints and returned the strongest match above a similarity threshold. Exposed the FastAPI service through a Go gRPC interface.
+\end{itemize}
+
+\input{experience}

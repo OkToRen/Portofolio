@@ -187,16 +187,28 @@ const graph = {
 				</div>
 			</div>
 			
-			<a href="/cv.pdf" download="Darren_Haryanto_CV.pdf"
+			<details id="cv-options" class="relative">
+			<summary
 			   id="cv-download"
-			   data-magnetic
 			   class="p-3 rounded-lg bg-surface border border-border hover:border-accent transition-[transform,scale,border-color,color] duration-200 ease-out active:scale-[0.97] flex items-center gap-2 text-sm font-medium text-primary hover:text-accent"
-			   aria-label="Download CV">
+			   aria-label="Choose a CV to download">
 				<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
 				</svg>
 				<span class="hidden sm:inline">CV</span>
-			</a>
+			</summary>
+			<div class="absolute right-0 top-full mt-2 w-56 rounded-lg bg-surface border border-border shadow-lg p-2 text-sm">
+				<p class="px-3 py-2 text-xs text-muted">Download CV (PDF)</p>
+				{[
+					['Software Engineering', '/cv.pdf'],
+					['Backend Engineering', '/cv-backend.pdf'],
+					['AI Engineering', '/cv-ai.pdf'],
+				].map(([role, href]) => (
+					<a href={href} download={`Darren_Haryanto_${role.replaceAll(' ', '_')}_CV.pdf`}
+						class="block px-3 py-2.5 rounded-md hover:bg-background hover:text-accent">{role}</a>
+				))}
+			</div>
+			</details>
 			
 			<button id="theme-toggle" data-magnetic class="p-3 rounded-lg bg-surface border border-border hover:border-accent transition-[transform,scale,border-color] duration-200 ease-out active:scale-[0.97]" aria-label="Toggle theme">
 				<svg id="theme-icon-dark" class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -412,6 +424,20 @@ const graph = {
 	// the text, especially on phones) and bring it back on any scroll up, when
 	// the menu is open, or when it takes keyboard focus.
 	const controls = document.getElementById('controls');
+	const cvOptions = document.querySelector<HTMLDetailsElement>('#cv-options')!;
+	document.addEventListener('click', event => {
+		const target = event.target as Element;
+		if (!cvOptions.contains(target) || target.closest('a')) cvOptions.open = false;
+	});
+	document.addEventListener('keydown', event => {
+		if (event.key === 'Escape' && cvOptions.open) {
+			cvOptions.open = false;
+			cvOptions.querySelector('summary')?.focus();
+		}
+	});
+	cvOptions.addEventListener('focusout', event => {
+		if (event.relatedTarget instanceof Node && !cvOptions.contains(event.relatedTarget)) cvOptions.open = false;
+	});
 	if (controls) {
 		let lastY = window.scrollY;
 		lenis.on('scroll', () => {

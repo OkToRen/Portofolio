@@ -1,0 +1,39 @@
+% Compile from the cv directory with Tectonic or pdfLaTeX.
+\newcommand{\role}{Backend Engineering}
+\input{header}
+\section{Technical Skills}
+\textbf{Languages}\sep Go, TypeScript, Python, SQL, Rust, C, C\#, Java\\
+\textbf{Backend \& APIs}\sep gRPC, Protocol Buffers, Fastify, FastAPI, NextAuth, webhooks\\
+\textbf{Data \& infrastructure}\sep PostgreSQL, Drizzle ORM, GORM, NATS, MinIO, Docker Compose, Gitea Actions\\
+\textbf{Authentication \& messaging}\sep PASETO, bcrypt, HMAC, WhatsApp Cloud API, Google sign-in
+
+\section{Backend Projects}
+\project{survace}{SurVace}{Short-video platform and audio search}{2025}
+\begin{itemize}
+\item Built four Go microservices for accounts, videos, chat and audio search. Generated Go servers and TypeScript clients from shared Protocol Buffer definitions and routed browser requests through Envoy using gRPC-Web.
+\item Built a Python audio search API with FastAPI. Extracted audio with FFmpeg and matched short clips to videos using hashes of spectrogram peak pairs stored in PostgreSQL.
+\item Implemented sign-in with Google and email, hashed passwords with bcrypt and issued PASETO access and refresh tokens. Used NATS for real-time messaging and MinIO for video storage.
+\end{itemize}
+\smallskip
+\project{lively}{Lively}{WhatsApp exercise coach for older adults \textnormal{(Garuda Hacks 7.0)}}{2026}
+\begin{itemize}
+\item Built the Fastify backend for family accounts, exercise scores and alerts in PostgreSQL. Integrated the WhatsApp Cloud API so participants could complete daily routines without installing a separate app.
+\item Developed a stateless OpenAI bot that reads each participant's profile and uses tool calls to log exercises, record chair-stand repetitions and send alerts to family members.
+\item Verified Meta webhooks with HMAC and used approved templates outside the 24-hour messaging window.
+\end{itemize}
+\smallskip
+\project{dogi}{DoGi}{Subscription and payment services}{2026}
+\begin{itemize}
+\item Built a TypeScript service that turns travel requests into editable itineraries. Added a common interface for switching AI providers and enforced daily generation limits across four subscription tiers.
+\item Designed the PostgreSQL schema and migrations with Drizzle ORM, implemented Google and password sign-in with NextAuth and connected Mayar payment webhooks to account upgrades.
+\item Automated deployment with Gitea Actions. Each push builds a Docker image, applies database schema changes with Drizzle Kit and restarts the app behind a reverse proxy.
+\end{itemize}
+
+\smallskip
+\project{hirescope}{HireScope}{Job market database and deployment}{2026}
+\begin{itemize}
+\item Organized job listings and skill tags in normalized PostgreSQL tables using Drizzle ORM for an Indonesian IT job board. Deployed the application with a Neon database and a separate scraper service.
+\item Preserved a snapshot before each import so historical records remained available as new listings arrived from the scraper service.
+\end{itemize}
+
+\input{experience}
