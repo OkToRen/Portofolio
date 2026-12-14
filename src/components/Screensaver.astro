@@ -6,7 +6,7 @@ import ClassicSaver from './ClassicSaver.astro';
   <label>
     Screensaver
     <select id="saver-style" class="bg-background text-primary border border-border rounded-md px-2 py-1">
-      <option value="classic">Classic intro</option>
+      <option value="classic">Original hero</option>
       <option value="logo">Bouncing DH</option>
     </select>
   </label>
@@ -30,7 +30,7 @@ import ClassicSaver from './ClassicSaver.astro';
       </svg>
     </div>
   </div>
-  <p id="saver-help">Move, tap or press any key to return</p>
+  <p id="saver-help"></p>
 </dialog>
 
 <style>
@@ -64,6 +64,7 @@ import ClassicSaver from './ClassicSaver.astro';
       center / 24px 24px var(--color-background);
   }
   #saver::backdrop { background: var(--color-background); }
+  #saver[data-style="classic"] { cursor: auto; }
   .flight {
     position: absolute;
     left: 0;
@@ -140,7 +141,11 @@ import ClassicSaver from './ClassicSaver.astro';
 
   function show() {
     clearTimeout(timer);
+    document.getElementById('saver-help')!.textContent = style.value === 'classic'
+      ? 'Tap the background, scroll or press Esc to return'
+      : 'Move, tap or press any key to return';
     saver.showModal();
+    saver.focus({ preventScroll: true });
   }
 
   function wake() {
@@ -163,8 +168,12 @@ import ClassicSaver from './ClassicSaver.astro';
   });
   document.querySelector('#go-idle')?.addEventListener('click', show);
   document.querySelector('#preview-saver')!.addEventListener('click', show);
-  saver.addEventListener('click', wake);
+  saver.addEventListener('click', event => {
+    if (!(event.target as Element).closest('a')) wake();
+  });
   saver.addEventListener('keydown', event => {
+    if (style.value === 'classic' && (event.key === 'Tab' ||
+      (event.key === 'Enter' && event.target instanceof HTMLAnchorElement))) return;
     event.preventDefault();
     event.stopPropagation();
     wake();
@@ -173,7 +182,7 @@ import ClassicSaver from './ClassicSaver.astro';
   for (const event of ['pointermove', 'pointerdown', 'keydown', 'scroll', 'wheel']) {
     window.addEventListener(event, () => {
       if (!saver.open) schedule();
-      else if (event === 'pointermove' || event === 'wheel') wake();
+      else if (event === 'wheel' || (event === 'pointermove' && style.value === 'logo')) wake();
     }, { passive: true });
   }
   document.addEventListener('visibilitychange', wake);
