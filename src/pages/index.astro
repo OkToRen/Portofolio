@@ -70,7 +70,7 @@ const education = [
 // matched on whole words so "C" never matches "CSS" and "Java" never
 // matches "JavaScript".
 const strata = [
-  { layer: 'Screen', note: 'What people touch', skills: ['React', 'Next.js', 'Astro', 'TypeScript'] },
+  { layer: 'Screen', note: 'What people touch', skills: ['React', 'Next.js', 'Svelte', 'Astro', 'TypeScript'] },
   { layer: 'Data', note: 'What it remembers', skills: ['PostgreSQL', 'SQLite', 'T-SQL'] },
   { layer: 'Runtime', note: 'Where the logic lives', skills: ['Java', 'C#', 'Go'] },
   { layer: 'Metal', note: 'Closest to the machine', skills: ['Rust', 'C'] },
@@ -229,7 +229,9 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     <div class="grid gap-8 md:grid-cols-2 mt-12 pt-8 border-t border-border" data-reveal>
       <div>
         <h3 class="font-display text-2xl mb-3">Data science</h3>
-        <p class="text-muted leading-relaxed">I use Pentaho Data Integration Community Edition (PDI CE) to prepare and transform data, KNIME to build analysis workflows, and Tableau to visualize the results.</p>
+        <p class="text-muted leading-relaxed">I used K-means in Python to group 10,887 customers into four buying profiles based on spending, basket size and product mix.</p>
+        <p class="text-muted leading-relaxed mt-3">I built a five-page Power BI report to compare 11,115 delivered orders. Orders spanning multiple product categories averaged <strong class="text-primary font-semibold">71% more</strong> in value than single-category orders.</p>
+        <p class="text-muted leading-relaxed mt-3">I also use Pentaho Data Integration (PDI CE) for data preparation, KNIME for analysis and Tableau for visualization.</p>
       </div>
       <div>
         <h3 class="font-display text-2xl mb-3">Cybersecurity</h3>
