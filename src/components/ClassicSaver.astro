@@ -5,7 +5,6 @@ let index = 0;
 
 <div class="classic">
   <div class="parallax-bg" aria-hidden="true">
-    <div class="light-track"><div class="orb"></div></div>
     <div class="floating-element elem-1"></div>
     <div class="floating-element elem-2"></div>
     <div class="floating-element elem-3"></div>
@@ -174,27 +173,6 @@ let index = 0;
     background: var(--color-background);
   }
   /* Parallax Background */
-  .light-track {
-    position: absolute;
-    width: clamp(240px, 65vmin, 660px);
-    left: 0;
-    top: 0;
-    animation: across 11s linear -2s infinite alternate;
-  }
-  .orb {
-    aspect-ratio: 1;
-    background: radial-gradient(closest-side, #86ddff80, #388bff55 32%, #255eff24 64%, transparent);
-    animation: down 7s linear -5s infinite alternate;
-  }
-  :global(.light) .orb { opacity: .62; }
-  @keyframes across {
-    from { transform: translateX(-25%); }
-    to { transform: translateX(calc(100vw - 75%)); }
-  }
-  @keyframes down {
-    from { transform: translateY(-25%); }
-    to { transform: translateY(calc(100dvh - 75%)); }
-  }
   .parallax-bg {
     position: absolute;
     inset: 0;
