@@ -23,7 +23,7 @@ export const identity = {
   ],
   profiles: {
     github: 'https://github.com/OkToRen',
-    linkedin: 'https://www.linkedin.com/in/darren-haryanto-164841264',
+    linkedin: 'https://www.linkedin.com/in/darren-haryanto',
   },
 };
 
