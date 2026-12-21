@@ -64,7 +64,7 @@ The site will be available at `http://localhost:4321`
 ## 📧 Contact
 
 - **Email**: darrenharyanto@gmail.com
-- **LinkedIn**: [darren-haryanto-164841264](https://www.linkedin.com/in/darren-haryanto-164841264)
+- **LinkedIn**: [darren-haryanto](https://www.linkedin.com/in/darren-haryanto)
 - **Phone**: +62 811-1777-566
 
 ## 📝 License
