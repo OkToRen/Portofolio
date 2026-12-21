@@ -31,6 +31,12 @@ const ogPath = (name: string) => join(process.cwd(), 'public', 'og', `${name}.jp
 const ogName = existsSync(ogPath(og)) ? og : 'home';
 const ogVersion = createHash('sha1').update(readFileSync(ogPath(ogName))).digest('hex').slice(0, 8);
 const image = new URL(`/og/${ogName}.jpg?v=${ogVersion}`, Astro.site).href;
+
+// Cloudflare caches the CVs for hours under their plain URL, so a rebuilt CV
+// would keep serving the old file. Versioning the link by content hash makes
+// every rebuilt PDF a new URL that the cache has never seen.
+const cvHref = (file: string) =>
+  `/${file}?v=${createHash('sha1').update(readFileSync(join(process.cwd(), 'public', file))).digest('hex').slice(0, 8)}`;
 const imageAlt = `Screenshot of ${title} on darrenharyanto.com`;
 
 const graph = {
@@ -199,9 +205,9 @@ const graph = {
 			<div class="absolute right-0 top-full mt-2 w-56 rounded-lg bg-surface border border-border shadow-lg p-2 text-sm">
 				<p class="px-3 py-2 text-xs text-muted">Download CV (PDF)</p>
 				{[
-					['Software Engineering', '/cv.pdf'],
-					['Backend Engineering', '/cv-backend.pdf'],
-					['AI Engineering', '/cv-ai.pdf'],
+					['Software Engineering', cvHref('cv.pdf')],
+					['Backend Engineering', cvHref('cv-backend.pdf')],
+					['AI Engineering', cvHref('cv-ai.pdf')],
 				].map(([role, href]) => (
 					<a href={href} download={`Darren_Haryanto_${role.replaceAll(' ', '_')}_CV.pdf`}
 						class="block px-3 py-2.5 rounded-md hover:bg-background hover:text-accent">{role}</a>
