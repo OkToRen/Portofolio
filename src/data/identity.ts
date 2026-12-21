@@ -15,7 +15,12 @@ export const identity = {
   location: { locality: 'Tangerang', region: 'Banten', country: 'ID' },
   summary:
     'Computer Science student at BINUS University and Laboratory Resource Management Officer at BINUS Alam Sutera, working in Rust, C and the modern web.',
-  skills: ['Rust', 'Go', 'C', 'C#', 'Java', 'React', 'Next.js', 'Svelte', 'T-SQL', 'PostgreSQL', 'Astro', 'TypeScript', 'SQLite', 'Python', 'K-means clustering', 'Power BI', 'Pentaho Data Integration (PDI CE)', 'KNIME', 'Tableau', 'Wireshark'],
+  skills: [
+    'Rust', 'Go', 'C', 'C++', 'C#', 'Java', 'Python', 'JavaScript', 'TypeScript',
+    'React', 'Next.js', 'Svelte', 'Astro', 'T-SQL', 'PostgreSQL', 'MySQL', 'SQLite',
+    'K-means clustering', 'Power BI', 'Pentaho Data Integration (PDI CE)', 'KNIME', 'Tableau',
+    'Wireshark', 'Linux', 'Docker Compose', 'Cloudflare Tunnels', 'Gitea Actions', 'Redis', 'SeaweedFS',
+  ],
   profiles: {
     github: 'https://github.com/OkToRen',
     linkedin: 'https://www.linkedin.com/in/darren-haryanto-164841264',

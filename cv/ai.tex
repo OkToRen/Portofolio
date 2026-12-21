@@ -2,7 +2,7 @@
 \newcommand{\role}{AI Engineering}
 \input{header}
 \section{Technical Skills}
-\textbf{Languages \& tools}\sep Python, SQL, TypeScript, FastAPI, Fastify, PostgreSQL, Docker\\
+\textbf{Languages \& tools}\sep Python, SQL, Java, C/C++, JavaScript, TypeScript, PostgreSQL, MySQL, FastAPI\\
 \textbf{Machine learning}\sep Sentence-BERT, XGBoost, learning to rank, text embeddings, recommender systems\\
 \textbf{Evaluation}\sep NDCG@5, chronological validation, ablation studies, bootstrap confidence intervals\\
 \textbf{AI applications}\sep OpenAI tool calling, structured itinerary generation, audio search with librosa\\
@@ -18,6 +18,11 @@
 \end{itemize}
 
 \section{AI \& Search Projects}
+\entry{Self-hosted AI lab}{PyTorch, Jupyter, PostgreSQL, pgvector}{Ongoing}
+\begin{itemize}
+\item Set up GPU-backed Jupyter notebooks for PyTorch experiments, configured pgvector for embeddings and tested local models with Ollama on an Ubuntu server running 40+ containers.
+\end{itemize}
+\smallskip
 \project{lively}{Lively}{Conversational exercise coach for older adults}{2026}
 \begin{itemize}
 \item Built a stateless OpenAI bot for Garuda Hacks 7.0. Each turn loads the participant's profile and health flags so the coach can tailor a five-minute exercise routine over WhatsApp.
@@ -26,14 +31,12 @@
 \smallskip
 \project{dogi}{DoGi}{AI travel planning}{2026}
 \begin{itemize}
-\item Built a TypeScript workflow that turns a travel request into a structured daily itinerary. Travelers can refine a draft before saving it to their trip.
-\item Separated model access from itinerary logic so providers can be swapped. Enforced daily limits on generated drafts across four subscription tiers.
+\item Built a TypeScript workflow for drafting, refining and saving AI itineraries. Added a common interface for model providers and enforced daily quotas across four subscription tiers.
 \end{itemize}
 \smallskip
 \project{survace}{ShaVam}{Audio retrieval for SurVace}{2025}
 \begin{itemize}
-\item Developed a Python service that identifies videos from short audio clips. Extracted soundtracks with FFmpeg, computed spectrograms with librosa and indexed peak pairs and their time offsets in PostgreSQL.
-\item Ranked candidate soundtracks by matching fingerprints and returned the strongest match above a similarity threshold. Exposed the FastAPI service through a Go gRPC interface.
+\item Built a Python audio search service using FFmpeg and librosa. Matched recordings to videos by comparing spectrogram peak pairs and their timing against fingerprints stored in PostgreSQL.
 \end{itemize}
 
 \input{experience}

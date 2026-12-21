@@ -21,7 +21,7 @@ const schema = [
     name: project.name,
     headline: project.tagline,
     description: project.summary,
-    dateCreated: project.year,
+    dateCreated: /^\d{4}$/.test(project.year) ? project.year : undefined,
     creator: { '@id': personId },
     author: { '@id': personId },
     keywords: project.tech.join(', '),
@@ -32,7 +32,7 @@ const schema = [
 
 <Layout
   title={`${project.name}, by Darren Haryanto`}
-  description={`${project.tagline} Built by Darren Haryanto (${project.role}), ${project.year}.`}
+  description={`${project.tagline} Built by Darren Haryanto (${project.role}).`}
   og={project.slug}
   type="article"
   schema={schema}

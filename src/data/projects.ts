@@ -44,6 +44,45 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'homelab',
+    name: 'Homelab',
+    tagline: 'One Ubuntu server runs my web apps, APIs, bots, databases and game servers.',
+    summary: 'I run more than 40 containers across about 25 Docker Compose stacks. The same machine hosts my Git repositories, builds my software and serves it to visitors. It also gives me a place to experiment with machine learning and infrastructure.',
+    year: 'Ongoing',
+    role: 'Infrastructure & Operations',
+    status: 'Live',
+    tech: ['Ubuntu Server', 'Docker Compose', 'Cloudflare Tunnels', 'Gitea Actions', 'PostgreSQL 16', 'pgvector', 'MariaDB', 'Redis', 'Valkey', 'SeaweedFS', 'Uptime Kuma'],
+    highlights: [
+      'About 15 of my own apps and bots run alongside Minecraft and Palworld servers',
+      'Public apps use outbound Cloudflare Tunnels without opening inbound ports on my home network',
+      'Deployments carry the Git commit ID so I can trace a running version back to its source',
+    ],
+    links: [],
+    documentation: [
+      {
+        heading: 'From a commit to a running app',
+        paragraphs: [
+          'I host Git, an Actions runner and a private container registry in Gitea. A push to main triggers the project workflow. For apps that use the registry, the runner tests the code, builds an image, tags it with the commit SHA and deploys it.',
+          'I manage Compose stacks in Portainer and run long-lived Node.js workers as systemd services. Uptime Kuma checks service availability, and I use n8n to automate routine workflows.',
+        ],
+      },
+      {
+        heading: 'Networking and storage',
+        paragraphs: [
+          'Cloudflare Tunnels serve public apps, while dynamic DNS keeps records current when my home IP changes. I use Tailscale and WireGuard for private administration and SSH keys for server access.',
+          'I run PostgreSQL 16 with pgvector for embeddings, MariaDB, Redis and Valkey. SeaweedFS provides S3-compatible object storage through its gateway.',
+        ],
+      },
+      {
+        heading: 'Hardware and experiments',
+        paragraphs: [
+          'The December 2026 snapshot covers a single Ubuntu 24.04 LTS machine with a six-core Ryzen 5 2600, 64 GB of RAM, a 256 GB NVMe system drive and a 1 TB data disk.',
+          'I set up a GPU-backed PyTorch and Jupyter environment on a GTX 1050 and experimented with Ollama. I also wrote a Terraform configuration for a k3s cluster on local virtual machines. The cluster remains a design experiment.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'oalith',
     name: 'Oalith',
     tagline: 'Capture a task in one line, in English or Indonesian, without leaving your Windows app.',

@@ -2,38 +2,43 @@
 \newcommand{\role}{Backend Engineering}
 \input{header}
 \section{Technical Skills}
-\textbf{Languages}\sep Go, TypeScript, Python, SQL, Rust, C, C\#, Java\\
+\textbf{Languages}\sep Go, Java, Python, TypeScript, JavaScript, SQL, Rust, C/C++, C\#\\
 \textbf{Backend \& APIs}\sep gRPC, Protocol Buffers, Fastify, FastAPI, NextAuth, webhooks\\
-\textbf{Data \& infrastructure}\sep PostgreSQL, Drizzle ORM, GORM, NATS, MinIO, Docker Compose, Gitea Actions\\
+\textbf{Data \& infrastructure}\sep PostgreSQL, MySQL, Drizzle ORM, GORM, NATS, MinIO, Docker Compose, Linux\\
 \textbf{Authentication \& messaging}\sep PASETO, bcrypt, HMAC, WhatsApp Cloud API, Google sign-in
 
 \dataskills
 \section{Backend Projects}
+\entry{Self-hosted homelab}{Ubuntu Server, Docker Compose, Gitea Actions}{Ongoing}
+\begin{itemize}
+\item Run 40+ containers across roughly 25 Compose stacks on one Ubuntu server with 64 GB of RAM.
+\item Publish apps through Cloudflare Tunnels without opening inbound ports. Use Tailscale and WireGuard for private administration.
+\item Set up a Gitea Actions runner and private registry to test, build and deploy images tagged by Git commit.
+\item Manage PostgreSQL 16 with pgvector, MariaDB, Redis, Valkey and S3-compatible SeaweedFS storage. Monitor availability with Uptime Kuma.
+\end{itemize}
+\smallskip
 \project{oalith}{Oalith}{Offline task synchronization service}{2026}
 \begin{itemize}
-\item Built a Rust server with Axum and SQLite that validates and sequences task edits. Each client tracks its position in the log and requests missed changes after reconnecting.
-\item Implemented deterministic conflict resolution using hybrid logical clocks so clients can merge offline edits independently of delivery order.
+\item Built a Rust sync server with Axum and SQLite. Clients replay missed edits after reconnecting and resolve conflicts with hybrid logical clocks.
 \end{itemize}
 \smallskip
 \project{survace}{SurVace}{Short-video platform and audio search}{2025}
 \begin{itemize}
 \item Built four Go microservices for accounts, videos, chat and audio search. Generated Go servers and TypeScript clients from shared Protocol Buffer definitions and routed browser requests through Envoy using gRPC-Web.
-\item Built a Python audio search API with FastAPI. Extracted audio with FFmpeg and matched short clips to videos using hashes of spectrogram peak pairs stored in PostgreSQL.
+\item Matched audio clips to videos with a Python FastAPI service and fingerprints stored in PostgreSQL.
 \item Implemented sign-in with Google and email, hashed passwords with bcrypt and issued PASETO access and refresh tokens. Used NATS for real-time messaging and MinIO for video storage.
 \end{itemize}
 \smallskip
 \project{lively}{Lively}{WhatsApp exercise coach for older adults \textnormal{(Garuda Hacks 7.0)}}{2026}
 \begin{itemize}
-\item Built the Fastify backend for family accounts, exercise scores and alerts in PostgreSQL. Integrated the WhatsApp Cloud API so participants could complete daily routines without installing a separate app.
-\item Developed a stateless OpenAI bot that reads each participant's profile and uses tool calls to log exercises, record chair-stand repetitions and send alerts to family members.
+\item Integrated the WhatsApp Cloud API with Fastify and PostgreSQL. Built an OpenAI bot that uses tool calls to log exercises, record chair-stand repetitions and alert family members.
 \item Verified Meta webhooks with HMAC and used approved templates outside the 24-hour messaging window.
 \end{itemize}
 \smallskip
 \project{dogi}{DoGi}{Subscription and payment services}{2026}
 \begin{itemize}
-\item Built a TypeScript service that turns travel requests into editable itineraries. Added a common interface for switching AI providers and enforced daily generation limits across four subscription tiers.
+\item Enforced daily limits on AI itinerary generation across four subscription tiers in TypeScript.
 \item Designed the PostgreSQL schema and migrations with Drizzle ORM, implemented Google and password sign-in with NextAuth and connected Mayar payment webhooks to account upgrades.
-\item Automated deployment with Gitea Actions. Each push builds a Docker image, applies database schema changes with Drizzle Kit and restarts the app behind a reverse proxy.
 \end{itemize}
 
 \input{experience}

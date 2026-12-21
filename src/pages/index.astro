@@ -70,10 +70,10 @@ const education = [
 // matched on whole words so "C" never matches "CSS" and "Java" never
 // matches "JavaScript".
 const strata = [
-  { layer: 'Screen', note: 'What people touch', skills: ['React', 'Next.js', 'Svelte', 'Astro', 'TypeScript'] },
-  { layer: 'Data', note: 'What it remembers', skills: ['PostgreSQL', 'SQLite', 'T-SQL'] },
-  { layer: 'Runtime', note: 'Where the logic lives', skills: ['Java', 'C#', 'Go'] },
-  { layer: 'Metal', note: 'Closest to the machine', skills: ['Rust', 'C'] },
+  { layer: 'Screen', note: 'What people touch', skills: ['React', 'Next.js', 'Svelte', 'Astro', 'JavaScript', 'TypeScript'] },
+  { layer: 'Data', note: 'What it remembers', skills: ['PostgreSQL', 'MySQL', 'SQLite', 'T-SQL'] },
+  { layer: 'Runtime', note: 'Where the logic lives', skills: ['Java', 'Python', 'C#', 'Go'] },
+  { layer: 'Metal', note: 'Closest to the machine', skills: ['Rust', 'C', 'C++'] },
 ].map((stratum) => ({
   ...stratum,
   skills: stratum.skills.map((name) => {
@@ -236,6 +236,9 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
       <div>
         <h3 class="font-display text-2xl mb-3">Cybersecurity</h3>
         <p class="text-muted leading-relaxed">I’m a cybersecurity enthusiast who likes figuring out what’s happening on the network. I’m on Wireshark 24/7. Occasionally, I sleep.</p>
+          <h3 class="font-display text-2xl mt-7 mb-3">Homelab</h3>
+          <p class="text-muted leading-relaxed">I run <strong class="text-primary font-semibold">40+ containers</strong> across about 25 Docker Compose stacks on one Ubuntu server. I use Gitea Actions to deploy my apps, Cloudflare Tunnels to publish them and Uptime Kuma to check availability.</p>
+          <a class="inline-block mt-3 font-medium text-accent hover:underline" href="/projects/homelab">How I run my homelab <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -544,7 +547,7 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     font-weight: 400;
     line-height: 1.05;
     letter-spacing: -0.025em;
-    font-size: calc(clamp(1.9rem, 1.3rem + 2vw, 2.6rem) * (1 + var(--depth) * 0.22));
+    font-size: calc(clamp(1.5rem, 3.35vw, 2.6rem) * (1 + var(--depth) * 0.22));
   }
 
   /* Slashes between names, drawn in CSS so screen readers hear a plain list.
@@ -608,7 +611,7 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     }
 
     .stratum-skills {
-      font-size: calc(1.75rem * (1 + var(--depth) * 0.14));
+        font-size: calc(clamp(1.125rem, 5.6vw, 1.75rem) * (1 + var(--depth) * 0.14));
     }
   }
 
