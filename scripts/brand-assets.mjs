@@ -106,7 +106,11 @@ try {
     console.log(`og/${name}.jpg  ${path}`);
   }
 } finally {
-  if (process.platform === 'win32') execSync(`for /f "tokens=5" %p in ('netstat -ano ^| findstr :${port} ^| findstr LISTENING') do taskkill /F /PID %p`, { stdio: 'ignore', shell: 'cmd.exe' });
-  else server.kill();
+  // The kill is best effort: if it throws, it would hide whatever error
+  // stopped the screenshots in the first place.
+  try {
+    if (process.platform === 'win32') execSync(`for /f "tokens=5" %p in ('netstat -ano ^| findstr :${port} ^| findstr LISTENING') do taskkill /F /PID %p`, { stdio: 'ignore', shell: 'cmd.exe' });
+    else server.kill();
+  } catch {}
   await browser.close();
 }
