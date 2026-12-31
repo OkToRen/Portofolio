@@ -90,6 +90,15 @@ const strata = [
   }),
 }));
 
+// Pen arrows for the notes on the machine, tip at 30,54. Each is drawn
+// differently, like the ones around the portrait.
+const penArrows = [
+  'M12 4C2 24 30 34 33 20C35 9 17 11 21 30C23 40 27 46 30 53M20 45L30 54L37 42',
+  'M46 4C50 22 42 40 30 53M28 40L30 54L43 48',
+  'M16 4C10 24 18 42 30 53M17 48L30 54L32 40',
+  'M42 4C54 22 20 20 30 53M20 44L30 54L38 42',
+];
+
 // Projects that use at least one skill above, offered as slice buttons.
 const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k) => k.usedIn.includes(p))));
 ---
@@ -205,7 +214,16 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
   <section id="skills" class="mb-24 pb-16 border-b border-border">
     <div class="stack-story">
     <div class="stack-pin">
-    <div class="machine" data-machine data-portrait={texture.src} data-containers={containers}></div>
+    <div class="machine" data-machine data-portrait={texture.src} data-containers={containers}>
+      <div class="notes" aria-hidden="true">
+        {strata.map((stratum, i) => (
+          <div class:list={['note', { below: i % 2 }]}>
+            <svg viewBox="0 0 60 56"><path pathLength="1" d={penArrows[i]} /></svg>
+            <p><b>{stratum.layer}</b><span>{stratum.note}</span></p>
+          </div>
+        ))}
+      </div>
+    </div>
     <div class="stack-text">
     <h2 class="mb-8">Technical stack</h2>
     <div class="stack-picks" data-reveal hidden>
@@ -490,6 +508,44 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
   @media (min-width: 960px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
     :global(.has-3d) .stack-story { height: 340vh; }
     :global(.has-3d) .stack-pin { position: sticky; top: 80px; height: calc(100svh - 80px); }
+  }
+
+  /* Pen notes on the open machine. Each sits with its arrow tip on its layer;
+     home3d.ts moves them as the machine turns. */
+  .stack-story .machine { position: relative; }
+  .notes { position: absolute; inset: 0; z-index: 1; pointer-events: none; color: var(--color-accent); }
+  .note { position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 300ms ease; }
+  .note.is-drawn { opacity: 1; }
+  .note.is-drawn.is-quiet { opacity: .4; }
+  .note svg {
+    position: absolute;
+    left: -24px;
+    bottom: 2px;
+    width: 48px;
+    height: 45px;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .note path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 700ms var(--ease-out); }
+  .note.is-drawn path { stroke-dashoffset: 0; }
+  .note p { position: absolute; bottom: 50px; left: 0; translate: -50%; rotate: -4deg; text-align: center; white-space: nowrap; }
+  .note b { display: block; font: italic 500 20px/1.1 var(--font-display); }
+  .note span { display: none; font-size: 14px; line-height: 1.4; }
+  .note.below svg { bottom: auto; top: 2px; scale: 1 -1; }
+  .note.below p { bottom: auto; top: 50px; rotate: 3deg; }
+  .note:nth-child(2) { transition-delay: 90ms; }
+  .note:nth-child(3) { transition-delay: 180ms; }
+  .note:nth-child(4) { transition-delay: 270ms; }
+  @media (min-width: 960px) {
+    .note b { font-size: 25px; }
+    .note span { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .note, .note path { transition: none; }
   }
 
   .stack-picks {

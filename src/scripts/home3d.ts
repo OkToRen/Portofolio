@@ -17,6 +17,8 @@ export async function startHome3d() {
   const root = document.documentElement;
   const layers = [...list.querySelectorAll<HTMLElement>('.stratum')];
 
+  const notes = [...stack.querySelectorAll<HTMLElement>('.note')];
+
   let machine: Machine;
   try {
     const { createMachine } = await import('./machine');
@@ -24,6 +26,12 @@ export async function startHome3d() {
       portrait: stack.dataset.portrait!,
       containers: Number(stack.dataset.containers),
       still,
+      onDraw(tips, open) {
+        notes.forEach((n, i) => {
+          n.style.translate = `${tips[i].x.toFixed(1)}px ${tips[i].y.toFixed(1)}px`;
+          n.classList.toggle('is-drawn', open);
+        });
+      },
     });
   } catch {
     return; // no WebGL, or the chunk didn't load: keep the plain page
@@ -40,12 +48,11 @@ export async function startHome3d() {
   let hovered = -1;
 
   const light = () => {
-    const slice = list.dataset.slice;
-    if (hovered >= 0) return machine.pick([hovered]);
-    if (slice) {
-      return machine.pick(layers.flatMap((l, i) => (l.querySelector('.in-slice') ? [i] : [])));
-    }
-    machine.pick(scrolled >= 0 ? [scrolled] : []);
+    const picked = hovered >= 0 ? [hovered]
+      : list.dataset.slice ? layers.flatMap((l, i) => (l.querySelector('.in-slice') ? [i] : []))
+      : scrolled >= 0 ? [scrolled] : [];
+    machine.pick(picked);
+    notes.forEach((n, i) => n.classList.toggle('is-quiet', picked.length > 0 && !picked.includes(i)));
   };
 
   const place = () => {

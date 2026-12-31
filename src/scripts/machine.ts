@@ -6,7 +6,7 @@ import {
   ACESFilmicToneMapping, AmbientLight, BoxGeometry, Color, CylinderGeometry, DirectionalLight, Group,
   InstancedMesh, MathUtils, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, Object3D,
   PCFShadowMap, PerspectiveCamera, PMREMGenerator, Scene, ShapeGeometry, Shape, SRGBColorSpace,
-  TextureLoader, WebGLRenderer,
+  TextureLoader, Vector3, WebGLRenderer,
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -25,6 +25,8 @@ export interface MachineOptions {
   portrait: string;
   containers: number;
   still: boolean;
+  /** Called after every frame with the point each layer's pen note aims at. */
+  onDraw?: (tips: { x: number; y: number }[], open: boolean) => void;
 }
 
 function roundedRect(w: number, h: number, r: number) {
@@ -44,7 +46,7 @@ function roundedRect(w: number, h: number, r: number) {
   return g;
 }
 
-export async function createMachine({ portrait, containers, still }: MachineOptions) {
+export async function createMachine({ portrait, containers, still, onDraw }: MachineOptions) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
@@ -197,6 +199,7 @@ export async function createMachine({ portrait, containers, still }: MachineOpti
   // ---- State ---------------------------------------------------------------
   const target: Pose = { explode: 0, yaw: 0, pitch: 0.1 };
   const now: Pose = { ...target };
+  const tip = new Vector3();
   const pointer = { x: 0, y: 0 };
   const lean = { x: 0, y: 0 };
   let drag = 0;
@@ -247,6 +250,13 @@ export async function createMachine({ portrait, containers, still }: MachineOpti
     const halfH = (H * Math.cos(now.pitch) + depth * Math.sin(now.pitch)) / 2 + 0.12;
     camera.position.z = Math.max(halfH / tan, halfW / (tan * camera.aspect)) * 1.03 + (depth * cos) / 2 + 0.3;
     renderer.render(scene, camera);
+
+    // Notes alternate above and below, aiming where no other layer is behind the arrow.
+    onDraw?.(layers.map((l, i) => {
+      tip.set(W * (i % 2 ? 0.22 : -0.2), (i % 2 ? -1 : 1) * (H / 2 + 0.08), 0);
+      l.group.localToWorld(tip).project(camera);
+      return { x: ((tip.x + 1) / 2) * host!.clientWidth, y: ((1 - tip.y) / 2) * host!.clientHeight };
+    }), now.explode > 0.6 && Math.abs(drag) < 0.7);
   }
 
   function tick(time: number) {
