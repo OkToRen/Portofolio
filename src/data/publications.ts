@@ -1,3 +1,10 @@
+import type { ImageMetadata } from 'astro';
+import titleSlide from '../assets/publications/icdees-2026/01-title-slide.jpg';
+import framework from '../assets/publications/icdees-2026/02-research-framework.jpg';
+import certificate from '../assets/publications/icdees-2026/03-certificate.jpg';
+import conversation from '../assets/publications/icdees-2026/04-conversation.jpg';
+import group from '../assets/publications/icdees-2026/05-group.jpg';
+
 // ---------------------------------------------------------------------------
 // Papers. Feeds /publications, its schema.org ScholarlyArticle nodes,
 // /llms.txt and the sitemap.
@@ -17,6 +24,8 @@ export interface Publication {
   method: string[];
   keywords: string[];
   links: { label: string; href?: string; note?: string }[];
+  /** Photos from the presentation, landscapes first. */
+  photos?: { src: ImageMetadata; alt: string; caption: string }[];
 }
 
 export const publications: Publication[] = [
@@ -59,6 +68,13 @@ export const publications: Publication[] = [
     links: [
       { label: 'Code and de-identified data', href: 'https://doi.org/10.5281/zenodo.23337795', note: 'Zenodo, DOI 10.5281/zenodo.23337795' },
       { label: 'Paper', note: 'Link follows once the proceedings are published' },
+    ],
+    photos: [
+      { src: titleSlide, alt: 'Darren Haryanto holding a microphone beside the projected title slide of the paper', caption: 'Opening the talk, 28 October 2026.' },
+      { src: framework, alt: 'Darren Haryanto presenting a slide titled Research Framework, a flow chart from alumni outcomes to a chronological test', caption: 'Explaining the research framework.' },
+      { src: certificate, alt: 'Darren Haryanto receiving a presenter certificate in front of the session schedule', caption: 'Receiving the presenter certificate.' },
+      { src: conversation, alt: 'Darren Haryanto talking with another attendee beside the ICDEES banner', caption: 'Talking with another attendee.' },
+      { src: group, alt: 'Darren Haryanto standing with four other people at ICDEES 2026', caption: 'With others at the conference.' },
     ],
   },
 ];

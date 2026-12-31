@@ -398,8 +398,6 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     place-items: center;
     height: min(72svh, 680px);
     min-height: 480px;
-    /* The machine recedes to the right, so its frame runs past the column. */
-    margin-right: clamp(-90px, -5vw, 0px);
   }
   .machine { touch-action: pan-y; cursor: grab; }
   .machine:active { cursor: grabbing; }
@@ -410,7 +408,6 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
      when the machine takes over its place. */
   .print {
     width: min(58%, 330px);
-    transform: perspective(1200px) rotateY(-24deg) rotateX(4deg);
     transition: opacity 500ms ease;
   }
   .print :global(img) { width: 100%; height: auto; }
@@ -450,7 +447,7 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     h1 { font-size: min(18vw,95px); }
     .contacts { font-size: 14px; margin-top: 20px; }
     .contacts .email { padding: 11px 15px; }
-    .stage { height: 440px; min-height: 0; margin-right: 0; }
+    .stage { height: 440px; min-height: 0; }
     .print { width: min(62%, 270px); }
     .work, .work.flip { grid-template-columns: 1fr; gap: 28px; }
     .work.flip .work-text { order: 0; }

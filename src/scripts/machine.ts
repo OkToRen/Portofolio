@@ -196,7 +196,7 @@ export async function createMachine({ portrait, containers, still }: MachineOpti
   );
 
   // ---- State ---------------------------------------------------------------
-  const target: Pose = { explode: 0, yaw: -0.5, pitch: 0.1 };
+  const target: Pose = { explode: 0, yaw: 0, pitch: 0.1 };
   const now: Pose = { ...target };
   const pointer = { x: 0, y: 0 };
   const lean = { x: 0, y: 0 };
@@ -234,17 +234,19 @@ export async function createMachine({ portrait, containers, still }: MachineOpti
       l.rim.emissiveIntensity = 0.25 + l.glow * 0.75;
     });
     rails.forEach((r) => { r.scale.z = depth; });
-    const yaw = now.yaw + drag + lean.x * 0.16;
+    const yaw = now.yaw + drag + lean.x * 0.1;
     const pitch = now.pitch + lean.y * 0.08;
     machine.rotation.set(pitch, yaw, 0);
     machine.position.y = still ? 0 : Math.sin(clock * 0.9) * 0.035;
 
     // Step back just far enough for the whole machine to fit its frame.
     const tan = Math.tan(MathUtils.degToRad(camera.fov / 2));
-    const base = Math.abs(now.yaw);
-    const halfW = (W * Math.cos(base) + (depth + 0.6) * Math.sin(base)) / 2;
+    const turn = now.yaw + drag;
+    const cos = Math.abs(Math.cos(turn));
+    const sin = Math.abs(Math.sin(turn));
+    const halfW = (W * cos + (depth + 0.6) * sin) / 2 + 0.1;
     const halfH = (H * Math.cos(now.pitch) + depth * Math.sin(now.pitch)) / 2 + 0.12;
-    camera.position.z = Math.max(halfH / tan, halfW / (tan * camera.aspect)) * 1.03 + (depth * Math.cos(base)) / 2 + 0.3;
+    camera.position.z = Math.max(halfH / tan, halfW / (tan * camera.aspect)) * 1.03 + (depth * cos) / 2 + 0.3;
     renderer.render(scene, camera);
   }
 

@@ -38,7 +38,13 @@ export async function startHome3d() {
   machine.canvas.addEventListener('webglcontextrestored', () => root.classList.add('has-3d'));
   root.classList.add('has-3d');
 
-  const heroPose: Pose = { explode: 0, yaw: -0.52, pitch: 0.1 };
+  // In the hero the portrait looks straight out. Only once the machine starts
+  // leaving the top of the window does it turn and open, showing its layers.
+  const heroPose = (): Pose => {
+    const rect = hero.getBoundingClientRect();
+    const away = still ? 0 : smooth(clamp((40 - rect.top) / (rect.height * 0.8)));
+    return { explode: away * 0.35, yaw: away * -0.52, pitch: 0.1 };
+  };
   let scrolled = -1;
   let hovered = -1;
 
@@ -56,10 +62,7 @@ export async function startHome3d() {
     // The two seats are screens apart, so the canvas only ever moves while
     // both are out of sight.
     if (rect.top > innerHeight * 1.5) {
-      machine.attach(hero, {
-        ...heroPose,
-        explode: still ? 0 : clamp(scrollY / innerHeight) * 0.35,
-      });
+      machine.attach(hero, heroPose());
       return;
     }
     const pinned = wide.matches && !still;
