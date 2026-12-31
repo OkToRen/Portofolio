@@ -454,13 +454,13 @@ export const projects: Project[] = [
     name: 'Portfolio',
     tagline: 'This site, a personal portfolio built with Astro and Tailwind CSS.',
     summary:
-      'A personal portfolio built with Astro. Its technical stack is a 3D machine with my portrait as the front screen, and scrolling pulls the machine apart into the layers I work in: Screen, Data, Runtime and Metal. It has light and dark themes and works without WebGL.',
+      'A personal portfolio built with Astro. Its technical stack is a 3D laptop with this site on its display, and scrolling takes it apart into the layers I work in: Screen, Data, Runtime and Metal. It has light and dark themes and works without WebGL.',
     year: '2026',
     role: 'Designer & Developer',
     status: 'Live',
     tech: ['Astro', 'Three.js', 'Tailwind CSS', 'TypeScript', 'Lenis'],
     highlights: [
-      'A 3D machine, modelled in code with Three.js, that comes apart as you scroll',
+      'A 3D laptop, modelled in code with Three.js, that comes apart as you scroll',
       'Static site built with Astro 7',
       'Light and dark theme using the View Transitions API',
       'Refined editorial type system with a subtle grain texture',
@@ -474,15 +474,15 @@ export const projects: Project[] = [
       { src: '/screenshots/portfolio/01-hero-dark.webp', alt: 'Home page in dark mode: the name in Fraunces beside a taped photo print with a hand-drawn arrow' },
       { src: '/screenshots/portfolio/02-hero-light.webp', alt: 'Home page in light mode' },
       { src: '/screenshots/portfolio/03-projects.webp', alt: 'Selected projects as solid screens standing at an angle' },
-      { src: '/screenshots/portfolio/04-stack-open.webp', alt: 'Technical stack: the machine pulled apart into Screen, Data, Runtime and Metal' },
-      { src: '/screenshots/portfolio/05-stack-slice.webp', alt: 'Picking Oalith lifts the layers that project uses' },
+      { src: '/screenshots/portfolio/04-stack-open.webp', alt: 'Technical stack: the laptop taken apart into Screen, Data, Runtime and Metal, with hand-drawn labels' },
+      { src: '/screenshots/portfolio/05-stack-slice.webp', alt: 'Picking Oalith slides out the layers that project uses' },
       { src: '/screenshots/portfolio/06-projects-page.webp', alt: 'The projects page' },
     ],
     documentation: [
       {
         heading: 'Overview',
         paragraphs: [
-          'This portfolio is the site you are looking at right now. It is a fast, static website built with Astro, styled with Tailwind CSS v4, with a technical stack drawn as a 3D machine in Three.js.',
+          'This portfolio is the site you are looking at right now. It is a fast, static website built with Astro, styled with Tailwind CSS v4, with a technical stack drawn as a 3D laptop in Three.js.',
         ],
       },
       {
@@ -491,16 +491,16 @@ export const projects: Project[] = [
           'Astro 7: static-first framework for the pages and routing.',
           'Tailwind CSS v4: utility-first styling with custom OKLCH theme tokens.',
           'TypeScript: for the interactive client scripts.',
-          'Three.js: draws the machine. Every part is built in code, with no model files, and it loads after the page has painted.',
+          'Three.js: draws the laptop. Every part is built in code, with no model files, and it loads after the page has painted.',
           'Lenis: smooths wheel scrolling and menu anchor jumps.',
         ],
       },
       {
         heading: 'Features',
         bullets: [
-          'The machine has four layers. The Runtime layer carries one block for each container that was running on my homelab when I built it.',
-          'Picking a project lifts the layers its technologies belong to. Dragging the machine turns it.',
-          'Without WebGL the section is a plain list. With reduced motion the machine stands still, already open.',
+          'The laptop comes apart into four layers: the display and keyboard, the memory and drives, the motherboard, and the chassis with its battery and cooling. The motherboard carries one small chip for each container that was running on my homelab when I built it.',
+          'Picking a project slides out the layers its technologies belong to. Dragging the laptop turns it.',
+          'Without WebGL the section is a plain list. With reduced motion the laptop stands still, already open.',
           'Light and dark themes with a circular-reveal transition powered by the View Transitions API.',
           'A refined editorial type system pairing Fraunces with Inter Tight, over a subtle film-grain texture.',
           'Restrained pointer effects — a follower ring, a content-only glow, and magnetic controls — all disabled on touch and under reduced-motion.',
@@ -512,7 +512,7 @@ export const projects: Project[] = [
         heading: 'Pages',
         paragraphs: ['The site is three page types, all sharing one layout, type system, and theme:'],
         bullets: [
-          'Home: an introduction beside my portrait, then Selected Projects, Experience, the Technical Stack with its 3D machine, Publications, and Education and Organization.',
+          'Home: an introduction beside my portrait, then Selected Projects, Experience, the Technical Stack with its 3D laptop, Publications, and Education and Organization.',
           'Projects listing: a two-column grid of project cards, each with a 3D screen, its status, my role, tagline, and stack.',
           'Project detail: a documentation page per project — overview, role, tech stack, highlights, a screenshot filmstrip with a lightbox, and a section-by-section write-up.',
         ],

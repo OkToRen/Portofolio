@@ -2,17 +2,15 @@
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import Slab from '../components/Slab.astro';
-import { Picture, getImage } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import portrait from '../assets/darren-haryanto.jpg';
 import { projects } from '../data/projects';
 import { publications } from '../data/publications';
+import { cvs } from '../data/cvs';
 import { identity, personId, portrait as portraitMeta } from '../data/identity';
 
-// The 3D machine wears the portrait on its front layer. A single mid-size
-// WebP is enough for the texture.
-const texture = await getImage({ src: portrait, width: 900, format: 'webp' });
-// Containers running on the homelab (docker ps, 31 December 2026): one block
-// each on the machine's Runtime layer.
+// Containers running on the homelab (docker ps, 31 December 2026): one chip
+// each on the laptop's motherboard.
 const containers = 43;
 
 // Show featured projects on the home page (fall back to the first few).
@@ -90,13 +88,13 @@ const strata = [
   }),
 }));
 
-// Pen arrows for the notes on the machine, tip at 30,54. Each is drawn
+// Pen arrows for the notes on the laptop, tip at 42,33. Each is drawn
 // differently, like the ones around the portrait.
 const penArrows = [
-  'M12 4C2 24 30 34 33 20C35 9 17 11 21 30C23 40 27 46 30 53M20 45L30 54L37 42',
-  'M46 4C50 22 42 40 30 53M28 40L30 54L43 48',
-  'M16 4C10 24 18 42 30 53M17 48L30 54L32 40',
-  'M42 4C54 22 20 20 30 53M20 44L30 54L38 42',
+  'M7 2C1 20 21 27 22 14C21 5 9 9 13 20C17 29 28 32 42 33M32 25L42 33L31 40',
+  'M12 2C2 22 22 34 42 33M30 27L42 33L33 42',
+  'M8 2C5 19 20 31 42 33M32 24L42 33L31 39',
+  'M5 3C17 2 7 22 21 21C30 20 31 31 42 33M31 26L42 33L32 41',
 ];
 
 // Projects that use at least one skill above, offered as slice buttons.
@@ -127,7 +125,7 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
           Alam Sutera, Indonesia
         </p>
         <h1>{identity.name}<span>.</span></h1>
-        <p class="bio">I study computer science and manage lab resources at <strong>BINUS University</strong>. I build web and desktop apps, explore data science, and write systems software in Rust and C.</p>
+        <p class="bio">I’m a computer science student at <strong>BINUS University</strong>, looking for a software job. I’ve published a Windows app on the <strong>Microsoft Store</strong>, presented a paper at an <strong>IEEE conference</strong>, and I run 40+ containers on my own server.</p>
         <div class="contacts">
           <a href={'mailto:' + identity.email} class="email">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -176,7 +174,7 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     <div class="works">
       {homeProjects.map((project, i) => (
         <a href={`/projects/${project.slug}`} class:list={['work', { flip: i % 2 }]}>
-          <Slab src={project.images?.[0]?.src} alt={project.images?.[0]?.alt} name={project.name} side={i % 2 ? 'right' : 'left'} />
+          <Slab src={project.images?.[0]?.src} alt={project.images?.[0]?.alt} name={project.name} slug={project.slug} side={i % 2 ? 'right' : 'left'} />
           <div class="work-text" data-reveal="cascade">
             <h3>{project.name}</h3>
             <p class="work-tagline">{project.tagline}</p>
@@ -214,11 +212,11 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
   <section id="skills" class="mb-24 pb-16 border-b border-border">
     <div class="stack-story">
     <div class="stack-pin">
-    <div class="machine" data-machine data-portrait={texture.src} data-containers={containers}>
+    <div class="machine" data-machine data-hero-light="/screenshots/portfolio/02-hero-light.webp" data-hero-dark="/screenshots/portfolio/01-hero-dark.webp" data-containers={containers}>
       <div class="notes" aria-hidden="true">
         {strata.map((stratum, i) => (
           <div class:list={['note', { below: i % 2 }]}>
-            <svg viewBox="0 0 60 56"><path pathLength="1" d={penArrows[i]} /></svg>
+            <svg viewBox="0 0 44 36"><path pathLength="1" d={penArrows[i]} /></svg>
             <p><b>{stratum.layer}</b><span>{stratum.note}</span></p>
           </div>
         ))}
@@ -335,6 +333,34 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
         <span class="text-xs text-muted block mt-3">Feb 2024 - Jan 2025</span>
       </div>
     </div>
+  </section>
+
+  <!-- The ending: what happens next -->
+  <section id="contact" class="ending">
+    <div data-reveal>
+      <h2>Hiring? Let’s talk<span>.</span></h2>
+      <p>I’m looking for a software job. Take the CV that fits the role, or send me an email.</p>
+      <div class="contacts">
+        <a href={'mailto:' + identity.email} class="email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
+          </svg>
+          {identity.email}
+        </a>
+        <a href={identity.profiles.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <ul class="sheets" data-reveal aria-label="Download my CV">
+      {cvs.map((cv) => (
+        <li>
+          <a href={cv.href} download={cv.download}>
+            <b>{cv.role}</b>
+            <i aria-hidden="true"></i>
+            <span>CV, PDF</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <Footer class="pt-10" />
@@ -485,6 +511,47 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     h2 + a { font-size: 13px; }
   }
 
+  /* The ending: three CVs as sheets of paper, fanned beside the invitation. */
+  .ending {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    padding: clamp(56px, 8vw, 110px) 0 clamp(72px, 9vw, 130px);
+    border-top: 1px solid var(--color-border);
+  }
+  .ending h2 { font-size: clamp(46px, 7vw, 92px); line-height: .95; letter-spacing: -.06em; text-wrap: balance; }
+  .ending h2 span { color: var(--color-accent); }
+  .ending p { max-width: 38ch; margin-top: 24px; font-size: clamp(17px, 1.55vw, 20px); line-height: 1.55; color: var(--color-muted); }
+  .sheets { display: flex; justify-content: center; padding: 24px 0; }
+  .sheets li { width: 40%; max-width: 200px; flex: none; rotate: -7deg; transition: translate 260ms var(--ease-out), rotate 260ms var(--ease-out); }
+  .sheets li + li { margin-left: -9%; }
+  .sheets li:nth-child(2) { rotate: 1deg; translate: 0 -14px; }
+  .sheets li:nth-child(3) { rotate: 8deg; translate: 0 6px; }
+  .sheets li:is(:hover, :focus-within) { z-index: 1; translate: 0 -26px; rotate: 0deg; }
+  .sheets a {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 1 / 1.38;
+    padding: 12% 11%;
+    background: #fffefa;
+    color: #1f1f22;
+    box-shadow: 0 1px 4px #26201520, 0 16px 35px -12px #2e271c42;
+  }
+  .sheets b { font: 500 clamp(17px, 1.75vw, 23px)/1.08 var(--font-display); letter-spacing: -.02em; }
+  .sheets i {
+    flex: 1;
+    margin: 14% 0;
+    background: repeating-linear-gradient(#d9d5c9 0 2px, transparent 2px 11px);
+    clip-path: polygon(0 0, 100% 0, 100% 28%, 72% 28%, 72% 46%, 94% 46%, 94% 78%, 55% 78%, 55% 100%, 0 100%);
+  }
+  .sheets a > span { font-size: 14px; font-weight: 550; color: #2458d9; }
+  @media (max-width: 759px) {
+    .ending { grid-template-columns: 1fr; gap: 28px; }
+    .ending .email { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sheets li { transition: none; } }
+
   /* Technical stack: the machine beside its parts list. On wide screens the
      pair holds still while scrolling pulls the machine apart, and the layer
      being shown lights up in both places. Below that, or with reduced
@@ -519,29 +586,34 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
   .note.is-drawn.is-quiet { opacity: .4; }
   .note svg {
     position: absolute;
-    left: -24px;
-    bottom: 2px;
-    width: 48px;
-    height: 45px;
+    right: 3px;
+    bottom: 3px;
+    width: 34px;
+    height: 28px;
     overflow: visible;
     fill: none;
     stroke: currentColor;
-    stroke-width: 3.4;
+    stroke-width: 3.2;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
   .note path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 700ms var(--ease-out); }
   .note.is-drawn path { stroke-dashoffset: 0; }
-  .note p { position: absolute; bottom: 50px; left: 0; translate: -50%; rotate: -4deg; text-align: center; white-space: nowrap; }
-  .note b { display: block; font: italic 500 20px/1.1 var(--font-display); }
+  .note p { position: absolute; bottom: 33px; right: 8px; rotate: -4deg; text-align: right; white-space: nowrap; }
+  .note b { display: block; font: italic 500 17px/1.1 var(--font-display); }
   .note span { display: none; font-size: 14px; line-height: 1.4; }
-  .note.below svg { bottom: auto; top: 2px; scale: 1 -1; }
-  .note.below p { bottom: auto; top: 50px; rotate: 3deg; }
+  .note.below svg { inset: 3px auto auto 3px; scale: -1; }
+  .note.below p { inset: 33px auto auto 8px; text-align: left; }
   .note:nth-child(2) { transition-delay: 90ms; }
   .note:nth-child(3) { transition-delay: 180ms; }
   .note:nth-child(4) { transition-delay: 270ms; }
   @media (min-width: 960px) {
     .note b { font-size: 25px; }
+    .note svg { width: 44px; height: 36px; }
+    .note p { bottom: 42px; }
+    .note.below p { top: 42px; }
+  }
+  @media (min-width: 1240px) {
     .note span { display: block; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -765,10 +837,18 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
   import { turnSlabs } from '../scripts/slabs';
 
   turnSlabs();
-  // Let the page paint first; the 3D library is the heaviest thing on it.
-  const start = () => void startHome3d();
-  if (document.readyState === 'complete') start();
-  else addEventListener('load', start, { once: true });
+  // The 3D library is the heaviest thing here, so nobody pays for it until the
+  // stack is about a screen away. Its space is set aside now, so nothing moves
+  // when it arrives; startHome3d() gives the space back if there is no WebGL.
+  const story = document.querySelector('.stack-story');
+  if (story && 'WebGL2RenderingContext' in window) {
+    document.documentElement.classList.add('has-3d');
+    new IntersectionObserver((entries, watcher) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      watcher.disconnect();
+      void startHome3d();
+    }, { rootMargin: '900px 0px' }).observe(story);
+  }
 
   // Technical stack: the project buttons light the skills a project uses
   // across every layer, so it reads as a slice through the stack. Tap again

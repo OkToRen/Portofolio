@@ -1,4 +1,5 @@
 ---
+import { cvs } from '../data/cvs';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -32,11 +33,6 @@ const ogName = existsSync(ogPath(og)) ? og : 'home';
 const ogVersion = createHash('sha1').update(readFileSync(ogPath(ogName))).digest('hex').slice(0, 8);
 const image = new URL(`/og/${ogName}.jpg?v=${ogVersion}`, Astro.site).href;
 
-// Cloudflare caches the CVs for hours under their plain URL, so a rebuilt CV
-// would keep serving the old file. Versioning the link by content hash makes
-// every rebuilt PDF a new URL that the cache has never seen.
-const cvHref = (file: string) =>
-  `/${file}?v=${createHash('sha1').update(readFileSync(join(process.cwd(), 'public', file))).digest('hex').slice(0, 8)}`;
 const imageAlt = `Screenshot of ${title} on darrenharyanto.com`;
 
 const graph = {
@@ -120,6 +116,30 @@ const graph = {
 				try { localStorage.setItem('theme', theme); } catch {}
 			})();
 		</script>
+		<!-- Page transitions. A project's screenshot grows from its card into its
+		     page and back: whichever page is showing names the picture both share.
+		     The name exists only while pages change, so it never splits the
+		     theme toggle's circular reveal. -->
+		<script is:inline>
+			(() => {
+				const slugOf = (url) => (url ? new URL(url, location.href).pathname.match(/^\/projects\/([\w-]+)\/?$/)?.[1] : undefined);
+				const share = (transition, otherUrl) => {
+					const there = slugOf(otherUrl);
+					const here = slugOf(location.href);
+					if (!transition || Boolean(there) === Boolean(here)) return;
+					const shot = document.querySelector(`[data-shot="${there || here}"]`);
+					if (!shot) return;
+					const box = shot.getBoundingClientRect();
+					if (box.bottom < 0 || box.top > innerHeight) return;
+					shot.closest('[data-reveal]')?.classList.add('is-visible');
+					shot.style.viewTransitionName = 'shot';
+					transition.finished.finally(() => { shot.style.viewTransitionName = ''; });
+				};
+				addEventListener('pageswap', (e) => share(e.viewTransition, e.activation?.entry?.url));
+				addEventListener('pagereveal', (e) => share(e.viewTransition, window.navigation?.activation?.from?.url));
+			})();
+		</script>
+		<slot name="head" />
 	</head>
 	<body class="bg-background text-primary font-sans antialiased selection:bg-accent selection:text-white transition-colors duration-300">
 		<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-6 focus:left-6 focus:z-[10000] focus:px-4 focus:py-3 focus:rounded-lg focus:bg-surface focus:text-primary focus:border focus:border-accent">Skip to content</a>
@@ -204,13 +224,9 @@ const graph = {
 			</summary>
 			<div class="absolute right-0 top-full mt-2 w-56 rounded-lg bg-surface border border-border shadow-lg p-2 text-sm">
 				<p class="px-3 py-2 text-xs text-muted">Download CV (PDF)</p>
-				{[
-					['Software Engineering', cvHref('cv.pdf')],
-					['Backend Engineering', cvHref('cv-backend.pdf')],
-					['AI Engineering', cvHref('cv-ai.pdf')],
-				].map(([role, href]) => (
-					<a href={href} download={`Darren_Haryanto_${role.replaceAll(' ', '_')}_CV.pdf`}
-						class="block px-3 py-2.5 rounded-md hover:bg-background hover:text-accent">{role}</a>
+				{cvs.map((cv) => (
+					<a href={cv.href} download={cv.download}
+						class="block px-3 py-2.5 rounded-md hover:bg-background hover:text-accent">{cv.role}</a>
 				))}
 			</div>
 			</details>
@@ -755,6 +771,31 @@ const graph = {
 </script>
 
 <style is:global>
+	/* Moving between pages: the new page fades in over the old one, and a shared
+	   screenshot travels between its two places. */
+	@media (prefers-reduced-motion: no-preference) {
+		@view-transition {
+			navigation: auto;
+			types: page;
+		}
+	}
+	html:active-view-transition-type(page)::view-transition-new(root) {
+		animation: page-in 260ms ease both;
+	}
+	@keyframes page-in { from { opacity: 0; } }
+	::view-transition-group(shot) {
+		z-index: 1000;
+		animation-duration: 420ms;
+		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	::view-transition-old(shot),
+	::view-transition-new(shot) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top;
+	}
+
 	/* View Transitions API styling for smooth theme changes */
 	::view-transition-old(root),
 	::view-transition-new(root) {
