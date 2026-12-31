@@ -454,7 +454,7 @@ export const projects: Project[] = [
     name: 'Portfolio',
     tagline: 'This site, a personal portfolio built with Astro and Tailwind CSS.',
     summary:
-      'A personal portfolio built with Astro around a 3D machine. My portrait is its front screen, and scrolling pulls the machine apart into the layers I work in: Screen, Data, Runtime and Metal. It has light and dark themes and works without WebGL.',
+      'A personal portfolio built with Astro. Its technical stack is a 3D machine with my portrait as the front screen, and scrolling pulls the machine apart into the layers I work in: Screen, Data, Runtime and Metal. It has light and dark themes and works without WebGL.',
     year: '2026',
     role: 'Designer & Developer',
     status: 'Live',
@@ -471,7 +471,7 @@ export const projects: Project[] = [
       { label: 'GitHub', href: 'https://github.com/OkToRen/portofolio' },
     ],
     images: [
-      { src: '/screenshots/portfolio/01-hero-dark.webp', alt: 'Home page in dark mode: the name in Fraunces beside a 3D machine with the portrait on its front screen' },
+      { src: '/screenshots/portfolio/01-hero-dark.webp', alt: 'Home page in dark mode: the name in Fraunces beside a taped photo print with a hand-drawn arrow' },
       { src: '/screenshots/portfolio/02-hero-light.webp', alt: 'Home page in light mode' },
       { src: '/screenshots/portfolio/03-projects.webp', alt: 'Selected projects as solid screens standing at an angle' },
       { src: '/screenshots/portfolio/04-stack-open.webp', alt: 'Technical stack: the machine pulled apart into Screen, Data, Runtime and Metal' },
@@ -482,7 +482,7 @@ export const projects: Project[] = [
       {
         heading: 'Overview',
         paragraphs: [
-          'This portfolio is the site you are looking at right now. It is a fast, static website built with Astro, styled with Tailwind CSS v4, and built around a 3D machine drawn with Three.js.',
+          'This portfolio is the site you are looking at right now. It is a fast, static website built with Astro, styled with Tailwind CSS v4, with a technical stack drawn as a 3D machine in Three.js.',
         ],
       },
       {
@@ -500,7 +500,7 @@ export const projects: Project[] = [
         bullets: [
           'The machine has four layers. The Runtime layer carries one block for each container that was running on my homelab when I built it.',
           'Picking a project lifts the layers its technologies belong to. Dragging the machine turns it.',
-          'Without WebGL the page shows the portrait and a plain list. With reduced motion the machine stands still, already open.',
+          'Without WebGL the section is a plain list. With reduced motion the machine stands still, already open.',
           'Light and dark themes with a circular-reveal transition powered by the View Transitions API.',
           'A refined editorial type system pairing Fraunces with Inter Tight, over a subtle film-grain texture.',
           'Restrained pointer effects — a follower ring, a content-only glow, and magnetic controls — all disabled on touch and under reduced-motion.',
@@ -512,7 +512,7 @@ export const projects: Project[] = [
         heading: 'Pages',
         paragraphs: ['The site is three page types, all sharing one layout, type system, and theme:'],
         bullets: [
-          'Home: an introduction beside the machine, then Selected Projects, Experience, the Technical Stack, Publications, and Education and Organization.',
+          'Home: an introduction beside my portrait, then Selected Projects, Experience, the Technical Stack with its 3D machine, Publications, and Education and Organization.',
           'Projects listing: a two-column grid of project cards, each with a 3D screen, its status, my role, tagline, and stack.',
           'Project detail: a documentation page per project — overview, role, tech stack, highlights, a screenshot filmstrip with a lightbox, and a section-by-section write-up.',
         ],

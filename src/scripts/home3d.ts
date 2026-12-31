@@ -1,18 +1,16 @@
-// Home page: loads the 3D machine once the page has painted, seats it in the
-// hero, and hands it to the stack section, where scrolling pulls it apart.
-// Everything here is an upgrade. Without WebGL the portrait and the plain
-// stack list stay exactly as they were sent.
-import type { Machine, Pose } from './machine';
+// Home page: loads the 3D machine once the page has painted and seats it in
+// the stack section, where scrolling pulls it apart. It is an upgrade: without
+// WebGL the plain stack list stays exactly as it was sent.
+import type { Machine } from './machine';
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 const smooth = (n: number) => n * n * (3 - 2 * n);
 
 export async function startHome3d() {
-  const hero = document.querySelector<HTMLElement>('[data-machine="hero"]');
-  const stack = document.querySelector<HTMLElement>('[data-machine="stack"]');
+  const stack = document.querySelector<HTMLElement>('[data-machine]');
   const story = document.querySelector<HTMLElement>('.stack-story');
   const list = document.querySelector<HTMLElement>('.strata');
-  if (!hero || !stack || !story || !list) return;
+  if (!stack || !story || !list) return;
 
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wide = matchMedia('(min-width: 960px) and (min-height: 640px)');
@@ -23,8 +21,8 @@ export async function startHome3d() {
   try {
     const { createMachine } = await import('./machine');
     machine = await createMachine({
-      portrait: hero.dataset.portrait!,
-      containers: Number(hero.dataset.containers),
+      portrait: stack.dataset.portrait!,
+      containers: Number(stack.dataset.containers),
       still,
     });
   } catch {
@@ -38,13 +36,6 @@ export async function startHome3d() {
   machine.canvas.addEventListener('webglcontextrestored', () => root.classList.add('has-3d'));
   root.classList.add('has-3d');
 
-  // In the hero the portrait looks straight out. Only once the machine starts
-  // leaving the top of the window does it turn and open, showing its layers.
-  const heroPose = (): Pose => {
-    const rect = hero.getBoundingClientRect();
-    const away = still ? 0 : smooth(clamp((40 - rect.top) / (rect.height * 0.8)));
-    return { explode: away * 0.35, yaw: away * -0.52, pitch: 0.1 };
-  };
   let scrolled = -1;
   let hovered = -1;
 
@@ -59,12 +50,6 @@ export async function startHome3d() {
 
   const place = () => {
     const rect = story.getBoundingClientRect();
-    // The two seats are screens apart, so the canvas only ever moves while
-    // both are out of sight.
-    if (rect.top > innerHeight * 1.5) {
-      machine.attach(hero, heroPose());
-      return;
-    }
     const pinned = wide.matches && !still;
     const p = pinned
       ? clamp(-rect.top / Math.max(1, rect.height - innerHeight))

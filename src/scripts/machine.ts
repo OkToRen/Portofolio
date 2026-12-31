@@ -1,8 +1,7 @@
 // The machine: the technical stack as a real object. Four layers share one
 // axis, front to back: Screen (Darren's portrait), Data (spinning platters),
 // Runtime (one block per running container) and Metal (the heatsink).
-// One renderer serves the whole page; attach() moves its canvas between the
-// hero and the stack section, so there is only ever one WebGL context.
+// attach() seats its canvas in the page and sets the pose to ease towards.
 import {
   ACESFilmicToneMapping, AmbientLight, BoxGeometry, Color, CylinderGeometry, DirectionalLight, Group,
   InstancedMesh, MathUtils, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, Object3D,
