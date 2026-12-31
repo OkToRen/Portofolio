@@ -102,10 +102,10 @@ export const projects: Project[] = [
       { label: 'Oalith website', href: 'https://oalith.darrenharyanto.com/' },
     ],
     images: [
-      { src: '/screenshots/oalith/a-quick-add.png', alt: 'Quick Add separates Call Sam from Friday, 2 PM, high priority and the work tag' },
-      { src: '/screenshots/oalith/b-all-tasks-dark.png', alt: 'All tasks in dark mode with due times, tags and an overdue reminder' },
-      { src: '/screenshots/oalith/c-task-details.png', alt: 'Task editor with a deadline and a three-step sprint demo checklist' },
-      { src: '/screenshots/oalith/d-planner-dark.png', alt: 'Planner in dark mode with two tasks due on the selected day' },
+      { src: '/screenshots/oalith/a-quick-add.webp', alt: 'Quick Add separates Call Sam from Friday, 2 PM, high priority and the work tag' },
+      { src: '/screenshots/oalith/b-all-tasks-dark.webp', alt: 'All tasks in dark mode with due times, tags and an overdue reminder' },
+      { src: '/screenshots/oalith/c-task-details.webp', alt: 'Task editor with a deadline and a three-step sprint demo checklist' },
+      { src: '/screenshots/oalith/d-planner-dark.webp', alt: 'Planner in dark mode with two tasks due on the selected day' },
     ],
     documentation: [
       {
@@ -147,17 +147,17 @@ export const projects: Project[] = [
     ],
     images: [
       { src: '/screenshots/lively/00-landing.jpg', alt: 'Lively landing page: five minutes of strength, sent as a text' },
-      { src: '/screenshots/lively/01-setup-elder.png', alt: 'Family app: setting up the elder profile' },
-      { src: '/screenshots/lively/02-setup-persona.png', alt: 'Family app: choosing the companion persona' },
-      { src: '/screenshots/lively/03-setup-health.png', alt: 'Family app: setting health flags' },
-      { src: '/screenshots/lively/04-setup-personalize.png', alt: 'Family app: personalizing the daily routine' },
-      { src: '/screenshots/lively/05-home.png', alt: 'Family app: home screen' },
-      { src: '/screenshots/lively/06-chat.png', alt: 'Family app: read-only chat monitor' },
-      { src: '/screenshots/lively/07-progress.png', alt: 'Family app: progress charts' },
+      { src: '/screenshots/lively/01-setup-elder.webp', alt: 'Family app: setting up the elder profile' },
+      { src: '/screenshots/lively/02-setup-persona.webp', alt: 'Family app: choosing the companion persona' },
+      { src: '/screenshots/lively/03-setup-health.webp', alt: 'Family app: setting health flags' },
+      { src: '/screenshots/lively/04-setup-personalize.webp', alt: 'Family app: personalizing the daily routine' },
+      { src: '/screenshots/lively/05-home.webp', alt: 'Family app: home screen' },
+      { src: '/screenshots/lively/06-chat.webp', alt: 'Family app: read-only chat monitor' },
+      { src: '/screenshots/lively/07-progress.webp', alt: 'Family app: progress charts' },
       { src: '/screenshots/lively/08-alerts.png', alt: 'Family app: alerts' },
-      { src: '/screenshots/lively/09-whatsapp-chat-1.png', alt: 'WhatsApp conversation with the elder (1 of 3)' },
-      { src: '/screenshots/lively/10-whatsapp-chat-2.png', alt: 'WhatsApp conversation with the elder (2 of 3)' },
-      { src: '/screenshots/lively/11-whatsapp-chat-3.png', alt: 'WhatsApp conversation with the elder (3 of 3)' },
+      { src: '/screenshots/lively/09-whatsapp-chat-1.webp', alt: 'WhatsApp conversation with the elder (1 of 3)' },
+      { src: '/screenshots/lively/10-whatsapp-chat-2.webp', alt: 'WhatsApp conversation with the elder (2 of 3)' },
+      { src: '/screenshots/lively/11-whatsapp-chat-3.webp', alt: 'WhatsApp conversation with the elder (3 of 3)' },
     ],
     documentation: [
       {
@@ -216,10 +216,10 @@ export const projects: Project[] = [
     ],
     links: [{ label: 'Live site', href: 'https://dogi.darrenharyanto.com' }],
     images: [
-      { src: '/screenshots/dogi/01-landing.jpg', alt: 'DoGi landing page: "Planning made easy with DoGi" over an aerial shot of manta rays in turquoise water' },
-      { src: '/screenshots/dogi/02-destinations.jpg', alt: 'Popular destinations: Bali, Labuan Bajo, Yogyakarta and Raja Ampat' },
+      { src: '/screenshots/dogi/01-landing.webp', alt: 'DoGi landing page: "Planning made easy with DoGi" over an aerial shot of manta rays in turquoise water' },
+      { src: '/screenshots/dogi/02-destinations.webp', alt: 'Popular destinations: Bali, Labuan Bajo, Yogyakarta and Raja Ampat' },
       { src: '/screenshots/dogi/03-features.jpg', alt: 'Features wheel with the itinerary planner selected' },
-      { src: '/screenshots/dogi/04-login.jpg', alt: 'Sign-in page with email and Google sign-in beside a photo of a Raja Ampat shoreline' },
+      { src: '/screenshots/dogi/04-login.webp', alt: 'Sign-in page with email and Google sign-in beside a photo of a Raja Ampat shoreline' },
     ],
     documentation: [
       {
@@ -454,12 +454,13 @@ export const projects: Project[] = [
     name: 'Portfolio',
     tagline: 'This site, a personal portfolio built with Astro and Tailwind CSS.',
     summary:
-      'A modern, interactive personal portfolio built with Astro. It features a refined editorial type system (Fraunces and Inter Tight), a parallax hero, a light and dark theme with a circular-reveal transition, and smooth scrolling throughout.',
+      'A personal portfolio built with Astro. Its technical stack is a 3D machine with my portrait as the front screen, and scrolling pulls the machine apart into the layers I work in: Screen, Data, Runtime and Metal. It has light and dark themes and works without WebGL.',
     year: '2026',
     role: 'Designer & Developer',
     status: 'Live',
-    tech: ['Astro', 'Tailwind CSS', 'TypeScript', 'Lenis'],
+    tech: ['Astro', 'Three.js', 'Tailwind CSS', 'TypeScript', 'Lenis'],
     highlights: [
+      'A 3D machine, modelled in code with Three.js, that comes apart as you scroll',
       'Static site built with Astro 7',
       'Light and dark theme using the View Transitions API',
       'Refined editorial type system with a subtle grain texture',
@@ -470,21 +471,18 @@ export const projects: Project[] = [
       { label: 'GitHub', href: 'https://github.com/OkToRen/portofolio' },
     ],
     images: [
-      { src: '/screenshots/portfolio/01-hero-dark.jpg', alt: 'Home hero in dark mode: the name set in Fraunces over a soft gradient field' },
-      { src: '/screenshots/portfolio/02-hero-light.jpg', alt: 'Home hero in light mode' },
-      { src: '/screenshots/portfolio/03-home-experience.jpg', alt: 'About paragraph and the Experience timeline' },
-      { src: '/screenshots/portfolio/04-home-stack-projects.jpg', alt: 'Technical Stack grid and Selected Projects cards with role labels' },
-      { src: '/screenshots/portfolio/05-home-education.jpg', alt: 'Education and Organization panels above the footer' },
-      { src: '/screenshots/portfolio/06-projects-dark.jpg', alt: 'Projects listing page in dark mode: four project cards' },
-      { src: '/screenshots/portfolio/07-projects-light.jpg', alt: 'Projects listing page in light mode' },
-      { src: '/screenshots/portfolio/08-project-detail.jpg', alt: 'A project detail page: role, tech stack, and highlights' },
-      { src: '/screenshots/portfolio/09-project-docs.jpg', alt: 'Project documentation sections with the screenshot filmstrip' },
+      { src: '/screenshots/portfolio/01-hero-dark.webp', alt: 'Home page in dark mode: the name in Fraunces beside a taped photo print with a hand-drawn arrow' },
+      { src: '/screenshots/portfolio/02-hero-light.webp', alt: 'Home page in light mode' },
+      { src: '/screenshots/portfolio/03-projects.webp', alt: 'Selected projects as solid screens standing at an angle' },
+      { src: '/screenshots/portfolio/04-stack-open.webp', alt: 'Technical stack: the machine pulled apart into Screen, Data, Runtime and Metal' },
+      { src: '/screenshots/portfolio/05-stack-slice.webp', alt: 'Picking Oalith lifts the layers that project uses' },
+      { src: '/screenshots/portfolio/06-projects-page.webp', alt: 'The projects page' },
     ],
     documentation: [
       {
         heading: 'Overview',
         paragraphs: [
-          'This portfolio is the site you are looking at right now. It is a fast, static website built with Astro, styled with Tailwind CSS v4, and enhanced with a handful of lightweight animations.',
+          'This portfolio is the site you are looking at right now. It is a fast, static website built with Astro, styled with Tailwind CSS v4, with a technical stack drawn as a 3D machine in Three.js.',
         ],
       },
       {
@@ -493,12 +491,16 @@ export const projects: Project[] = [
           'Astro 7: static-first framework for the pages and routing.',
           'Tailwind CSS v4: utility-first styling with custom OKLCH theme tokens.',
           'TypeScript: for the interactive client scripts.',
+          'Three.js: draws the machine. Every part is built in code, with no model files, and it loads after the page has painted.',
           'Lenis: smooths wheel scrolling and menu anchor jumps.',
         ],
       },
       {
         heading: 'Features',
         bullets: [
+          'The machine has four layers. The Runtime layer carries one block for each container that was running on my homelab when I built it.',
+          'Picking a project lifts the layers its technologies belong to. Dragging the machine turns it.',
+          'Without WebGL the section is a plain list. With reduced motion the machine stands still, already open.',
           'Light and dark themes with a circular-reveal transition powered by the View Transitions API.',
           'A refined editorial type system pairing Fraunces with Inter Tight, over a subtle film-grain texture.',
           'Restrained pointer effects — a follower ring, a content-only glow, and magnetic controls — all disabled on touch and under reduced-motion.',
@@ -510,8 +512,8 @@ export const projects: Project[] = [
         heading: 'Pages',
         paragraphs: ['The site is three page types, all sharing one layout, type system, and theme:'],
         bullets: [
-          'Home: a full-screen parallax hero (name, role, and Email / LinkedIn / GitHub links) that fades on scroll into the content — About, an Experience timeline, a Technical Stack grid, Selected Projects, and Education & Organization panels.',
-          'Projects listing: a two-column grid of project cards, each showing its status, my role, tagline, and stack.',
+          'Home: an introduction beside my portrait, then Selected Projects, Experience, the Technical Stack with its 3D machine, Publications, and Education and Organization.',
+          'Projects listing: a two-column grid of project cards, each with a 3D screen, its status, my role, tagline, and stack.',
           'Project detail: a documentation page per project — overview, role, tech stack, highlights, a screenshot filmstrip with a lightbox, and a section-by-section write-up.',
         ],
       },

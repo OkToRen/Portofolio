@@ -25,7 +25,11 @@ const mark = readFileSync(new URL('favicon.svg', root), 'utf8');
 const square = mark.replace(/ rx="[\d.]+"/, '');
 const dataUri = (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 
-const browser = await chromium.launch({ executablePath: chrome });
+const browser = await chromium.launch({
+  executablePath: chrome,
+  // Software WebGL, so the 3D machine also renders on a server with no GPU.
+  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+});
 const page = await browser.newPage();
 
 // Chrome won't size a window below ~100px, so render in a fixed viewport and clip.
@@ -100,6 +104,7 @@ try {
         '.doodle-5,.doodle-6{display:none!important}' +
         '.doodle-svg .doodle-path{animation:none!important;stroke-dashoffset:0!important}',
     });
+    if (path === '/') await shot.waitForSelector('.has-3d');
     await shot.waitForTimeout(1500); // let the entrance animations finish
     const name = path === '/' ? 'home' : path.split('/').filter(Boolean).pop();
     writeFileSync(new URL(`og/${name}.jpg`, root), await shot.screenshot({ type: 'jpeg', quality: 88 }));
