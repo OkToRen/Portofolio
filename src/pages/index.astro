@@ -1,11 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
-import { Picture } from 'astro:assets';
+import Slab from '../components/Slab.astro';
+import { Picture, getImage } from 'astro:assets';
 import portrait from '../assets/darren-haryanto.jpg';
 import { projects } from '../data/projects';
 import { publications } from '../data/publications';
 import { identity, personId, portrait as portraitMeta } from '../data/identity';
+
+// The 3D machine wears the portrait on its front layer. A single mid-size
+// WebP is enough for the texture.
+const texture = await getImage({ src: portrait, width: 900, format: 'webp' });
+// Containers running on the homelab (docker ps, 31 December 2026): one block
+// each on the machine's Runtime layer.
+const containers = 43;
 
 // Show featured projects on the home page (fall back to the first few).
 const featuredProjects = projects.filter((p) => p.featured);
@@ -133,17 +141,14 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
           <a class="underline underline-offset-3 hover:text-accent" href="#saver-controls">Settings</a>
         </div>
       </div>
-      <figure class="print">
-        <Picture src={portrait} formats={['avif','webp']} widths={[320,480,640,900]}
-          sizes="(min-width: 760px) 360px, 65vw" alt="Darren Haryanto smiling in a batik shirt"
-          loading="eager" fetchpriority="high" />
-        <svg class="arrow" viewBox="0 0 160 100" aria-hidden="true">
-          <path d="M4 90C85 100 108 26 73 32C39 38 75 99 151 9M125 13L154 5L150 32"/>
-        </svg>
-        <svg class="rays" viewBox="0 0 80 70" aria-hidden="true">
-          <path d="M10 36Q12 22 18 5M29 44Q43 25 55 17M39 61L73 51"/>
-        </svg>
-      </figure>
+      <div class="stage">
+        <figure class="print">
+          <Picture src={portrait} formats={['avif','webp']} widths={[320,480,640,900]}
+            sizes="(min-width: 760px) 360px, 65vw" alt="Darren Haryanto smiling in a batik shirt"
+            loading="eager" fetchpriority="high" />
+        </figure>
+        <div class="machine" data-machine="hero" data-portrait={texture.src} data-containers={containers}></div>
+      </div>
     </header>
   <!-- Projects Section -->
   <section id="projects" class="mb-24 pb-16 border-b border-border">
@@ -156,28 +161,15 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
         </svg>
       </a>
     </div>
-    <div class="grid gap-6 sm:grid-cols-2">
-      {homeProjects.map((project) => (
-        <a
-          href={`/projects/${project.slug}`}
-          data-reveal="cascade"
-          class="work group flex flex-col bg-surface border border-border hover:border-accent rounded-lg p-6 hover:shadow-xl"
-        >
-          {project.images?.[0] ? (
-            <img class="preview" src={project.images[0].src} alt={project.images[0].alt} loading="lazy" />
-          ) : (
-            <div class="preview project-title" aria-hidden="true">{project.name}</div>
-          )}
-          <div class="flex items-start justify-between gap-3 mb-3">
-            <h3 class="text-primary font-display font-medium text-xl group-hover:text-accent transition-colors">{project.name}</h3>
-            <span class="shrink-0 text-xs uppercase tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded-full font-semibold">{project.status}</span>
-          </div>
-          <p class="text-xs font-mono text-accent mb-3">{project.role}</p>
-          <p class="text-muted text-sm leading-relaxed mb-5 flex-1">{project.tagline}</p>
-          <div class="flex flex-wrap gap-2">
-            {project.tech.slice(0, 4).map((tag) => (
-              <span class="text-xs text-muted font-mono border border-border rounded-full px-2.5 py-0.5">{tag}</span>
-            ))}
+    <div class="works">
+      {homeProjects.map((project, i) => (
+        <a href={`/projects/${project.slug}`} class:list={['work', { flip: i % 2 }]}>
+          <Slab src={project.images?.[0]?.src} alt={project.images?.[0]?.alt} name={project.name} side={i % 2 ? 'right' : 'left'} />
+          <div class="work-text" data-reveal="cascade">
+            <h3>{project.name}</h3>
+            <p class="work-tagline">{project.tagline}</p>
+            <p class="work-meta">{project.role}. {project.status}.</p>
+            <p class="work-meta">{project.tech.slice(0, 4).join(', ')}</p>
           </div>
         </a>
       ))}
@@ -208,7 +200,11 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
 
   <!-- Skills Section -->
   <section id="skills" class="mb-24 pb-16 border-b border-border">
-    <h2 data-reveal="line" class="text-primary font-bold mb-8 uppercase tracking-wider text-sm">Technical Stack</h2>
+    <div class="stack-story">
+    <div class="stack-pin">
+    <div class="machine" data-machine="stack"></div>
+    <div class="stack-text">
+    <h2 class="mb-8">Technical stack</h2>
     <div class="stack-picks" data-reveal hidden>
       <span class="stack-picks-label">See what a project is made of</span>
       {stackProjects.map((p) => (
@@ -227,6 +223,9 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
         </li>
       ))}
     </ol>
+    </div>
+    </div>
+    </div>
     <div class="grid gap-8 md:grid-cols-2 mt-12 pt-8 border-t border-border" data-reveal>
       <div>
         <h3 class="font-display text-2xl mb-3">Data science</h3>
@@ -393,54 +392,48 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     transition: background .2s;
   }
   .contacts .email:hover { background: #1742ad; color: white; }
-  .print {
-    justify-self: center;
+  .stage {
     position: relative;
-    width: 70%;
-    rotate: 5deg;
-    padding: 3% 3% 8%;
-    background: #fffefa;
-    box-shadow: 0 1px 4px #26201520, 0 16px 35px -12px #2e271c42;
-  }
-  .print :global(img) { width: 100%; height: auto; }
-  .print::after {
-    content: "";
-    position: absolute;
-    top: -4%;
-    left: 29%;
-    width: 42%;
-    height: 10%;
-    rotate: -11deg;
-    background: repeating-linear-gradient(90deg,#f2dfae99 0 2px,#e6d29c99 2px 3px);
-    clip-path: polygon(0 0,100% 0,99% 23%,100% 45%,98% 75%,100% 100%,0 100%,1% 82%,0 61%,2% 36%);
-  }
-  .print svg {
-    position: absolute;
-    stroke: var(--color-accent);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    fill: none;
-  }
-  .arrow { width: 40%; left: -45%; top: 18%; stroke-width: 4; }
-  .rays { width: 21%; right: -14%; top: -10%; stroke-width: 6; }
-  .work { overflow: hidden; }
-  .preview {
-    margin: -24px -24px 24px;
-    width: calc(100% + 48px);
-    max-width: none;
-    aspect-ratio: 1.9;
-    object-fit: cover;
-    object-position: top;
-    border-bottom: 1px solid var(--color-border);
-  }
-  .project-title {
     display: grid;
     place-items: center;
-    background: #172847;
-    color: #fffefa;
-    font: 500 clamp(34px,5vw,64px) var(--font-display);
-    letter-spacing: -.04em;
+    height: min(72svh, 680px);
+    min-height: 480px;
+    /* The machine recedes to the right, so its frame runs past the column. */
+    margin-right: clamp(-90px, -5vw, 0px);
   }
+  .machine { touch-action: pan-y; cursor: grab; }
+  .machine:active { cursor: grabbing; }
+  .machine :global(canvas) { display: block; touch-action: pan-y; animation: machine-in 900ms var(--ease-out); }
+  .stage .machine { position: absolute; inset: 0; }
+  @keyframes machine-in { from { opacity: 0; } }
+  /* The portrait as sent. It stays in the page for search and screen readers
+     when the machine takes over its place. */
+  .print {
+    width: min(58%, 330px);
+    transform: perspective(1200px) rotateY(-24deg) rotateX(4deg);
+    transition: opacity 500ms ease;
+  }
+  .print :global(img) { width: 100%; height: auto; }
+  :global(.has-3d) .print { opacity: 0; }
+
+  .works { display: grid; gap: clamp(64px, 9vw, 128px); padding-block: 24px 32px; }
+  .work {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: clamp(32px, 6vw, 88px);
+    align-items: center;
+  }
+  .work.flip { grid-template-columns: 1fr 1.45fr; }
+  .work.flip .work-text { order: -1; }
+  .work h3 {
+    font: 500 clamp(34px, 4.6vw, 60px)/1 var(--font-display);
+    letter-spacing: -.045em;
+    transition: color 200ms ease;
+  }
+  .work:is(:hover, :focus-visible) h3 { color: var(--color-accent); }
+  .work-tagline { margin: 18px 0; font-size: 18px; line-height: 1.5; text-wrap: pretty; }
+  .work-meta { font-size: 15px; line-height: 1.6; color: var(--color-muted); }
+
   @media (max-width: 359px) {
     .contacts .email { width: 100%; justify-content: center; }
     .contacts { justify-content: center; }
@@ -453,18 +446,38 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
   }
   h2 + a { font-size: 15px; white-space: nowrap; }
   @media (max-width: 759px) {
-    .intro { grid-template-columns: 1fr; padding: 36px 0 54px; gap: 58px; }
+    .intro { grid-template-columns: 1fr; padding: 36px 0 40px; gap: 20px; }
     h1 { font-size: min(18vw,95px); }
     .contacts { font-size: 14px; margin-top: 20px; }
     .contacts .email { padding: 11px 15px; }
-    .print { width: min(65%,280px); }
-    .arrow { width: 30%; left: -28%; }
+    .stage { height: 440px; min-height: 0; margin-right: 0; }
+    .print { width: min(62%, 270px); }
+    .work, .work.flip { grid-template-columns: 1fr; gap: 28px; }
+    .work.flip .work-text { order: 0; }
     h2 + a { font-size: 13px; }
   }
 
-  /* Technical stack as a cascade: one line per layer, each stepping further
-     in and set larger, so the stack sinks from what people touch down to the
-     machine. No boxes, no rows of cells; type and indentation carry it. */
+  /* Technical stack: the machine beside its parts list. On wide screens the
+     pair holds still while scrolling pulls the machine apart, and the layer
+     being shown lights up in both places. Below that, or with reduced
+     motion, it is an ordinary section with the machine on top. */
+  .stack-story .machine { display: none; }
+  :global(.has-3d) .stack-story .machine { display: block; height: min(105vw, 460px); margin-bottom: 28px; }
+  @media (min-width: 960px) and (min-height: 640px) {
+    :global(.has-3d) .stack-pin {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 40px;
+      align-items: center;
+    }
+    :global(.has-3d) .stack-text { order: -1; }
+    :global(.has-3d) .stack-story .machine { height: min(78svh, 700px); margin: 0 clamp(-90px, -5vw, 0px) 0 0; }
+  }
+  @media (min-width: 960px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+    :global(.has-3d) .stack-story { height: 340vh; }
+    :global(.has-3d) .stack-pin { position: sticky; top: 80px; height: calc(100svh - 80px); }
+  }
+
   .stack-picks {
     display: flex;
     flex-wrap: wrap;
@@ -515,49 +528,30 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     }
   }
 
-  .strata {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(0.6rem, 1.4vw, 1.1rem);
-  }
-
-  .stratum {
-    --step: clamp(1rem, 6vw, 4.5rem);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 1.25rem;
-    row-gap: 0.25rem;
-    padding-left: calc(var(--depth) * var(--step));
-  }
+  .strata { display: grid; gap: clamp(1.1rem, 2.6vh, 1.75rem); }
 
   .stratum-layer {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1rem;
-    color: var(--color-accent);
-    min-width: 4.5rem;
+    display: block;
+    font: 500 clamp(1.6rem, 2.4vw, 2.1rem)/1.1 var(--font-display);
+    letter-spacing: -.03em;
+    transition: color 260ms ease, translate 420ms var(--ease-out);
   }
 
   .stratum-skills {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 0.15em;
-    font-family: var(--font-display);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.025em;
-    font-size: calc(clamp(1.5rem, 3.35vw, 2.6rem) * (1 + var(--depth) * 0.22));
+    column-gap: .3em;
+    margin-top: .3rem;
+    font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+    line-height: 1.45;
   }
+
+  .stratum.is-active .stratum-layer { color: var(--color-accent); translate: 14px 0; }
 
   /* Slashes between names, drawn in CSS so screen readers hear a plain list.
      They trail each name, so a wrapped line never starts with one. */
   .skill:not(:last-child)::after {
-    content: '/';
-    margin-left: 0.15em;
-    color: color-mix(in oklch, var(--color-primary) 22%, transparent);
-    font-weight: 300;
+    content: ',';
   }
 
   .skill {
@@ -575,16 +569,12 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
     color: var(--color-accent);
   }
 
-  .strata[data-slice] .skill:not(:last-child)::after {
-    color: color-mix(in oklch, var(--color-primary) 22%, transparent);
-  }
-
   /* The layers sink into place top to bottom when the cascade arrives. */
   .strata .stratum {
     opacity: 0;
     transform: translateY(14px);
     transition: opacity 460ms var(--ease-out), transform 460ms var(--ease-out);
-    transition-delay: calc(var(--depth) * 80ms + 120ms);
+    transition-delay: calc(var(--depth) * 80ms);
   }
 
   .strata.is-visible .stratum {
@@ -597,22 +587,6 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
       opacity: 1;
       transform: none;
       transition: none;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .stratum {
-      flex-direction: column;
-      align-items: flex-start;
-      --step: 1.1rem;
-    }
-
-    .stratum-layer {
-      min-width: 0;
-    }
-
-    .stratum-skills {
-        font-size: calc(clamp(1.125rem, 5.6vw, 1.75rem) * (1 + var(--depth) * 0.14));
     }
   }
 
@@ -717,6 +691,15 @@ const stackProjects = projects.filter((p) => strata.some((s) => s.skills.some((k
 </style>
 
 <script>
+  import { startHome3d } from '../scripts/home3d';
+  import { turnSlabs } from '../scripts/slabs';
+
+  turnSlabs();
+  // Let the page paint first; the 3D library is the heaviest thing on it.
+  const start = () => void startHome3d();
+  if (document.readyState === 'complete') start();
+  else addEventListener('load', start, { once: true });
+
   // Technical stack: the project buttons light the skills a project uses
   // across every layer, so it reads as a slice through the stack. Tap again
   // to clear. The buttons stay hidden without the script; the list stands
