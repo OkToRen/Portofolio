@@ -23,6 +23,8 @@ export interface Project {
   name: string;
   /** One-line hook shown on cards and at the top of the detail page. */
   tagline: string;
+  /** The hardest problem and how it was solved. Home page and detail page. */
+  hard?: string;
   /** Longer intro paragraph on the detail page. */
   summary: string;
   year: string;
@@ -47,6 +49,7 @@ export const projects: Project[] = [
     slug: 'homelab',
     name: 'Homelab',
     tagline: 'One Ubuntu server runs my web apps, APIs, bots, databases and game servers.',
+    hard: 'Visitors reach my apps, but my home network accepts no incoming connections. Each app connects outwards to Cloudflare instead, and every deployment carries its Git commit, so I know exactly what is running.',
     summary: 'I run more than 40 containers across about 25 Docker Compose stacks. The same machine hosts my Git repositories, builds my software and serves it to visitors. It also gives me a place to experiment with machine learning and infrastructure.',
     year: 'Ongoing',
     role: 'Infrastructure & Operations',
@@ -86,6 +89,7 @@ export const projects: Project[] = [
     slug: 'oalith',
     name: 'Oalith',
     tagline: 'Capture a task in one line, in English or Indonesian, without leaving your Windows app.',
+    hard: 'Two PCs can edit the same task while both are offline. Every field keeps its own clock, so a new title from one PC and a new deadline from the other both survive.',
     summary: 'I built Oalith for the moment a follow-up lands in the middle of something else. A shortcut opens a small panel over your work. Type a task, check the date and press Enter. Everything works offline without an account, and tasks stay on your PC unless you enable sync.',
     year: '2026',
     role: 'Desktop & Backend Developer',
@@ -128,6 +132,7 @@ export const projects: Project[] = [
     slug: 'lively',
     name: 'Lively',
     tagline: 'Five minutes of strength a day, sent to Indonesian elders over WhatsApp.',
+    hard: 'Elders won’t install another app, so everything happens in a WhatsApp chat. WhatsApp allows free-form messages only for 24 hours after a reply, so check-ins outside that window use approved templates.',
     summary:
       'Lively coaches Indonesian elders through a short daily strength routine over WhatsApp, the app they already open every day. There is no install, no account, and no new interface to learn. Behind the friendly chat, every check-in is quietly measured so family can follow along from a companion mobile app. Built for Garuda Hacks 7.0 on the Health track.',
     year: '2026',
@@ -201,6 +206,7 @@ export const projects: Project[] = [
     slug: 'dogi',
     name: 'DoGi',
     tagline: 'A travel planner for Indonesia: find destinations, lay out every day, take it with you.',
+    hard: 'A plan is only useful once it leaves the app. The same itinerary becomes Google Calendar events, an .ics file or a PDF to share.',
     summary:
       'DoGi is a travel-planning web app for trips across Indonesia. You browse curated destinations, drag activities onto a day-by-day calendar, then sync the plan to Google Calendar or export it as a PDF to share. It runs in English and Bahasa Indonesia, has tiered subscriptions with real checkout, and is self-hosted on a home server with its own CI pipeline.',
     year: '2026',
@@ -274,6 +280,7 @@ export const projects: Project[] = [
     slug: 'hirescope',
     name: 'HireScope',
     tagline: 'An IT career-intelligence dashboard for the Indonesian job market.',
+    hard: 'Indonesian job ads write salaries as free text, like “5 juta” or “5 jt”. I parse those into ranges, so they can be compared by role.',
     summary:
       'HireScope (branded HireScope IT) is a Next.js web app that turns scraped IT job listings into a career-intelligence dashboard for Indonesia. It pairs a job board with data-driven analytics on skills, salaries, company types, and trending roles. The interface deliberately mirrors a BINUS university portal, so it reads like a campus-oriented job platform.',
     year: '2026',
@@ -395,6 +402,7 @@ export const projects: Project[] = [
     slug: 'survace',
     name: 'SurVace',
     tagline: 'A short-video platform where a few seconds of recorded sound finds the video it came from.',
+    hard: 'A recording can start anywhere in a song, with noise over it. I match pairs of sound peaks and the time between them, which stay the same wherever the recording starts.',
     summary:
       'SurVace is a short-video social platform built as Go microservices behind gRPC-Web, with a React and TypeScript frontend. People sign up, upload through a creator studio, follow, like, comment, bookmark and chat in real time. Its standout feature is ShaVam, a Shazam-style search: record a few seconds of sound in the browser and SurVace fingerprints it and finds the video whose soundtrack it matches.',
     year: '2025',
@@ -460,6 +468,7 @@ export const projects: Project[] = [
     status: 'Live',
     tech: ['Astro', 'Three.js', 'Tailwind CSS', 'TypeScript', 'Lenis'],
     highlights: [
+      'A live demo of Oalith’s Rust parser, compiled to WebAssembly',
       'A 3D laptop, modelled in code with Three.js, that comes apart as you scroll',
       'Static site built with Astro 7',
       'Light and dark theme using the View Transitions API',
@@ -473,9 +482,10 @@ export const projects: Project[] = [
     images: [
       { src: '/screenshots/portfolio/01-hero-dark.webp', alt: 'Home page in dark mode: the name in Fraunces beside a taped photo print with a hand-drawn arrow' },
       { src: '/screenshots/portfolio/02-hero-light.webp', alt: 'Home page in light mode' },
-      { src: '/screenshots/portfolio/03-projects.webp', alt: 'Selected projects as solid screens standing at an angle' },
+      { src: '/screenshots/portfolio/03-demo.webp', alt: 'A task box running Oalith’s parser, with the words it understood highlighted' },
       { src: '/screenshots/portfolio/04-stack-open.webp', alt: 'Technical stack: the laptop taken apart into Screen, Data, Runtime and Metal, with hand-drawn labels' },
       { src: '/screenshots/portfolio/05-stack-slice.webp', alt: 'Picking Oalith slides out the layers that project uses' },
+      { src: '/screenshots/portfolio/06-research.webp', alt: 'The research section: presenting the paper, beside its two scores as bars' },
       { src: '/screenshots/portfolio/06-projects-page.webp', alt: 'The projects page' },
     ],
     documentation: [
@@ -498,6 +508,7 @@ export const projects: Project[] = [
       {
         heading: 'Features',
         bullets: [
+          'The task box under the introduction runs the real parser from Oalith: Rust compiled to WebAssembly, about 42 KB compressed, loaded only when it is near.',
           'The laptop comes apart into four layers: the display and keyboard, the memory and drives, the motherboard, and the chassis with its battery and cooling. The motherboard carries one small chip for each container that was running on my homelab when I built it.',
           'Picking a project slides out the layers its technologies belong to. Dragging the laptop turns it.',
           'Without WebGL the section is a plain list. With reduced motion the laptop stands still, already open.',
@@ -512,7 +523,7 @@ export const projects: Project[] = [
         heading: 'Pages',
         paragraphs: ['The site is three page types, all sharing one layout, type system, and theme:'],
         bullets: [
-          'Home: an introduction beside my portrait, then Selected Projects, Experience, the Technical Stack with its 3D laptop, Publications, and Education and Organization.',
+          'Home: an introduction beside my portrait, a task box you can type in, three projects, the technical stack with its 3D laptop, my research, then experience, education and my CVs.',
           'Projects listing: a two-column grid of project cards, each with a 3D screen, its status, my role, tagline, and stack.',
           'Project detail: a documentation page per project — overview, role, tech stack, highlights, a screenshot filmstrip with a lightbox, and a section-by-section write-up.',
         ],

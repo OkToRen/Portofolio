@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
+import SoundMap from '../../components/SoundMap.astro';
 import { projects } from '../../data/projects';
 import { imageSize } from '../../data/imageSize';
 import { identity, personId } from '../../data/identity';
@@ -81,6 +82,10 @@ const schema = [
       )}
     </header>
 
+    {project.slug === 'survace' && (
+      <figure class="mb-14" data-shot="survace"><SoundMap /></figure>
+    )}
+
     {lead && (
       <figure class="mb-14">
         <button id="lead" type="button" aria-haspopup="dialog" class="block w-full rounded-lg cursor-zoom-in">
@@ -128,6 +133,12 @@ const schema = [
 
       <div class="md:col-span-2">
         <p class="text-primary text-lg leading-relaxed">{project.summary}</p>
+        {project.hard && (
+          <div class="mt-10">
+            <h2 class="text-primary font-display font-medium text-3xl tracking-tight mb-3">The hard part</h2>
+            <p class="text-primary text-lg leading-relaxed">{project.hard}</p>
+          </div>
+        )}
       </div>
     </div>
 
@@ -187,10 +198,10 @@ const schema = [
         <section data-reveal="cascade">
           <h2 class="text-primary font-display font-medium text-3xl tracking-tight mb-5">{section.heading}</h2>
           {section.paragraphs?.map((para) => (
-            <p class="text-muted leading-relaxed text-base mb-4 max-w-[70ch]">{para}</p>
+            <p class="text-primary leading-relaxed text-base mb-4 max-w-[70ch]">{para}</p>
           ))}
           {section.bullets && (
-            <ul class="list-disc list-outside pl-5 space-y-2 text-muted leading-relaxed max-w-[70ch]">
+            <ul class="list-disc list-outside pl-5 space-y-2 text-primary leading-relaxed max-w-[70ch]">
               {section.bullets.map((item) => (
                 <li>{item}</li>
               ))}

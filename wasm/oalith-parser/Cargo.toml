@@ -1,0 +1,22 @@
+# The quick-add parser from Oalith, compiled for the browser demo on the home
+# page. Build it with ./build.sh <path to the Oalith repo>.
+[package]
+name = "oalith-parser"
+version = "0.2.3"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+oalith-core = { path = "oalith/crates/oalith-core" }
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -17,7 +17,9 @@ if (!hashes.size) throw new Error('Expected Astro inline scripts in dist');
 
 const policy = [
   "default-src 'self'",
-  "script-src 'self' https://static.cloudflareinsights.com " + [...hashes].sort().join(' '),
+  // wasm-unsafe-eval lets the page run WebAssembly (the Oalith demo), and
+  // nothing else: JavaScript eval stays blocked.
+  "script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com " + [...hashes].sort().join(' '),
   "connect-src 'self' https://cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",

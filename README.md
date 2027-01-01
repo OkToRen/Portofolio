@@ -13,6 +13,7 @@ A modern, interactive portfolio website showcasing my professional experience, e
 ## ✨ Features
 
 - Modern, responsive design
+- A task box that runs Oalith's Rust parser in the browser (`src/components/TaskDemo.astro`, rebuilt with `wasm/oalith-parser/build.sh`)
 - A 3D laptop that comes apart into the technical stack as you scroll
 - Fallbacks for no WebGL and for reduced motion
 - Showcase of professional experience

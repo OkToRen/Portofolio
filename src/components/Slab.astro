@@ -10,12 +10,13 @@ interface Props {
   slug?: string;
   side?: 'left' | 'right';
 }
+const filling = (await Astro.slots.render('default'))?.trim();
 const { src, alt = '', name, slug, side = 'left' } = Astro.props;
 ---
 
 <div class:list={['slab', side]} data-slab>
   <div class="body">
-    {src ? <img src={src} alt={alt} loading="lazy" data-shot={slug} /> : <div class="blank" aria-hidden="true">{name}</div>}
+    {src ? <img src={src} alt={alt} loading="lazy" data-shot={slug} /> : <div class="blank" data-shot={slug}>{filling ? <Fragment set:html={filling} /> : <span aria-hidden="true">{name}</span>}</div>}
     <i class="edge" aria-hidden="true"></i>
     <i class="foot" aria-hidden="true"></i>
   </div>
