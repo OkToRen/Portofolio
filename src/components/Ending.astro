@@ -1,0 +1,81 @@
+---
+// The invitation that closes the home page and every project page.
+import { cvs } from '../data/cvs';
+import { identity } from '../data/identity';
+---
+
+<section id="contact" class="ending">
+  <div data-reveal>
+    <h2>Hiring? Let’s talk<span>.</span></h2>
+    <p>I’m looking for a software job. Take the CV that fits the role, or send me an email.</p>
+    <div class="contacts">
+      <a href={'mailto:' + identity.email} class="email">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
+        </svg>
+        {identity.email}
+      </a>
+      <a href={identity.profiles.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <ul class="sheets" data-reveal aria-label="Download my CV">
+    {cvs.map((cv) => (
+      <li>
+        <a href={cv.href} download={cv.download}>
+          <b>{cv.role}</b>
+          <i aria-hidden="true"></i>
+          <span>CV, PDF</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  /* The ending: three CVs as sheets of paper, fanned beside the invitation. */
+  .ending {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    padding: clamp(56px, 8vw, 110px) 0 clamp(72px, 9vw, 130px);
+    border-top: 1px solid var(--color-border);
+  }
+  .ending h2 { font: 500 clamp(46px, 7vw, 92px)/.95 var(--font-display); letter-spacing: -.06em; text-wrap: balance; }
+  .ending h2 span { color: var(--color-accent); }
+  .ending p { max-width: 38ch; margin-top: 24px; font-size: clamp(17px, 1.55vw, 20px); line-height: 1.55; }
+  .contacts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; margin-top: 30px; font-weight: 500; }
+  .contacts a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+  .contacts a:not(.email):hover { color: var(--color-accent); }
+  .contacts span { color: var(--color-accent); }
+  .contacts .email { gap: 10px; padding: 13px 22px; border-radius: 100px; background: #2458d9; color: white; transition: background .2s; }
+  .contacts .email:hover { background: #1742ad; }
+  .sheets { display: flex; justify-content: center; padding: 24px 0; }
+  .sheets li { width: 40%; max-width: 200px; flex: none; rotate: -7deg; transition: translate 260ms var(--ease-out), rotate 260ms var(--ease-out); }
+  .sheets li + li { margin-left: -9%; }
+  .sheets li:nth-child(2) { rotate: 1deg; translate: 0 -14px; }
+  .sheets li:nth-child(3) { rotate: 8deg; translate: 0 6px; }
+  .sheets li:is(:hover, :focus-within) { z-index: 1; translate: 0 -26px; rotate: 0deg; }
+  .sheets a {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 1 / 1.38;
+    padding: 12% 11%;
+    background: #fffefa;
+    color: #1f1f22;
+    box-shadow: 0 1px 4px #26201520, 0 16px 35px -12px #2e271c42;
+  }
+  .sheets b { font: 500 clamp(17px, 1.75vw, 23px)/1.08 var(--font-display); letter-spacing: -.02em; }
+  .sheets i {
+    flex: 1;
+    margin: 14% 0;
+    background: repeating-linear-gradient(#d9d5c9 0 2px, transparent 2px 11px);
+    clip-path: polygon(0 0, 100% 0, 100% 28%, 72% 28%, 72% 46%, 94% 46%, 94% 78%, 55% 78%, 55% 100%, 0 100%);
+  }
+  .sheets a > span { font-size: 14px; font-weight: 550; color: #2458d9; }
+  @media (max-width: 759px) {
+    .ending { grid-template-columns: 1fr; gap: 28px; }
+    .ending .email { font-size: 15px; padding: 11px 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sheets li { transition: none; } }
+</style>

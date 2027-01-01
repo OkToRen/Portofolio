@@ -1,0 +1,238 @@
+---
+// Oalith's sync, running for real: two PCs share one task, lose each other,
+// and meet again. The clocks and the merge are the app's own Rust code
+// compiled to WebAssembly (wasm/oalith-parser, feature "sync").
+import wasmUrl from '../assets/oalith-sync.wasm?url';
+
+const pcs = ['Laptop', 'Desktop'];
+---
+
+<section class="sync" id="try-sync" data-wasm={wasmUrl} data-on="false" aria-labelledby="sync-title">
+  <div class="say">
+    <h2 id="sync-title">Two PCs, no internet. Edit the task on both.</h2>
+    <p>Then reconnect them. This is Oalith’s own merge code, written in Rust and running in your browser.</p>
+  </div>
+
+  <div class="pair">
+    {pcs.map((name, pc) => (
+      <fieldset class="pc" data-pc={pc} disabled>
+        <legend>{name}</legend>
+        <div class="row">
+          <label for={`title-${pc}`}>Title</label>
+          <input id={`title-${pc}`} data-field="title" type="text" maxlength="60" value="Send the report" autocomplete="off" spellcheck="false" />
+          <small data-by="title"></small>
+        </div>
+        <div class="two">
+          <div class="row">
+            <label for={`deadline-${pc}`}>Deadline</label>
+            <select id={`deadline-${pc}`} data-field="deadline"><option value="">None</option></select>
+            <small data-by="deadline"></small>
+          </div>
+          <div class="row">
+            <label for={`priority-${pc}`}>Priority</label>
+            <select id={`priority-${pc}`} data-field="priority">
+              <option value="none">None</option><option value="low">Low</option><option value="med">Medium</option><option value="high">High</option>
+            </select>
+            <small data-by="priority"></small>
+          </div>
+        </div>
+      </fieldset>
+    ))}
+    <div class="wire" aria-hidden="true"><i></i><i></i></div>
+  </div>
+
+  <div class="acts" hidden>
+    <button type="button" class="meet">Reconnect</button>
+    <button type="button" class="show">Edit both for me</button>
+    <p class="result" role="status"></p>
+  </div>
+</section>
+
+<script>
+  import { call, load, whenNear, type OalithWasm } from '../scripts/oalith';
+
+  type Field = 'title' | 'deadline' | 'priority';
+  type Edit = { pc: number; at: number; change: { kind: string; value: string | null } };
+  type Event = Edit | { at: number };
+  interface View {
+    title: string;
+    deadline: string | null;
+    priority: string;
+    waiting: number;
+    clocks: Record<string, [pc: number, at: number]>;
+  }
+  interface Sync extends OalithWasm {
+    sync(ptr: number, len: number): number;
+  }
+
+  const fields: Field[] = ['title', 'deadline', 'priority'];
+  const kinds = { title: 'SetTitle', deadline: 'SetDeadline', priority: 'SetPriority' };
+  const names = ['Laptop', 'Desktop'];
+  const demo = document.querySelector<HTMLElement>('#try-sync');
+
+  if (demo) {
+    const cards = [...demo.querySelectorAll<HTMLFieldSetElement>('.pc')];
+    const input = (pc: number, field: Field) => cards[pc].querySelector<HTMLInputElement | HTMLSelectElement>(`[data-field="${field}"]`)!;
+    const meet = demo.querySelector<HTMLButtonElement>('.meet')!;
+    const show = demo.querySelector<HTMLButtonElement>('.show')!;
+    const result = demo.querySelector<HTMLElement>('.result')!;
+    const clock = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const day = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+
+    // The next five days, as the visitor's own calendar counts them.
+    const now = new Date();
+    const days = [1, 2, 3, 4, 5].map((n) => new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate() + n)).toISOString().slice(0, 10));
+    for (const pc of [0, 1]) input(pc, 'deadline').append(...days.map((d) => new Option(day.format(new Date(d)), d)));
+
+    whenNear(demo, async () => {
+      const wasm = await load<Sync>(demo.dataset.wasm!);
+      const started = Date.now();
+      const first = (field: Field, value: string | null): Edit => ({ pc: 0, at: started, change: { kind: kinds[field], value } });
+      let past: Event[] = [first('title', 'Send the report'), first('deadline', null), first('priority', 'none'), { at: started }];
+      // Edits made since the two PCs last met.
+      let apart: Edit[] = [];
+      let online = false;
+
+      const replay = () => call<View[]>(wasm, JSON.stringify([...past, ...apart]), (ptr, len) => wasm.sync(ptr, len));
+
+      const draw = () => {
+        const views = replay();
+        views.forEach((view, pc) => {
+          for (const field of fields) {
+            const el = input(pc, field);
+            const value = view[field] ?? '';
+            if (el.value !== value) el.value = value;
+            const [by, at] = view.clocks[field];
+            cards[pc].querySelector(`[data-by="${field}"]`)!.textContent = at === started ? 'Not edited yet' : `${names[by]}, ${clock.format(at)}`;
+          }
+        });
+        demo.dataset.on = String(online);
+        meet.textContent = online ? 'Disconnect' : 'Reconnect';
+        return views;
+      };
+
+      const edit = (pc: number, field: Field, value: string) => {
+        const change = { kind: kinds[field], value: field === 'deadline' ? value || null : value };
+        const last = apart.at(-1);
+        // Typing is one edit that keeps moving, not one per letter.
+        if (last && last.pc === pc && last.change.kind === change.kind) Object.assign(last, { at: Date.now(), change });
+        else apart.push({ pc, at: Date.now(), change });
+        if (online) {
+          past.push(...apart, { at: Date.now() });
+          apart = [];
+          result.textContent = 'Connected, so the other PC has it already.';
+        } else {
+          result.textContent = `Only ${names[pc]} knows about this edit.`;
+        }
+        draw();
+      };
+
+      const connect = () => {
+        const touched = fields.map((field) => ({ field, by: new Set(apart.filter((e) => e.change.kind === kinds[field]).map((e) => e.pc)) }));
+        past.push(...apart, { at: Date.now() });
+        apart = [];
+        online = true;
+        const [view] = draw();
+        const both = touched.filter(({ by }) => by.size === 2).map(({ field }) => `Both changed the ${field}. ${names[view.clocks[field][0]]} did it last, so that one stays.`);
+        const kept = touched.filter(({ by }) => by.size === 1).map(({ field }) => field);
+        const list = new Intl.ListFormat('en-GB').format(kept);
+        result.textContent = [
+          ...both,
+          kept.length ? `${both.length ? 'The' : 'Both PCs now match. The'} ${list} changed on one PC only, so nothing was lost.` : '',
+        ].filter(Boolean).join(' ') || 'Connected. There was nothing to exchange.';
+      };
+
+      const disconnect = () => {
+        online = false;
+        draw();
+        result.textContent = 'Disconnected. Edits stay on the PC that made them.';
+      };
+
+      cards.forEach((card, pc) => {
+        card.disabled = false;
+        for (const field of fields) input(pc, field).addEventListener('input', (e) => edit(pc, field, (e.target as HTMLInputElement).value));
+      });
+      meet.addEventListener('click', () => (online ? disconnect() : connect()));
+      show.addEventListener('click', () => {
+        if (online) disconnect();
+        const title = input(0, 'title').value === 'Send the signed report' ? 'Send the report' : 'Send the signed report';
+        const free = days.find((d) => d !== input(1, 'deadline').value)!;
+        edit(0, 'title', title);
+        edit(1, 'deadline', free);
+        result.textContent = 'Laptop has a new title and Desktop a new deadline. Now reconnect them.';
+      });
+      demo.querySelector<HTMLElement>('.acts')!.hidden = false;
+      draw();
+      result.textContent = 'They are disconnected.';
+    });
+  }
+</script>
+
+<style>
+  .sync {
+    margin-block: clamp(64px, 8vw, 110px);
+    padding-block: clamp(64px, 8vw, 110px);
+    color: #fffefa;
+    background: #172847;
+    box-shadow: 0 0 0 100vmax #172847;
+    clip-path: inset(0 -100vmax);
+  }
+  h2 { max-width: 17ch; font: 500 clamp(36px, 4.8vw, 64px)/1.02 var(--font-display); letter-spacing: -.045em; text-wrap: balance; }
+  .say p { max-width: 50ch; margin-top: 20px; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; }
+  .pair { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(72px, 12vw, 168px); margin-top: 44px; }
+  .pc { position: relative; z-index: 1; min-width: 0; padding: clamp(20px, 2.6vw, 34px); background: #fffefa; color: #1f1f22; }
+  legend { float: left; width: 100%; margin-bottom: 22px; font: 500 26px/1 var(--font-display); letter-spacing: -.03em; }
+  legend + * { clear: both; }
+  .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; margin-top: 18px; }
+  .row { min-width: 0; }
+  label, small { display: block; font-size: 15px; color: #55555c; }
+  small { min-height: 1.5em; margin-top: 6px; font-size: 14px; font-variant-numeric: tabular-nums; }
+  input, select {
+    width: 100%;
+    min-height: 46px;
+    font: 500 clamp(17px, 1.5vw, 20px)/1.3 var(--font-sans);
+    letter-spacing: 0;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid #1f1f22;
+    border-radius: 0;
+    opacity: 1;
+    text-overflow: ellipsis;
+  }
+  select { cursor: pointer; }
+  :is(input, select):focus-visible { outline: none; border-color: #2458d9; box-shadow: 0 2px #2458d9; }
+
+  /* The cable: two halves that meet, or hang apart. */
+  .wire { position: absolute; inset: 50% 40px auto; display: flex; justify-content: center; }
+  .wire i { width: 50%; height: 6px; background: #ffe27a; transition: translate 420ms var(--ease-out), background .3s; }
+  .wire i::after { content: ""; position: absolute; top: -9px; width: 12px; height: 24px; background: inherit; }
+  .wire i:first-child { translate: -26px; }
+  .wire i:last-child { translate: 26px; }
+  .wire i { position: relative; }
+  .wire i:first-child::after { right: 0; }
+  .wire i:last-child::after { left: 0; }
+  .sync[data-on="true"] .wire i { translate: 0; }
+
+  .acts:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 36px; }
+  button { min-height: 48px; padding: 0 24px; border-radius: 100px; font-weight: 550; cursor: pointer; transition: background .2s, scale .15s; }
+  button:active { scale: .97; }
+  .meet { min-width: 132px; background: #ffe27a; color: #1f1f22; }
+  .meet:hover { background: #fff0b0; }
+  .show { background: #2b4271; color: #fffefa; }
+  .show:hover { background: #38548e; }
+  .result { flex: 1 1 320px; min-height: 3.1em; display: flex; align-items: center; margin-left: 12px; font-size: 17px; line-height: 1.5; }
+
+  @media (max-width: 759px) {
+    .pair { grid-template-columns: 1fr; gap: 76px; }
+    .wire { inset: 40px auto 40px 50%; flex-direction: column; align-items: center; translate: -50%; }
+    .wire i { width: 6px; height: 50%; }
+    .wire i::after { top: auto; left: -9px !important; width: 24px; height: 12px; }
+    .wire i:first-child { translate: 0 -14px; }
+    .wire i:last-child { translate: 0 14px; }
+    .wire i:first-child::after { bottom: 0; }
+    .wire i:last-child::after { top: 0; }
+    .result { margin-left: 0; min-height: 4.6em; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .wire i { transition: none; } }
+</style>

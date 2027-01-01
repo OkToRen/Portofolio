@@ -206,9 +206,9 @@ export const projects: Project[] = [
     slug: 'dogi',
     name: 'DoGi',
     tagline: 'A travel planner for Indonesia: find destinations, lay out every day, take it with you.',
-    hard: 'A plan is only useful once it leaves the app. The same itinerary becomes Google Calendar events, an .ics file or a PDF to share.',
+    hard: 'The payment provider doesn’t sign its messages, so anyone could fake a “paid” one. DoGi treats each message as a hint, then asks the provider what was really paid before it upgrades an account.',
     summary:
-      'DoGi is a travel-planning web app for trips across Indonesia. You browse curated destinations, drag activities onto a day-by-day calendar, then sync the plan to Google Calendar or export it as a PDF to share. It runs in English and Bahasa Indonesia, has tiered subscriptions with real checkout, and is self-hosted on a home server with its own CI pipeline.',
+      'DoGi is a travel-planning web app for trips across Indonesia. You browse curated destinations, drag activities onto a day-by-day calendar, then sync the plan to Google Calendar or export it as a PDF to share. It runs in English and Bahasa Indonesia, has paid tiers, and is self-hosted on a home server with its own CI pipeline.',
     year: '2026',
     role: 'Full-Stack Developer',
     status: 'Live',
@@ -250,7 +250,8 @@ export const projects: Project[] = [
         bullets: [
           'NextAuth v5 with email and password (bcrypt) or Google sign-in, and an email verification flow sent through Resend.',
           'Free, Silver, Gold and Platinum tiers, each with its own limits on trips, trip length, ideas and AI drafts.',
-          'Payments through Mayar checkout, with a webhook that upgrades the account once the payment clears.',
+          'Payments through Mayar checkout. The webhook trusts only the transaction ID: who paid, how much and for which plan are read back from Mayar’s API.',
+          'A plan’s end date counts from the payment itself, so replaying an old message can’t add time. Ten tests cover forged, unpaid, underpaid and repeated payments.',
         ],
       },
       {
@@ -296,9 +297,9 @@ export const projects: Project[] = [
     ],
     links: [{ label: 'Live site', href: 'https://intern.darrenharyanto.com' }],
     images: [
-      { src: '/screenshots/hirescope/01-dashboard.jpg', alt: 'HireScope dashboard with a BINUS-style profile card and market hype predictions' },
       { src: '/screenshots/hirescope/02-job-board.jpg', alt: 'HireScope job board with filters and a requested-skills chart' },
       { src: '/screenshots/hirescope/03-market-insights.jpg', alt: 'HireScope market insights: hype trend, company types, salary distribution' },
+      { src: '/screenshots/hirescope/01-dashboard.jpg', alt: 'HireScope dashboard with a BINUS-style profile card and market hype predictions' },
     ],
     documentation: [
       {
@@ -460,7 +461,8 @@ export const projects: Project[] = [
   {
     slug: 'portfolio',
     name: 'Portfolio',
-    tagline: 'This site, a personal portfolio built with Astro and Tailwind CSS.',
+    tagline: 'This site, where two of the demos run Oalith’s real Rust code.',
+    hard: 'The 3D laptop made phones wait: the home page scored 66 for speed on mobile. Now it loads only when you scroll near it, and the score is 99.',
     summary:
       'A personal portfolio built with Astro. Its technical stack is a 3D laptop with this site on its display, and scrolling takes it apart into the layers I work in: Screen, Data, Runtime and Metal. It has light and dark themes and works without WebGL.',
     year: '2026',
@@ -468,12 +470,12 @@ export const projects: Project[] = [
     status: 'Live',
     tech: ['Astro', 'Three.js', 'Tailwind CSS', 'TypeScript', 'Lenis'],
     highlights: [
-      'A live demo of Oalith’s Rust parser, compiled to WebAssembly',
+      'Live demos of Oalith’s parser and its sync, both compiled from Rust to WebAssembly',
       'A 3D laptop, modelled in code with Three.js, that comes apart as you scroll',
       'Static site built with Astro 7',
       'Light and dark theme using the View Transitions API',
       'Refined editorial type system with a subtle grain texture',
-      'Data-driven projects section (this page)',
+      'One typed data file feeds every project page',
     ],
     links: [
       { label: 'Live site', href: 'https://darrenharyanto.com' },
@@ -486,6 +488,7 @@ export const projects: Project[] = [
       { src: '/screenshots/portfolio/04-stack-open.webp', alt: 'Technical stack: the laptop taken apart into Screen, Data, Runtime and Metal, with hand-drawn labels' },
       { src: '/screenshots/portfolio/05-stack-slice.webp', alt: 'Picking Oalith slides out the layers that project uses' },
       { src: '/screenshots/portfolio/06-research.webp', alt: 'The research section: presenting the paper, beside its two scores as bars' },
+      { src: '/screenshots/portfolio/07-sync.webp', alt: 'Two PCs editing one task while disconnected, on the Oalith page' },
       { src: '/screenshots/portfolio/06-projects-page.webp', alt: 'The projects page' },
     ],
     documentation: [
@@ -509,6 +512,7 @@ export const projects: Project[] = [
         heading: 'Features',
         bullets: [
           'The task box under the introduction runs the real parser from Oalith: Rust compiled to WebAssembly, about 42 KB compressed, loaded only when it is near.',
+          'The Oalith page has two PCs you can disconnect, edit and reconnect. Oalith’s own merge code decides what each one shows.',
           'The laptop comes apart into four layers: the display and keyboard, the memory and drives, the motherboard, and the chassis with its battery and cooling. The motherboard carries one small chip for each container that was running on my homelab when I built it.',
           'Picking a project slides out the layers its technologies belong to. Dragging the laptop turns it.',
           'Without WebGL the section is a plain list. With reduced motion the laptop stands still, already open.',
@@ -524,8 +528,8 @@ export const projects: Project[] = [
         paragraphs: ['The site is three page types, all sharing one layout, type system, and theme:'],
         bullets: [
           'Home: an introduction beside my portrait, a task box you can type in, three projects, the technical stack with its 3D laptop, my research, then experience, education and my CVs.',
-          'Projects listing: a two-column grid of project cards, each with a 3D screen, its status, my role, tagline, and stack.',
-          'Project detail: a documentation page per project — overview, role, tech stack, highlights, a screenshot filmstrip with a lightbox, and a section-by-section write-up.',
+          'Projects: every project as a wide row with a 3D screen and what was hard about it.',
+          'Project detail: what it is, the hard part, screenshots in a lightbox and a full write-up, then the next project and my CVs.',
         ],
       },
     ],

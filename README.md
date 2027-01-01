@@ -14,6 +14,7 @@ A modern, interactive portfolio website showcasing my professional experience, e
 
 - Modern, responsive design
 - A task box that runs Oalith's Rust parser in the browser (`src/components/TaskDemo.astro`, rebuilt with `wasm/oalith-parser/build.sh`)
+- Two PCs you can disconnect, edit and reconnect on the Oalith page, merged by Oalith's own Rust code (`src/components/SyncDemo.astro`, same build script)
 - A 3D laptop that comes apart into the technical stack as you scroll
 - Fallbacks for no WebGL and for reduced motion
 - Showcase of professional experience

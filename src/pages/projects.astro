@@ -1,8 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
-import Slab from '../components/Slab.astro';
-import SoundMap from '../components/SoundMap.astro';
+import Work from '../components/Work.astro';
+import Ending from '../components/Ending.astro';
 import { projects } from '../data/projects';
 import { identity, personId } from '../data/identity';
 
@@ -36,79 +36,28 @@ const schema = [
   og="projects"
   schema={schema}
 >
-  <section class="mb-16">
-    <a
-      href="/#content"
-      class="inline-flex items-center gap-2 text-sm text-muted hover:text-accent transition-colors mb-10"
-    >
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-      </svg>
-      Back to portfolio
-    </a>
+  <header class="top">
+    <h1>Projects<span>.</span></h1>
+    <p>Things I’ve built, and what was hard about each. Open one for the full write-up.</p>
+  </header>
 
-    <h1 class="text-primary font-display font-medium text-5xl md:text-6xl tracking-tight mb-4">Projects<span class="text-accent">.</span></h1>
-    <p class="text-muted leading-relaxed text-lg max-w-2xl">
-      A selection of things I've built: mobile apps, tooling, and the web. Click any project for
-      its full write-up.
-    </p>
+  <section class="works" aria-label="All projects">
+    {sorted.map((project, i) => <Work project={project} flip={i % 2 === 1} level="h2" />)}
   </section>
 
-  <section class="grid gap-6 sm:grid-cols-2">
-    {sorted.map((project, i) => (
-      <a
-        href={`/projects/${project.slug}`}
-        data-reveal="cascade"
-        class="group flex flex-col bg-surface border border-border hover:border-accent rounded-lg p-6"
-      >
-        <div class="mb-8 px-3 pt-2">
-          <Slab src={project.images?.[0]?.src} alt={project.images?.[0]?.alt} name={project.name} slug={project.slug} side={i % 2 ? 'right' : 'left'}>
-            {project.slug === 'survace' && <SoundMap />}
-          </Slab>
-        </div>
-        <div class="flex items-start justify-between gap-3 mb-3">
-          <h2 class="text-primary font-display font-medium text-2xl group-hover:text-accent transition-colors">
-            {project.name}
-          </h2>
-          <span class="shrink-0 text-xs uppercase tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded-full font-semibold">
-            {project.status}
-          </span>
-        </div>
-
-        <p class="text-xs font-mono text-accent mb-3">{project.role}</p>
-
-        <p class="text-muted text-sm leading-relaxed mb-5 flex-1">{project.tagline}</p>
-
-        <div class="flex flex-wrap gap-2 mb-5">
-          {project.tech.slice(0, 4).map((tag) => (
-            <span class="text-xs text-muted font-mono border border-border rounded-full px-2.5 py-0.5">
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        <div class="flex items-center justify-between text-xs text-muted mt-auto">
-          <span class="font-mono">{project.year}</span>
-          <span class="inline-flex items-center gap-1 text-accent font-medium">
-            Read the docs
-            <svg
-              class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-          </span>
-        </div>
-      </a>
-    ))}
-  </section>
-
-  <Footer class="mt-16 pt-16" />
+  <Ending />
+  <Footer class="pt-10" />
 </Layout>
 
 <script>
   import { turnSlabs } from '../scripts/slabs';
   turnSlabs();
 </script>
+
+<style>
+  .top { padding: 24px 0 clamp(40px, 6vw, 80px); }
+  h1 { font: 500 clamp(64px, 10vw, 136px)/.9 var(--font-display); letter-spacing: -.07em; }
+  h1 span { color: var(--color-accent); }
+  .top p { max-width: 46ch; margin-top: 28px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; text-wrap: pretty; }
+  .works { display: grid; gap: clamp(64px, 9vw, 128px); padding-bottom: clamp(84px, 10vw, 150px); }
+</style>
