@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
 import SoundMap from '../../components/SoundMap.astro';
 import HomelabMap from '../../components/HomelabMap.astro';
+import TaskDemo from '../../components/TaskDemo.astro';
 import SyncDemo from '../../components/SyncDemo.astro';
 import Ending from '../../components/Ending.astro';
 import { projects } from '../../data/projects';
@@ -78,6 +79,8 @@ const schema = [
         </button>
       </figure>
     )}
+
+    {project.slug === 'oalith' && <TaskDemo />}
 
     <div class="about">
       <div>

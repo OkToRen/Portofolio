@@ -15,11 +15,7 @@ const examples = [
 <section class="demo" id="try-oalith" data-wasm={wasmUrl} aria-labelledby="demo-title">
   <div class="demo-say" data-reveal>
     <h2 id="demo-title"><span>Type a task.</span> <span>My app reads it.</span></h2>
-    <p>This is the real parser from Oalith, my Windows app. I wrote it in Rust, and here it runs in your browser. What you type stays on this page.</p>
-    <p class="demo-links">
-      <a href="/projects/oalith">How I built Oalith</a>
-      <a href="https://apps.microsoft.com/detail/9NSLTKLN0JGZ" target="_blank" rel="noopener noreferrer">Get it on the Microsoft Store <span aria-hidden="true">↗</span></a>
-    </p>
+    <p>This is the real parser from the Windows app. I wrote it in Rust, and here it runs in your browser. What you type stays on this page.</p>
   </div>
   <div class="demo-app" data-reveal>
     <label for="task-input">Your task</label>
@@ -138,6 +134,7 @@ const examples = [
     grid-template-columns: 1fr 1.25fr;
     gap: clamp(36px, 6vw, 88px);
     align-items: center;
+    margin-bottom: clamp(64px, 8vw, 110px);
     padding-block: clamp(72px, 9vw, 128px);
     color: #fffefa;
     background: #2458d9;
@@ -151,9 +148,6 @@ const examples = [
   }
   h2 span { display: inline-block; }
   .demo-say p { margin-top: 22px; max-width: 40ch; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; }
-  .demo-links { display: flex; flex-wrap: wrap; gap: 6px 28px; font-weight: 550; }
-  .demo-links a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
-  .demo-links a:hover { text-decoration-thickness: 3px; }
   .demo-app { padding: clamp(22px, 3vw, 40px); background: #fffefa; color: #1f1f22; }
   label { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 550; }
   .field { position: relative; font-size: clamp(19px, 1.9vw, 26px); font-weight: 500; line-height: 1.4; }

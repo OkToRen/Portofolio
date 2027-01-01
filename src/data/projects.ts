@@ -511,7 +511,7 @@ export const projects: Project[] = [
       {
         heading: 'Features',
         bullets: [
-          'The task box under the introduction runs the real parser from Oalith: Rust compiled to WebAssembly, about 42 KB compressed, loaded only when it is near.',
+          'The task box on Oalith’s page runs the real parser from Oalith: Rust compiled to WebAssembly, about 42 KB compressed, loaded only when it is near.',
           'The Oalith page has two PCs you can disconnect, edit and reconnect. Oalith’s own merge code decides what each one shows.',
           'The laptop comes apart into four layers: the display and keyboard, the memory and drives, the motherboard, and the chassis with its battery and cooling. The motherboard carries one small chip for each container that was running on my homelab when I built it.',
           'Picking a project slides out the layers its technologies belong to. Dragging the laptop turns it.',
@@ -527,7 +527,7 @@ export const projects: Project[] = [
         heading: 'Pages',
         paragraphs: ['The site is three page types, all sharing one layout, type system, and theme:'],
         bullets: [
-          'Home: an introduction beside my portrait, a task box you can type in, three projects, the technical stack with its 3D laptop, my research, then experience, education and my CVs.',
+          'Home: an introduction beside my portrait, four projects, the technical stack with its 3D laptop, my research, then experience, education and my CVs.',
           'Projects: every project as a wide row with a 3D screen and what was hard about it.',
           'Project detail: what it is, the hard part, screenshots in a lightbox and a full write-up, then the next project and my CVs.',
         ],
