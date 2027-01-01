@@ -1,5 +1,5 @@
-# The quick-add parser from Oalith, compiled for the browser demo on the home
-# page. Build it with ./build.sh <path to the Oalith repo>.
+# Parts of Oalith compiled for the demos: its parser for the home page, and its
+# merge engine for the Oalith page. Build it with ./build.sh <path to the Oalith repo>.
 [package]
 name = "oalith-parser"
 version = "0.2.3"
@@ -9,10 +9,16 @@ publish = false
 [lib]
 crate-type = ["cdylib"]
 
+[features]
+parse = []
+sync = ["dep:serde", "dep:uuid"]
+
 [dependencies]
 oalith-core = { path = "oalith/crates/oalith-core" }
 chrono = { version = "0.4", default-features = false, features = ["std"] }
 serde_json = "1"
+serde = { version = "1", features = ["derive"], optional = true }
+uuid = { version = "1", default-features = false, optional = true }
 
 [profile.release]
 opt-level = "z"

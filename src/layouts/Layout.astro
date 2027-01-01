@@ -241,7 +241,7 @@ const graph = {
 			</button>
 		</div>
     </div>
-		<main id="main" tabindex="-1" class:list={["mx-auto px-6 pb-20 focus:outline-none", Astro.url.pathname === "/" ? "max-w-[1160px] pt-20" : "max-w-4xl pt-32"]}>
+		<main id="main" tabindex="-1" class:list={["mx-auto px-6 pb-20 focus:outline-none", Astro.url.pathname === "/" ? "max-w-[1160px] pt-20" : Astro.url.pathname.startsWith("/projects") ? "max-w-[1160px] pt-28" : "max-w-4xl pt-32"]}>
 			<slot />
 		</main>
 
@@ -298,7 +298,9 @@ const graph = {
 								io.unobserve(el);
 							});
 					},
-					{ threshold: 0, rootMargin: '0px 0px -8% 0px' }
+					// Everything above the window counts as seen, so jumping or
+					// scrolling fast never leaves a gap behind.
+					{ threshold: 0, rootMargin: '999999px 0px -8% 0px' }
 				);
 				els.forEach((el) => io.observe(el));
 				window.__revealReady = true;

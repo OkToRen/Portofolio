@@ -104,7 +104,9 @@ version = "0.2.3"
 dependencies = [
  "chrono",
  "oalith-core",
+ "serde",
  "serde_json",
+ "uuid",
 ]
 
 [[package]]

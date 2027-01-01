@@ -1,0 +1,30 @@
+---
+// How a visitor reaches an app on the homelab: both sides call Cloudflare, and
+// nothing calls the server. One square per running container.
+import { containers } from '../data/homelab';
+const squares = Array.from({ length: containers }, (_, i) => ({ x: 556 + (i % 7) * 27, y: 128 + Math.floor(i / 7) * 27 }));
+---
+
+<svg viewBox="0 0 800 457" role="img" aria-label={`Diagram: a visitor and my server both connect out to Cloudflare. The server, running ${containers} containers, accepts no incoming connections`}>
+  <rect width="800" height="457" fill="#172847" />
+  <g fill="none" stroke="#9db4e6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 228H268M254 215l15 13-15 13" />
+  </g>
+  <g fill="none" stroke="#ffe27a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M528 228H432M446 215l-15 13 15 13" />
+  </g>
+  <circle cx="86" cy="228" r="26" fill="#9db4e6" />
+  <rect x="284" y="178" width="134" height="100" fill="#2458d9" />
+  <rect x="536" y="108" width="222" height="226" fill="none" stroke="#fffefa" stroke-width="3" />
+  {squares.map(({ x, y }) => <rect x={x} y={y} width="20" height="20" fill="#9db4e6" />)}
+  <g fill="#fffefa" font-size="19">
+    <text x="86" y="290" text-anchor="middle">Visitor</text>
+    <text x="351" y="235" text-anchor="middle" font-weight="550">Cloudflare</text>
+    <text x="536" y="90" font-weight="550">My server</text>
+    <text x="536" y="366" fill="#c3d1f0">{containers} containers</text>
+    <text x="480" y="200" text-anchor="middle" fill="#ffe27a">calls out</text>
+  </g>
+</svg>
+<style>
+  svg { display: block; width: 100%; height: 100%; font-family: var(--font-sans); letter-spacing: 0; }
+</style>

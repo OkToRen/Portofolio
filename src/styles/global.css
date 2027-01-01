@@ -262,6 +262,20 @@ body:has(#saver[open])::after { visibility: hidden; animation-play-state: paused
   }
 }
 
+/* On paper, everything shows and nothing floats over it. */
+@media print {
+  .js [data-reveal],
+  .js [data-reveal="cascade"] > *,
+  .js [data-reveal="photo"] img {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+  #controls, body::before, body::after { display: none !important; }
+}
+
 /* ------------------------------------------------------------------ *
  * Pointer effects — three restrained, cooperating layers. All are
  * fine-pointer only and fully removed under reduced-motion / touch.

@@ -41,6 +41,8 @@ const examples = [
 </section>
 
 <script>
+  import { call, load, whenNear, type OalithWasm } from '../scripts/oalith';
+
   interface Parsed {
     title: string;
     priority: 'none' | 'low' | 'med' | 'high';
@@ -50,10 +52,7 @@ const examples = [
     tags: string[];
     tokens: { kind: string; start: number; end: number }[];
   }
-  interface Parser {
-    memory: WebAssembly.Memory;
-    alloc(len: number): number;
-    free(ptr: number, len: number): void;
+  interface Parser extends OalithWasm {
     parse(ptr: number, len: number, nowMs: number, offsetMinutes: number): number;
   }
 
@@ -63,18 +62,6 @@ const examples = [
   const out = (name: string) => demo.querySelector<HTMLElement>(`[data-out="${name}"]`)!;
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
-
-  const run = (wasm: Parser, text: string, now: Date, offset: number): Parsed => {
-    const bytes = encoder.encode(text);
-    const ptr = wasm.alloc(bytes.length);
-    new Uint8Array(wasm.memory.buffer, ptr, bytes.length).set(bytes);
-    const result = wasm.parse(ptr, bytes.length, now.getTime(), offset);
-    wasm.free(ptr, bytes.length);
-    const size = new DataView(wasm.memory.buffer).getUint32(result, true);
-    const json = decoder.decode(new Uint8Array(wasm.memory.buffer, result + 4, size));
-    wasm.free(result, size + 4);
-    return JSON.parse(json);
-  };
 
   // The parser answers in the visitor's offset, so dates are shown in it too:
   // shift the instant, then format as if it were UTC.
@@ -104,14 +91,12 @@ const examples = [
   };
 
   const start = async () => {
-    const response = await fetch(demo.dataset.wasm!);
-    const { instance } = await WebAssembly.instantiate(await response.arrayBuffer(), {});
-    const wasm = instance.exports as unknown as Parser;
+    const wasm = await load<Parser>(demo.dataset.wasm!);
     const show = () => {
       const text = input.value;
       const now = new Date();
       const offset = -now.getTimezoneOffset();
-      const task = run(wasm, text, now, offset);
+      const task = call<Parsed>(wasm, text, (ptr, len) => wasm.parse(ptr, len, now.getTime(), offset));
       out('title').textContent = task.title || 'Nothing yet';
       out('when').textContent = when(task, offset);
       out('priority').textContent = { none: 'None', low: 'Low', med: 'Medium', high: 'High' }[task.priority];
@@ -144,11 +129,7 @@ const examples = [
     show();
   };
 
-  new IntersectionObserver((entries, watcher) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    watcher.disconnect();
-    start().catch(() => { /* the worked example stays */ });
-  }, { rootMargin: '600px 0px' }).observe(demo);
+  whenNear(demo, start);
 </script>
 
 <style>
