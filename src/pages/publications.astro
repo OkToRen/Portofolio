@@ -108,15 +108,18 @@ const schema = [
 
       {p.photos && (
         <>
-          <h3 data-reveal class="paper-label">At {p.venue.short}</h3>
-          <ul class="photos mb-14">
+          <div data-reveal class="photos-head">
+            <h3 class="paper-label !mb-0">At {p.venue.short}</h3>
+            <p class="photos-hint" hidden>The photos are loose. Drag one.</p>
+          </div>
+          <ul class="photos mb-20">
             {p.photos.map((photo) => {
               const wide = photo.src.width > photo.src.height;
               return (
                 <li data-reveal class:list={['photo', { wide }]}>
-                  <figure>
+                  <figure class="print">
                     <Picture src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[400, 640, 960, 1280]}
-                      sizes={wide ? '(min-width: 700px) 50vw, 92vw' : '(min-width: 700px) 33vw, 92vw'} loading="lazy" />
+                      sizes={wide ? '(min-width: 700px) 50vw, 92vw' : '(min-width: 700px) 33vw, 92vw'} loading="lazy" draggable="false" />
                     <figcaption>{photo.caption}</figcaption>
                   </figure>
                 </li>
@@ -278,23 +281,83 @@ const schema = [
     color: var(--color-muted);
   }
 
-  /* Whole photos, never cropped: landscapes in pairs, portraits in threes. */
+  .photos-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .photos-hint { color: var(--color-muted); font-size: 0.95rem; }
+
+  /* Whole photos, never cropped, printed on the same paper as the portrait on
+     the home page: landscapes in pairs, portraits in threes. */
   .photos {
     display: grid;
-    gap: 1.75rem 1.25rem;
+    gap: 2.75rem 1.5rem;
+  }
+
+  .photo { position: relative; }
+
+  .print {
+    --tilt: -1.6deg;
+    position: relative;
+    rotate: var(--tilt);
+    padding: 3.5% 3.5% 0;
+    background: #fffefa;
+    box-shadow: 0 1px 4px #26201520, 0 16px 35px -12px #2e271c42;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    transition: scale 220ms var(--ease-out), rotate 320ms var(--ease-out), box-shadow 220ms ease;
+  }
+
+  .print::after {
+    content: '';
+    position: absolute;
+    top: -14px;
+    left: 32%;
+    width: 36%;
+    max-width: 130px;
+    height: 28px;
+    rotate: -5deg;
+    background: repeating-linear-gradient(90deg, #f2dfae99 0 2px, #e6d29c99 2px 3px);
+    clip-path: polygon(0 0, 100% 0, 99% 23%, 100% 45%, 98% 75%, 100% 100%, 0 100%, 1% 82%, 0 61%, 2% 36%);
+    transition: opacity 200ms ease;
+  }
+
+  .photo:nth-child(2) .print { --tilt: 1.3deg; }
+  .photo:nth-child(3) .print { --tilt: 2deg; }
+  .photo:nth-child(4) .print { --tilt: -1.2deg; }
+  .photo:nth-child(5) .print { --tilt: 1.7deg; }
+  .photo:nth-child(even) .print::after { left: 40%; rotate: 6deg; }
+
+  /* Once picked up, the tape has let go. */
+  .print.is-loose::after { opacity: 0; }
+  .print.is-held {
+    cursor: grabbing;
+    scale: 1.03;
+    rotate: calc(var(--tilt) * -0.6);
+    box-shadow: 0 2px 6px #26201526, 0 34px 60px -18px #1a150e80;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .print { transition: none; }
   }
 
   .photo :global(img) {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 0.5rem;
   }
 
   .photo figcaption {
-    margin-top: 0.65rem;
+    padding: 0.8rem 0.2rem 0.95rem;
     font-size: 0.95rem;
-    color: var(--color-muted);
+    line-height: 1.35;
+    color: #4a463e;
   }
 
   @media (min-width: 700px) {
@@ -380,6 +443,38 @@ const schema = [
 </style>
 
 <script>
+  // The conference photos can be picked up and moved. They stay where they are
+  // dropped, on top of the others, and never leave the window sideways.
+  // Vertical swipes still scroll the page (touch-action: pan-y).
+  let top = 1;
+  document.querySelectorAll<HTMLElement>('.photos .print').forEach((print) => {
+    let x = 0, y = 0;
+    let from: { px: number; py: number; min: number; max: number } | null = null;
+    print.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      const box = print.getBoundingClientRect();
+      const page = document.documentElement.clientWidth;
+      from = {
+        px: e.clientX - x, py: e.clientY - y,
+        min: Math.min(x, x - box.left + 8), max: Math.max(x, x + page - box.right - 8),
+      };
+      print.setPointerCapture(e.pointerId);
+      print.classList.add('is-held');
+      print.closest<HTMLElement>('.photo')!.style.zIndex = String(++top);
+    });
+    print.addEventListener('pointermove', (e) => {
+      if (!from) return;
+      x = Math.min(from.max, Math.max(from.min, e.clientX - from.px));
+      y = e.clientY - from.py;
+      print.style.translate = `${x}px ${y}px`;
+      print.classList.add('is-loose');
+    });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) {
+      print.addEventListener(type, () => { from = null; print.classList.remove('is-held'); });
+    }
+  });
+  document.querySelectorAll<HTMLElement>('.photos-hint').forEach((hint) => { hint.hidden = false; });
+
   document.querySelectorAll<HTMLButtonElement>('.cite-copy').forEach((btn) => {
     const text = btn.querySelector<HTMLElement>('.cite-copy-text');
     let timer: number | undefined;

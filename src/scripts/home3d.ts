@@ -1,5 +1,5 @@
-// Home page: loads the 3D machine once the page has painted and seats it in
-// the stack section, where scrolling pulls it apart. It is an upgrade: without
+// Home page: loads the 3D laptop as the stack section comes near and seats it
+// there, where scrolling pulls it apart. It is an upgrade: without
 // WebGL the plain stack list stays exactly as it was sent.
 import type { Machine } from './machine';
 
@@ -17,16 +17,25 @@ export async function startHome3d() {
   const root = document.documentElement;
   const layers = [...list.querySelectorAll<HTMLElement>('.stratum')];
 
+  const notes = [...stack.querySelectorAll<HTMLElement>('.note')];
+
   let machine: Machine;
   try {
     const { createMachine } = await import('./machine');
     machine = await createMachine({
-      portrait: stack.dataset.portrait!,
+      hero: { light: stack.dataset.heroLight!, dark: stack.dataset.heroDark! },
       containers: Number(stack.dataset.containers),
       still,
+      onDraw(tips, open) {
+        notes.forEach((n, i) => {
+          n.style.translate = `${tips[i].x.toFixed(1)}px ${tips[i].y.toFixed(1)}px`;
+          n.classList.toggle('is-drawn', open);
+        });
+      },
     });
   } catch {
-    return; // no WebGL, or the chunk didn't load: keep the plain page
+    root.classList.remove('has-3d'); // no WebGL, or the chunk didn't load
+    return;
   }
 
   const theme = () => machine.setTheme(root.classList.contains('light'));
@@ -34,18 +43,16 @@ export async function startHome3d() {
 
   machine.canvas.addEventListener('webglcontextlost', () => root.classList.remove('has-3d'));
   machine.canvas.addEventListener('webglcontextrestored', () => root.classList.add('has-3d'));
-  root.classList.add('has-3d');
 
   let scrolled = -1;
   let hovered = -1;
 
   const light = () => {
-    const slice = list.dataset.slice;
-    if (hovered >= 0) return machine.pick([hovered]);
-    if (slice) {
-      return machine.pick(layers.flatMap((l, i) => (l.querySelector('.in-slice') ? [i] : [])));
-    }
-    machine.pick(scrolled >= 0 ? [scrolled] : []);
+    const picked = hovered >= 0 ? [hovered]
+      : list.dataset.slice ? layers.flatMap((l, i) => (l.querySelector('.in-slice') ? [i] : []))
+      : scrolled >= 0 ? [scrolled] : [];
+    machine.pick(picked);
+    notes.forEach((n, i) => n.classList.toggle('is-quiet', picked.length > 0 && !picked.includes(i)));
   };
 
   const place = () => {
@@ -55,7 +62,7 @@ export async function startHome3d() {
       ? clamp(-rect.top / Math.max(1, rect.height - innerHeight))
       : clamp((innerHeight - stack.getBoundingClientRect().top) / (innerHeight * 0.9));
     const open = still ? 1 : smooth(clamp(pinned ? p / 0.3 : p));
-    machine.attach(stack, { explode: open, yaw: -0.52 - open * 0.42, pitch: 0.1 + open * 0.16 });
+    machine.attach(stack, { explode: open, yaw: -0.34 - open * 0.22, pitch: 0.24 + open * 0.27 });
     const next = pinned && p > 0.2 && p < 1 ? Math.min(3, Math.floor(((p - 0.2) / 0.8) * 4)) : -1;
     if (next !== scrolled) {
       scrolled = next;

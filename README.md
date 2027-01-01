@@ -6,14 +6,15 @@ A modern, interactive portfolio website showcasing my professional experience, e
 
 - **[Astro](https://astro.build)** - Fast, modern static site framework
 - **[Tailwind CSS](https://tailwindcss.com)** - Utility-first CSS framework (v4)
-- **[Three.js](https://threejs.org)** - The 3D machine on the home page (`src/scripts/machine.ts`)
+- **[Three.js](https://threejs.org)** - The 3D laptop on the home page (`src/scripts/machine.ts`)
 - **[Lenis](https://lenis.darkroom.engineering)** - Smooth scrolling
 - **TypeScript** - Type-safe JavaScript
 
 ## ✨ Features
 
 - Modern, responsive design
-- A 3D machine that comes apart into the technical stack as you scroll
+- A task box that runs Oalith's Rust parser in the browser (`src/components/TaskDemo.astro`, rebuilt with `wasm/oalith-parser/build.sh`)
+- A 3D laptop that comes apart into the technical stack as you scroll
 - Fallbacks for no WebGL and for reduced motion
 - Showcase of professional experience
 - Education and skills display

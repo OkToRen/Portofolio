@@ -1,7 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
+import SoundMap from '../../components/SoundMap.astro';
 import { projects } from '../../data/projects';
+import { imageSize } from '../../data/imageSize';
 import { identity, personId } from '../../data/identity';
 
 export function getStaticPaths() {
@@ -12,6 +14,8 @@ export function getStaticPaths() {
 }
 
 const { project } = Astro.props;
+const images = await Promise.all((project.images ?? []).map(async (img) => ({ ...img, ...(await imageSize(img.src)) })));
+const [lead, ...more] = images;
 
 const schema = [
   {
@@ -37,6 +41,7 @@ const schema = [
   type="article"
   schema={schema}
 >
+  {lead && <link slot="head" rel="expect" href="#lead" blocking="render" />}
   <article>
     <a
       href="/projects"
@@ -77,6 +82,22 @@ const schema = [
       )}
     </header>
 
+    {project.slug === 'survace' && (
+      <figure class="mb-14" data-shot="survace"><SoundMap /></figure>
+    )}
+
+    {lead && (
+      <figure class="mb-14">
+        <button id="lead" type="button" aria-haspopup="dialog" class="block w-full rounded-lg cursor-zoom-in">
+          <img
+            src={lead.src} alt={lead.alt} width={lead.width} height={lead.height}
+            data-lightbox data-shot={project.slug} fetchpriority="high"
+            class="w-full h-auto rounded-lg border border-border"
+          />
+        </button>
+      </figure>
+    )}
+
     <!-- Meta sidebar + summary -->
     <div class="grid md:grid-cols-3 gap-10 mb-14">
       <aside class="md:col-span-1 space-y-6">
@@ -112,15 +133,21 @@ const schema = [
 
       <div class="md:col-span-2">
         <p class="text-primary text-lg leading-relaxed">{project.summary}</p>
+        {project.hard && (
+          <div class="mt-10">
+            <h2 class="text-primary font-display font-medium text-3xl tracking-tight mb-3">The hard part</h2>
+            <p class="text-primary text-lg leading-relaxed">{project.hard}</p>
+          </div>
+        )}
       </div>
     </div>
 
     <!-- Hallmark · component: gallery (filmstrip) · genre: editorial · compact horizontal scroll -->
-    {project.images && project.images.length > 0 && (
+    {more.length > 0 && (
       <section class="mb-14">
         <div class="flex items-baseline justify-between mb-4">
-          <h2 class="text-muted font-bold uppercase tracking-wider text-sm">Gallery</h2>
-          <span class="text-xs text-muted font-mono">{project.images.length} screenshots</span>
+          <h2 class="text-muted font-bold uppercase tracking-wider text-sm">More screenshots</h2>
+          <span class="text-xs text-muted font-mono">{more.length}</span>
         </div>
         <div class="relative group/gallery">
           <div
@@ -128,12 +155,14 @@ const schema = [
             data-lenis-prevent-wheel
             class="flex gap-3 overflow-x-auto scroll-smooth pb-3 snap-x [scrollbar-width:thin] [scrollbar-color:var(--color-border)_transparent]"
           >
-            {project.images.map((img) => (
+            {more.map((img) => (
               <figure class="shrink-0 snap-start">
                 <button type="button" aria-haspopup="dialog" class="block rounded-lg cursor-zoom-in">
                   <img
                     src={img.src}
                     alt={img.alt}
+                    width={img.width}
+                    height={img.height}
                     loading="lazy"
                     data-lightbox
                     class="h-32 sm:h-40 w-auto rounded-lg border border-border transition duration-300 hover:-translate-y-0.5 hover:border-accent"
@@ -169,10 +198,10 @@ const schema = [
         <section data-reveal="cascade">
           <h2 class="text-primary font-display font-medium text-3xl tracking-tight mb-5">{section.heading}</h2>
           {section.paragraphs?.map((para) => (
-            <p class="text-muted leading-relaxed text-base mb-4 max-w-[70ch]">{para}</p>
+            <p class="text-primary leading-relaxed text-base mb-4 max-w-[70ch]">{para}</p>
           ))}
           {section.bullets && (
-            <ul class="list-disc list-outside pl-5 space-y-2 text-muted leading-relaxed max-w-[70ch]">
+            <ul class="list-disc list-outside pl-5 space-y-2 text-primary leading-relaxed max-w-[70ch]">
               {section.bullets.map((item) => (
                 <li>{item}</li>
               ))}

@@ -1,0 +1,196 @@
+---
+// Oalith's quick-add box, running for real: the parser is the app's own Rust
+// code compiled to WebAssembly (wasm/oalith-parser). It loads when the section
+// is near. Without it, the worked example below stands on its own.
+import wasmUrl from '../assets/oalith-parser.wasm?url';
+
+const examples = [
+  ['English', 'Call Sam fri 2pm !high #work'],
+  ['Bahasa Indonesia', 'Kirim laporan besok jam 9 pagi #kerja'],
+  ['Repeating', 'Stretch every weekday 7am #health'],
+  ['Not a date', 'Pay by card'],
+];
+---
+
+<section class="demo" id="try-oalith" data-wasm={wasmUrl} aria-labelledby="demo-title">
+  <div class="demo-say" data-reveal>
+    <h2 id="demo-title"><span>Type a task.</span> <span>My app reads it.</span></h2>
+    <p>This is the real parser from Oalith, my Windows app. I wrote it in Rust, and here it runs in your browser. What you type stays on this page.</p>
+    <p class="demo-links">
+      <a href="/projects/oalith">How I built Oalith</a>
+      <a href="https://apps.microsoft.com/detail/9NSLTKLN0JGZ" target="_blank" rel="noopener noreferrer">Get it on the Microsoft Store <span aria-hidden="true">↗</span></a>
+    </p>
+  </div>
+  <div class="demo-app" data-reveal>
+    <label for="task-input">Your task</label>
+    <div class="field">
+      <div class="marks" aria-hidden="true">Call Sam <mark>fri</mark> <mark>2pm</mark> <mark>!high</mark> <mark>#work</mark></div>
+      <input id="task-input" type="text" maxlength="120" value={examples[0][1]} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" disabled />
+    </div>
+    <dl aria-live="polite">
+      <div><dt>Task</dt><dd data-out="title">Call Sam</dd></div>
+      <div><dt>When</dt><dd data-out="when">Friday, 14:00</dd></div>
+      <div><dt>Priority</dt><dd data-out="priority">High</dd></div>
+      <div><dt>Tags</dt><dd data-out="tags">work</dd></div>
+    </dl>
+    <div class="examples" hidden>
+      <span>Try</span>
+      {examples.map(([name, text]) => <button type="button" data-text={text}>{name}</button>)}
+    </div>
+  </div>
+</section>
+
+<script>
+  interface Parsed {
+    title: string;
+    priority: 'none' | 'low' | 'med' | 'high';
+    due: { at: string } | { date: string } | null;
+    repeat: { kind: string; days?: number[]; interval?: number; every?: number; unit?: string } | null;
+    deadline: string | null;
+    tags: string[];
+    tokens: { kind: string; start: number; end: number }[];
+  }
+  interface Parser {
+    memory: WebAssembly.Memory;
+    alloc(len: number): number;
+    free(ptr: number, len: number): void;
+    parse(ptr: number, len: number, nowMs: number, offsetMinutes: number): number;
+  }
+
+  const demo = document.querySelector<HTMLElement>('#try-oalith')!;
+  const input = demo.querySelector('input')!;
+  const marks = demo.querySelector<HTMLElement>('.marks')!;
+  const out = (name: string) => demo.querySelector<HTMLElement>(`[data-out="${name}"]`)!;
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder();
+
+  const run = (wasm: Parser, text: string, now: Date, offset: number): Parsed => {
+    const bytes = encoder.encode(text);
+    const ptr = wasm.alloc(bytes.length);
+    new Uint8Array(wasm.memory.buffer, ptr, bytes.length).set(bytes);
+    const result = wasm.parse(ptr, bytes.length, now.getTime(), offset);
+    wasm.free(ptr, bytes.length);
+    const size = new DataView(wasm.memory.buffer).getUint32(result, true);
+    const json = decoder.decode(new Uint8Array(wasm.memory.buffer, result + 4, size));
+    wasm.free(result, size + 4);
+    return JSON.parse(json);
+  };
+
+  // The parser answers in the visitor's offset, so dates are shown in it too:
+  // shift the instant, then format as if it were UTC.
+  const day = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const clock = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' });
+  const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+  const repeats = (repeat: NonNullable<Parsed['repeat']>) => {
+    if (repeat.days) {
+      return repeat.days.join() === '1,2,3,4,5' ? 'every weekday' : `every ${repeat.days.map((d) => weekdays[d - 1]).join(', ')}`;
+    }
+    const count = repeat.interval ?? repeat.every ?? 1;
+    return count === 1 ? `every ${repeat.unit}` : `every ${count} ${repeat.unit}s`;
+  };
+
+  const when = (task: Parsed, offset: number) => {
+    const parts: string[] = [];
+    if (task.due && 'at' in task.due) {
+      const local = new Date(Date.parse(task.due.at) + offset * 60_000);
+      parts.push(`${day.format(local)}, ${clock.format(local)}`);
+    } else if (task.due) {
+      parts.push(day.format(new Date(task.due.date)));
+    }
+    if (task.repeat) parts.push(repeats(task.repeat));
+    if (task.deadline) parts.push(`due by ${day.format(new Date(task.deadline))}`);
+    return parts.join(', ') || 'No date';
+  };
+
+  const start = async () => {
+    const response = await fetch(demo.dataset.wasm!);
+    const { instance } = await WebAssembly.instantiate(await response.arrayBuffer(), {});
+    const wasm = instance.exports as unknown as Parser;
+    const show = () => {
+      const text = input.value;
+      const now = new Date();
+      const offset = -now.getTimezoneOffset();
+      const task = run(wasm, text, now, offset);
+      out('title').textContent = task.title || 'Nothing yet';
+      out('when').textContent = when(task, offset);
+      out('priority').textContent = { none: 'None', low: 'Low', med: 'Medium', high: 'High' }[task.priority];
+      out('tags').textContent = task.tags.join(', ') || 'None';
+      // Mark the words it understood. Positions are in UTF-8 bytes.
+      const bytes = encoder.encode(text);
+      const piece = (from: number, to?: number) => decoder.decode(bytes.slice(from, to));
+      marks.replaceChildren();
+      let at = 0;
+      for (const token of [...task.tokens].sort((a, b) => a.start - b.start)) {
+        const mark = document.createElement('mark');
+        mark.textContent = piece(token.start, token.end);
+        marks.append(piece(at, token.start), mark);
+        at = token.end;
+      }
+      marks.append(piece(at));
+      marks.scrollLeft = input.scrollLeft;
+    };
+    input.addEventListener('input', show);
+    input.addEventListener('scroll', () => { marks.scrollLeft = input.scrollLeft; });
+    demo.querySelectorAll<HTMLButtonElement>('[data-text]').forEach((button) =>
+      button.addEventListener('click', () => {
+        input.value = button.dataset.text!;
+        input.scrollLeft = 0;
+        show();
+      }),
+    );
+    input.disabled = false;
+    demo.querySelector<HTMLElement>('.examples')!.hidden = false;
+    show();
+  };
+
+  new IntersectionObserver((entries, watcher) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    watcher.disconnect();
+    start().catch(() => { /* the worked example stays */ });
+  }, { rootMargin: '600px 0px' }).observe(demo);
+</script>
+
+<style>
+  .demo {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: clamp(36px, 6vw, 88px);
+    align-items: center;
+    padding-block: clamp(72px, 9vw, 128px);
+    color: #fffefa;
+    background: #2458d9;
+    /* Colour to both edges of the window, without widening the page. */
+    box-shadow: 0 0 0 100vmax #2458d9;
+    clip-path: inset(0 -100vmax);
+  }
+  h2 {
+    font: 500 clamp(40px, 5vw, 68px)/1 var(--font-display);
+    letter-spacing: -.05em;
+  }
+  h2 span { display: inline-block; }
+  .demo-say p { margin-top: 22px; max-width: 40ch; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; }
+  .demo-links { display: flex; flex-wrap: wrap; gap: 6px 28px; font-weight: 550; }
+  .demo-links a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  .demo-links a:hover { text-decoration-thickness: 3px; }
+  .demo-app { padding: clamp(22px, 3vw, 40px); background: #fffefa; color: #1f1f22; }
+  label { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 550; }
+  .field { position: relative; font-size: clamp(19px, 1.9vw, 26px); font-weight: 500; line-height: 1.4; }
+  /* The words sit in the input; the marker strokes sit behind them in an
+     identical line of see-through text. */
+  .marks, input { width: 100%; padding: 14px 0; font: inherit; letter-spacing: 0; white-space: pre; overflow: hidden; }
+  .marks { position: absolute; inset: 0; color: transparent; pointer-events: none; }
+  input { position: relative; background: transparent; color: inherit; border: 0; border-bottom: 3px solid #1f1f22; border-radius: 0; opacity: 1; }
+  input:focus { outline: none; border-color: #2458d9; }
+  .marks :global(mark) { color: transparent; background: #ffe27a; animation: stroke 260ms var(--ease-out); }
+  @keyframes stroke { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; margin-top: 30px; }
+  dt { font-size: 15px; color: #55555c; }
+  dd { margin-top: 2px; min-height: 2.5em; font: 500 clamp(20px, 1.8vw, 25px)/1.25 var(--font-display); letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .examples:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font-size: 15px; }
+  .examples button { min-height: 44px; padding: 0 16px; border-radius: 100px; background: #e6ecfb; color: #1742ad; font-weight: 550; cursor: pointer; transition: background .2s, scale .15s; }
+  .examples button:hover { background: #cfdbf8; }
+  .examples button:active { scale: .97; }
+  @media (max-width: 759px) { .demo { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .marks :global(mark) { animation: none; } }
+</style>

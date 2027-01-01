@@ -1,0 +1,31 @@
+---
+// How ShaVam recognises a sound, drawn: the strongest peaks in a spectrogram,
+// and the pairs it hashes together with the time between them. An
+// illustration, not a recording. The same dots every build.
+let seed = 7;
+const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const peaks = Array.from({ length: 74 }, (_, i) => ({
+  x: 34 + i * 9.9 + random() * 10,
+  y: 400 - Math.pow(random(), 1.35) * 320 - 30,
+  r: 2.4 + random() * 3.6,
+}));
+const pairs = peaks.flatMap((p, i) => peaks.slice(i + 2, i + 9).filter((q) => Math.abs(q.y - p.y) < 62).slice(0, 2).map((q) => ({ p, q })));
+// The clip someone records: a few seconds out of the middle.
+const from = 300;
+const to = 520;
+const inClip = (x: number) => x > from && x < to;
+---
+
+<svg viewBox="0 0 800 457" role="img" aria-label="Diagram of an audio fingerprint: peaks in a soundtrack joined in pairs, with a short recorded clip matching the middle of it">
+  <rect width="800" height="457" fill="#172847" />
+  <rect x={from} y="0" width={to - from} height="457" fill="#2458d9" />
+  {pairs.map(({ p, q }) => (
+    <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={inClip(p.x) && inClip(q.x) ? '#ffe27a' : '#5b7bc0'} stroke-width={inClip(p.x) && inClip(q.x) ? 2.2 : 1.2} />
+  ))}
+  {peaks.map((p) => <circle cx={p.x} cy={p.y} r={p.r} fill={inClip(p.x) ? '#fffefa' : '#9db4e6'} />)}
+  <text x={from + 14} y="36" fill="#fffefa" font-size="19" font-weight="550">Your recording</text>
+  <text x="34" y="36" fill="#c3d1f0" font-size="19">The video’s sound</text>
+</svg>
+<style>
+  svg { display: block; width: 100%; height: 100%; font-family: var(--font-sans); letter-spacing: 0; }
+</style>
